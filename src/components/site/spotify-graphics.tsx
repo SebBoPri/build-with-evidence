@@ -194,3 +194,30 @@ export function ResearchMethod() {
     </ol>
   );
 }
+
+const unranked = [
+  ["Never lose the plot between books", "Not tested in our research", "No interviewee described the problem. 25 of 29 survey respondents listened to no audiobooks.", "Spotify already offers Recaps (February 2026)"],
+  ["Prompted playlist for audiobooks", "Not tested in our research", "Same discovery need as Just ask Spotify, but our sample barely uses audiobooks.", "Announced in Spotify's Q2 2026 report"],
+  ["AI-powered self-publishing", "Not tested in our research", "The users are authors, and we interviewed none. Listeners reacted negatively to AI content.", null],
+  ["Personal podcast creation", "No user evidence", "Nobody we interviewed had made one. 0 of 6 survey respondents had used notes-to-audio tools.", "Launched in Q2 2026"],
+] as const;
+
+/** Why four features were left unranked: missing evidence, not rejection. */
+export function UnrankedFeatures() {
+  return (
+    <ul className="grid gap-px bg-hairline sm:grid-cols-2 lg:grid-cols-4">
+      {unranked.map(([name, status, finding, spotify]) => (
+        <li key={name} className="flex flex-col bg-background px-5 py-6">
+          <p className="label-mono text-muted-foreground">{status}</p>
+          <p className="mt-4 font-display text-lg leading-snug text-foreground">{name}</p>
+          <p className="mt-3 text-sm leading-snug text-foreground/75">{finding}</p>
+          {spotify && (
+            <p className="mt-auto pt-5">
+              <span className="label-mono bg-brand-gold px-1.5 py-0.5 text-brand-ink">{spotify}</span>
+            </p>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}

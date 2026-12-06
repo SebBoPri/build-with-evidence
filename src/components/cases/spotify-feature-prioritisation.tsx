@@ -10,7 +10,7 @@ import {
 } from "@/components/site/case-layout";
 import spotifyBrainstorm from "@/assets/spotify-brainstorm.png.asset.json";
 import spotifyBrainstormWebp from "@/assets/spotify-brainstorm.webp.asset.json";
-import { FeatureFunnel, PricingLevers, ResearchMethod, ScoringTable, StatRow } from "@/components/site/spotify-graphics";
+import { FeatureFunnel, PricingLevers, ResearchMethod, ScoringTable, StatRow, UnrankedFeatures } from "@/components/site/spotify-graphics";
 
 
 const ACCENT = "text-case-highlight";
@@ -185,6 +185,18 @@ export function SpotifyCase() {
                   </li>
                 </ol>
               </CaseSection>
+              <div className="max-w-3xl space-y-5 text-[1.05rem] leading-relaxed text-foreground/80">
+                <p>
+                  <span className="text-foreground">Why the other four weren&rsquo;t ranked.</span> They
+                  weren&rsquo;t rejected. Our sample was music-first, we didn&rsquo;t interview authors, and
+                  Spotify has already launched or announced three of them. For most, that is missing
+                  evidence, not negative evidence. The next step would be to interview heavy audiobook
+                  listeners and authors.
+                </p>
+              </div>
+              <CaseFigure caption="Group 8 survey and interviews; Spotify newsroom, February 2026; Spotify Q2 2026 shareholder report.">
+                <UnrankedFeatures />
+              </CaseFigure>
               <CaseFigure caption="Scored against four rules derived from Spotify co-CEO Gustav Söderström's public statements, September 2026.">
                 <ScoringTable />
               </CaseFigure>
