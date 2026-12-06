@@ -91,7 +91,7 @@ export function TedxFikaCase() {
             </section>
           </div>
         </Section>
-        <NextCase to="/work/spotify-feature-prioritisation" context="Hyper Island course project, September 2026" title="Testing value before building: which Spotify features first?" surfaceClass="bg-case-highlight text-case-highlight-foreground" />
+        <NextCase to="/work/sl-app-strategy" context="Hyper Island course project, December 2026" title="Cutting SL's sales costs by moving riders from shops to the app" surfaceClass="bg-case-highlight text-case-highlight-foreground" />
       </main>
       <CaseFooter />
     </div>

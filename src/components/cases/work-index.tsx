@@ -201,6 +201,28 @@ export function WorkIndex() {
                   />
                 </svg>
               </Link>
+              {/* SL app strategy */}
+              <Link
+                to={casePath(variant, "sl-app-strategy")}
+                className="next-case-card group relative flex min-h-96 flex-col justify-between overflow-hidden bg-brand-blue p-8 text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground md:col-span-4 md:min-h-[26rem]"
+              >
+                <div className="relative z-10 flex items-start justify-between gap-4">
+                  <span className="text-xs font-bold uppercase tracking-widest">Education</span>
+                  <span className="font-mono text-xs text-white/40">06</span>
+                </div>
+                <div className="relative z-10">
+                  <h3 className="mb-3 font-display text-2xl">Cutting SL&apos;s sales costs by moving riders from shops to the app</h3>
+                  <p className="text-xs uppercase tracking-widest text-white/70">Hyper Island course project · December 2026 · Read the case</p>
+                </div>
+                <svg
+                  className="absolute -right-[8%] top-[18%] w-1/2 opacity-15 transition-opacity duration-500 group-hover:opacity-25"
+                  viewBox="0 0 100 100"
+                  aria-hidden="true"
+                >
+                  <path d="M10,85 L10,20 M30,85 L30,45 M50,85 L50,65 M70,85 L70,78" stroke="white" strokeWidth="6" />
+                  <path d="M5,85 L95,85" stroke="white" strokeWidth="0.8" />
+                </svg>
+              </Link>
             </div>
           </div>
         </section>

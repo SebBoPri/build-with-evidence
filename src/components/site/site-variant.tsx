@@ -7,7 +7,7 @@ export const SiteVariantContext = createContext<SiteVariant>("studio");
 
 export const useSiteVariant = () => useContext(SiteVariantContext);
 
-export type CaseSlug = "salmagen" | "data-quality-migration" | "spotify-feature-prioritisation" | "tedxfika";
+export type CaseSlug = "salmagen" | "data-quality-migration" | "spotify-feature-prioritisation" | "tedxfika" | "sl-app-strategy";
 
 const paths = {
   studio: {
@@ -15,12 +15,14 @@ const paths = {
     "data-quality-migration": "/work/data-quality-migration",
     "spotify-feature-prioritisation": "/work/spotify-feature-prioritisation",
     tedxfika: "/work/tedxfika",
+    "sl-app-strategy": "/work/sl-app-strategy",
   },
   portfolio: {
     salmagen: "/portfolio/salmagen",
     "data-quality-migration": "/portfolio/data-quality-migration",
     "spotify-feature-prioritisation": "/portfolio/spotify-feature-prioritisation",
     tedxfika: "/portfolio/tedxfika",
+    "sl-app-strategy": "/portfolio/sl-app-strategy",
   },
 } as const;
 

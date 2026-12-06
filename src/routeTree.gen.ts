@@ -16,12 +16,14 @@ import { Route as WorkRouteRouteImport } from './routes/work/route'
 import { Route as PortfolioIndexRouteImport } from './routes/portfolio/index'
 import { Route as PortfolioDataQualityMigrationRouteImport } from './routes/portfolio/data-quality-migration'
 import { Route as PortfolioSalmagenRouteImport } from './routes/portfolio/salmagen'
+import { Route as PortfolioSlAppStrategyRouteImport } from './routes/portfolio/sl-app-strategy'
 import { Route as PortfolioSpotifyFeaturePrioritisationRouteImport } from './routes/portfolio/spotify-feature-prioritisation'
 import { Route as PortfolioTedxfikaRouteImport } from './routes/portfolio/tedxfika'
 import { Route as WorkIndexRouteImport } from './routes/work/index'
 import { Route as WorkDataQualityMigrationRouteImport } from './routes/work/data-quality-migration'
 import { Route as WorkHyperIslandRouteImport } from './routes/work/hyper-island'
 import { Route as WorkSalmagenRouteImport } from './routes/work/salmagen'
+import { Route as WorkSlAppStrategyRouteImport } from './routes/work/sl-app-strategy'
 import { Route as WorkSpotifyFeaturePrioritisationRouteImport } from './routes/work/spotify-feature-prioritisation'
 import { Route as WorkTedxfikaRouteImport } from './routes/work/tedxfika'
 
@@ -61,6 +63,11 @@ const PortfolioSalmagenRoute = PortfolioSalmagenRouteImport.update({
   path: '/salmagen',
   getParentRoute: () => PortfolioRouteRoute,
 } as any)
+const PortfolioSlAppStrategyRoute = PortfolioSlAppStrategyRouteImport.update({
+  id: '/sl-app-strategy',
+  path: '/sl-app-strategy',
+  getParentRoute: () => PortfolioRouteRoute,
+} as any)
 const PortfolioSpotifyFeaturePrioritisationRoute =
   PortfolioSpotifyFeaturePrioritisationRouteImport.update({
     id: '/spotify-feature-prioritisation',
@@ -93,6 +100,11 @@ const WorkSalmagenRoute = WorkSalmagenRouteImport.update({
   path: '/salmagen',
   getParentRoute: () => WorkRouteRoute,
 } as any)
+const WorkSlAppStrategyRoute = WorkSlAppStrategyRouteImport.update({
+  id: '/sl-app-strategy',
+  path: '/sl-app-strategy',
+  getParentRoute: () => WorkRouteRoute,
+} as any)
 const WorkSpotifyFeaturePrioritisationRoute =
   WorkSpotifyFeaturePrioritisationRouteImport.update({
     id: '/spotify-feature-prioritisation',
@@ -112,11 +124,13 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/portfolio/data-quality-migration': typeof PortfolioDataQualityMigrationRoute
   '/portfolio/salmagen': typeof PortfolioSalmagenRoute
+  '/portfolio/sl-app-strategy': typeof PortfolioSlAppStrategyRoute
   '/portfolio/spotify-feature-prioritisation': typeof PortfolioSpotifyFeaturePrioritisationRoute
   '/portfolio/tedxfika': typeof PortfolioTedxfikaRoute
   '/work/data-quality-migration': typeof WorkDataQualityMigrationRoute
   '/work/hyper-island': typeof WorkHyperIslandRoute
   '/work/salmagen': typeof WorkSalmagenRoute
+  '/work/sl-app-strategy': typeof WorkSlAppStrategyRoute
   '/work/spotify-feature-prioritisation': typeof WorkSpotifyFeaturePrioritisationRoute
   '/work/tedxfika': typeof WorkTedxfikaRoute
   '/portfolio/': typeof PortfolioIndexRoute
@@ -127,11 +141,13 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/portfolio/data-quality-migration': typeof PortfolioDataQualityMigrationRoute
   '/portfolio/salmagen': typeof PortfolioSalmagenRoute
+  '/portfolio/sl-app-strategy': typeof PortfolioSlAppStrategyRoute
   '/portfolio/spotify-feature-prioritisation': typeof PortfolioSpotifyFeaturePrioritisationRoute
   '/portfolio/tedxfika': typeof PortfolioTedxfikaRoute
   '/work/data-quality-migration': typeof WorkDataQualityMigrationRoute
   '/work/hyper-island': typeof WorkHyperIslandRoute
   '/work/salmagen': typeof WorkSalmagenRoute
+  '/work/sl-app-strategy': typeof WorkSlAppStrategyRoute
   '/work/spotify-feature-prioritisation': typeof WorkSpotifyFeaturePrioritisationRoute
   '/work/tedxfika': typeof WorkTedxfikaRoute
   '/portfolio': typeof PortfolioIndexRoute
@@ -145,11 +161,13 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/portfolio/data-quality-migration': typeof PortfolioDataQualityMigrationRoute
   '/portfolio/salmagen': typeof PortfolioSalmagenRoute
+  '/portfolio/sl-app-strategy': typeof PortfolioSlAppStrategyRoute
   '/portfolio/spotify-feature-prioritisation': typeof PortfolioSpotifyFeaturePrioritisationRoute
   '/portfolio/tedxfika': typeof PortfolioTedxfikaRoute
   '/work/data-quality-migration': typeof WorkDataQualityMigrationRoute
   '/work/hyper-island': typeof WorkHyperIslandRoute
   '/work/salmagen': typeof WorkSalmagenRoute
+  '/work/sl-app-strategy': typeof WorkSlAppStrategyRoute
   '/work/spotify-feature-prioritisation': typeof WorkSpotifyFeaturePrioritisationRoute
   '/work/tedxfika': typeof WorkTedxfikaRoute
   '/portfolio/': typeof PortfolioIndexRoute
@@ -164,11 +182,13 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/portfolio/data-quality-migration'
     | '/portfolio/salmagen'
+    | '/portfolio/sl-app-strategy'
     | '/portfolio/spotify-feature-prioritisation'
     | '/portfolio/tedxfika'
     | '/work/data-quality-migration'
     | '/work/hyper-island'
     | '/work/salmagen'
+    | '/work/sl-app-strategy'
     | '/work/spotify-feature-prioritisation'
     | '/work/tedxfika'
     | '/portfolio/'
@@ -179,11 +199,13 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/portfolio/data-quality-migration'
     | '/portfolio/salmagen'
+    | '/portfolio/sl-app-strategy'
     | '/portfolio/spotify-feature-prioritisation'
     | '/portfolio/tedxfika'
     | '/work/data-quality-migration'
     | '/work/hyper-island'
     | '/work/salmagen'
+    | '/work/sl-app-strategy'
     | '/work/spotify-feature-prioritisation'
     | '/work/tedxfika'
     | '/portfolio'
@@ -196,11 +218,13 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/portfolio/data-quality-migration'
     | '/portfolio/salmagen'
+    | '/portfolio/sl-app-strategy'
     | '/portfolio/spotify-feature-prioritisation'
     | '/portfolio/tedxfika'
     | '/work/data-quality-migration'
     | '/work/hyper-island'
     | '/work/salmagen'
+    | '/work/sl-app-strategy'
     | '/work/spotify-feature-prioritisation'
     | '/work/tedxfika'
     | '/portfolio/'
@@ -265,6 +289,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PortfolioSalmagenRouteImport
       parentRoute: typeof PortfolioRouteRoute
     }
+    '/portfolio/sl-app-strategy': {
+      id: '/portfolio/sl-app-strategy'
+      path: '/sl-app-strategy'
+      fullPath: '/portfolio/sl-app-strategy'
+      preLoaderRoute: typeof PortfolioSlAppStrategyRouteImport
+      parentRoute: typeof PortfolioRouteRoute
+    }
     '/portfolio/spotify-feature-prioritisation': {
       id: '/portfolio/spotify-feature-prioritisation'
       path: '/spotify-feature-prioritisation'
@@ -307,6 +338,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkSalmagenRouteImport
       parentRoute: typeof WorkRouteRoute
     }
+    '/work/sl-app-strategy': {
+      id: '/work/sl-app-strategy'
+      path: '/sl-app-strategy'
+      fullPath: '/work/sl-app-strategy'
+      preLoaderRoute: typeof WorkSlAppStrategyRouteImport
+      parentRoute: typeof WorkRouteRoute
+    }
     '/work/spotify-feature-prioritisation': {
       id: '/work/spotify-feature-prioritisation'
       path: '/spotify-feature-prioritisation'
@@ -327,6 +365,7 @@ declare module '@tanstack/react-router' {
 interface PortfolioRouteRouteChildren {
   PortfolioDataQualityMigrationRoute: typeof PortfolioDataQualityMigrationRoute
   PortfolioSalmagenRoute: typeof PortfolioSalmagenRoute
+  PortfolioSlAppStrategyRoute: typeof PortfolioSlAppStrategyRoute
   PortfolioSpotifyFeaturePrioritisationRoute: typeof PortfolioSpotifyFeaturePrioritisationRoute
   PortfolioTedxfikaRoute: typeof PortfolioTedxfikaRoute
   PortfolioIndexRoute: typeof PortfolioIndexRoute
@@ -335,6 +374,7 @@ interface PortfolioRouteRouteChildren {
 const PortfolioRouteRouteChildren: PortfolioRouteRouteChildren = {
   PortfolioDataQualityMigrationRoute: PortfolioDataQualityMigrationRoute,
   PortfolioSalmagenRoute: PortfolioSalmagenRoute,
+  PortfolioSlAppStrategyRoute: PortfolioSlAppStrategyRoute,
   PortfolioSpotifyFeaturePrioritisationRoute:
     PortfolioSpotifyFeaturePrioritisationRoute,
   PortfolioTedxfikaRoute: PortfolioTedxfikaRoute,
@@ -349,6 +389,7 @@ interface WorkRouteRouteChildren {
   WorkDataQualityMigrationRoute: typeof WorkDataQualityMigrationRoute
   WorkHyperIslandRoute: typeof WorkHyperIslandRoute
   WorkSalmagenRoute: typeof WorkSalmagenRoute
+  WorkSlAppStrategyRoute: typeof WorkSlAppStrategyRoute
   WorkSpotifyFeaturePrioritisationRoute: typeof WorkSpotifyFeaturePrioritisationRoute
   WorkTedxfikaRoute: typeof WorkTedxfikaRoute
   WorkIndexRoute: typeof WorkIndexRoute
@@ -358,6 +399,7 @@ const WorkRouteRouteChildren: WorkRouteRouteChildren = {
   WorkDataQualityMigrationRoute: WorkDataQualityMigrationRoute,
   WorkHyperIslandRoute: WorkHyperIslandRoute,
   WorkSalmagenRoute: WorkSalmagenRoute,
+  WorkSlAppStrategyRoute: WorkSlAppStrategyRoute,
   WorkSpotifyFeaturePrioritisationRoute: WorkSpotifyFeaturePrioritisationRoute,
   WorkTedxfikaRoute: WorkTedxfikaRoute,
   WorkIndexRoute: WorkIndexRoute,
