@@ -10,7 +10,7 @@ import {
 } from "@/components/site/case-layout";
 import spotifyBrainstorm from "@/assets/spotify-brainstorm.png.asset.json";
 import spotifyBrainstormWebp from "@/assets/spotify-brainstorm.webp.asset.json";
-import { FeatureFunnel, ScoringTable, StatRow } from "@/components/site/spotify-graphics";
+import { FeatureFunnel, PricingLevers, ResearchMethod, ScoringTable, StatRow } from "@/components/site/spotify-graphics";
 
 
 const ACCENT = "text-case-highlight";
@@ -100,6 +100,11 @@ export function SpotifyCase() {
                 should build first. The real question underneath: what adds enough value to justify a
                 higher price, and what can niche users be charged extra for?
               </p>
+              <div className="py-2">
+                <CaseFigure caption="The pricing tension behind the brief.">
+                  <PricingLevers />
+                </CaseFigure>
+              </div>
             </CaseSection>
 
             <CaseSection
@@ -109,6 +114,11 @@ export function SpotifyCase() {
               title="Building the evidence"
               lead="What users do, what Spotify says, and what the market shows."
             >
+              <div className="py-2">
+                <CaseFigure caption="Research method: behaviour over claims.">
+                  <ResearchMethod />
+                </CaseFigure>
+              </div>
               <p>
                 <span className="text-foreground">Users.</span> We ran a survey with 29 respondents and
                 interviewed 12 people aged 17 to 67. We asked about past behaviour, not opinions, and

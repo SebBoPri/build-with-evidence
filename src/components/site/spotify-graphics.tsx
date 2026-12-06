@@ -14,14 +14,14 @@ export function StatRow({ stats }: { stats: [value: string, label: string][] }) 
   );
 }
 
-const allFeatures = [
-  "Never lose the plot between books",
-  "Prompted playlist for audiobooks",
-  "AI-powered self-publishing",
-  "Personal podcast creation",
-  "Just ask Spotify",
-  "Superfan ticketing",
-  "AI covers and remixes",
+const allFeatures: [name: string, area: string, rank?: string][] = [
+  ["Just ask Spotify", "Music, podcasts, audiobooks", "1"],
+  ["Superfan ticketing", "Music", "2"],
+  ["AI covers and remixes", "Music", "3"],
+  ["Never lose the plot between books", "Audiobooks"],
+  ["Prompted playlist for audiobooks", "Audiobooks"],
+  ["AI-powered self-publishing", "Audiobooks"],
+  ["Personal podcast creation", "Podcasts"],
 ];
 
 const picked = [
@@ -36,9 +36,17 @@ export function FeatureFunnel() {
     <div>
       <p className="label-mono">Seven features in scope</p>
       <ul className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-7">
-        {allFeatures.map((f) => (
-          <li key={f} className="border border-hairline px-3 py-3 text-xs leading-snug text-foreground/55">
-            {f}
+        {allFeatures.map(([f, area, rank]) => (
+          <li
+            key={f}
+            className={cn(
+              "flex flex-col justify-between gap-3 border px-3 py-3 text-xs leading-snug",
+              rank ? "border-case-highlight text-foreground" : "border-hairline text-foreground/50",
+            )}
+          >
+            <span>{f}</span>
+            <span className="label-mono text-[0.65rem]">{rank ? `Ranked ${rank}` : "Not ranked"}</span>
+            <span className="sr-only">{area}</span>
           </li>
         ))}
       </ul>
@@ -142,5 +150,47 @@ export function ScoringTable() {
         </table>
       </div>
     </div>
+  );
+}
+
+/** The two pricing levers the brief turned on. */
+export function PricingLevers() {
+  const levers = [
+    ["Today", "Raise the price", "A flat price per user means every increase hits all users equally.", false],
+    ["Lever 1", "Make Premium worth more", "Bundle popular features so future price increases are easier to justify.", true],
+    ["Lever 2", "Charge niche users extra", "Sell niche features as paid add-ons instead of giving them away.", true],
+  ] as const;
+  return (
+    <div className="grid gap-px bg-hairline md:grid-cols-3">
+      {levers.map(([tag, title, text, lever]) => (
+        <div key={tag} className="bg-background px-5 py-6 md:px-6 md:py-8">
+          <p className={cn("label-mono", lever ? "text-case-highlight" : "text-muted-foreground")}>{tag}</p>
+          <p className="mt-4 font-display text-xl leading-snug text-foreground">{title}</p>
+          <p className="mt-3 text-sm leading-snug text-foreground/75">{text}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** How the research separated behaviour from claims. */
+export function ResearchMethod() {
+  const steps = [
+    ["Asked", "Past behaviour", "Interviews anchored in \u201cthe last time you\u2026\u201d, not opinions."],
+    ["Left out", "Stated willingness to pay", "A weak signal, so those questions were dropped entirely."],
+    ["Found", "Discovery happens elsewhere", "Most found new music on Instagram, TikTok or through friends, then played it on Spotify."],
+  ] as const;
+  return (
+    <ol className="grid gap-px bg-hairline md:grid-cols-3">
+      {steps.map(([tag, title, text], i) => (
+        <li key={tag} className="bg-background px-5 py-6 md:px-6 md:py-8">
+          <p className={cn("label-mono", i === 1 ? "text-brand-ink" : "text-case-highlight")}>
+            <span className={cn(i === 1 && "bg-brand-gold px-1.5 py-0.5")}>{tag}</span>
+          </p>
+          <p className="mt-4 font-display text-xl leading-snug text-foreground">{title}</p>
+          <p className="mt-3 text-sm leading-snug text-foreground/75">{text}</p>
+        </li>
+      ))}
+    </ol>
   );
 }
