@@ -220,9 +220,9 @@ export function TarsTable() {
       <p className="label-mono">TARS per feature, of 100 riders in the target group</p>
       <ul className="mt-5 grid gap-px bg-hairline">
         {rows.map(([f, vals, read]) => (
-          <li key={f} className="grid gap-4 bg-background px-5 py-5 md:grid-cols-[10rem_minmax(0,1fr)_14rem] md:items-center md:px-6">
+          <li key={f} className="grid gap-4 bg-background px-5 py-5 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_minmax(0,1.3fr)] md:items-center md:gap-8 md:px-6">
             <span className="text-base text-foreground">{f}</span>
-            <span className="grid grid-cols-4 gap-2">
+            <span className="grid grid-cols-4 gap-3">
               {vals.map((v, i) => (
                 <span key={i} className="min-w-0">
                   <span className="block label-mono">{heads[i]}</span>
@@ -254,17 +254,27 @@ export function PriorityMatrix() {
   return (
     <figure>
       <p className="label-mono">Impact vs urgency, seven candidate features</p>
-      <div className="relative mt-5 hidden aspect-[16/9] border-b border-l border-foreground/30 md:block">
+      <div className="mt-5 hidden gap-12 md:grid md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] md:items-center">
+      <div className="relative ml-6 aspect-[4/3] border-b border-l border-foreground/30">
         <span className="absolute inset-y-0 left-1/2 w-px bg-hairline" />
         <span className="absolute inset-x-0 top-1/2 h-px bg-hairline" />
-        {FEATURES.map((p) => (
-          <span key={p.f} className="absolute flex -translate-x-1/2 translate-y-1/2 flex-col items-center" style={{ left: x(p.urgency), bottom: `calc(100% - ${y(p.impact)})` }}>
-            <span className={`block h-3 w-3 rounded-full ${p.chosen ? "bg-case-highlight" : "bg-foreground/30"}`} />
-            <span className={`mt-1 whitespace-nowrap text-xs ${p.chosen ? "text-foreground" : "text-muted-foreground"}`}>{p.f}</span>
+        {FEATURES.map((p, i) => (
+          <span key={p.f} aria-label={p.f} className={`absolute flex h-7 w-7 -translate-x-1/2 translate-y-1/2 items-center justify-center rounded-full font-mono text-xs ${p.chosen ? "bg-case-highlight text-case-highlight-foreground" : "border border-foreground/30 bg-background text-muted-foreground"}`} style={{ left: x(p.urgency), bottom: `calc(100% - ${y(p.impact)})` }}>
+            {i + 1}
           </span>
         ))}
         <span className="absolute -bottom-7 right-0 label-mono">Urgency →</span>
         <span className="absolute -left-1 top-0 -translate-x-full pr-2 label-mono [writing-mode:vertical-rl] rotate-180">Impact →</span>
+      </div>
+      <ol className="grid gap-px bg-hairline">
+        {FEATURES.map((p, i) => (
+          <li key={p.f} className="grid grid-cols-[1.75rem_minmax(0,1fr)_auto] items-baseline gap-3 bg-background py-2.5">
+            <span className={`font-mono text-xs ${p.chosen ? "text-case-highlight" : "text-muted-foreground"}`}>{i + 1}</span>
+            <span className={`min-w-0 text-sm ${p.chosen ? "text-foreground" : "text-muted-foreground"}`}>{p.f}</span>
+            <span className="font-mono text-xs text-muted-foreground">{p.impact.toFixed(1)} / {p.urgency}</span>
+          </li>
+        ))}
+      </ol>
       </div>
       <ol className="mt-5 grid gap-px bg-hairline md:hidden">
         {FEATURES.map((p) => (
@@ -292,13 +302,15 @@ export function GatedRoadmap() {
   return (
     <figure>
       <p className="label-mono">Work plan: two fixed quarters, then each step waits on a checkpoint</p>
-      <ol className="mt-5 grid gap-px bg-hairline sm:grid-cols-2 lg:grid-cols-5">
+      <ol className="mt-5 grid gap-px bg-hairline lg:grid-cols-5">
         {rows.map(([q, ships, gate, fixed]) => (
-          <li key={q} className="flex flex-col bg-background px-5 py-6 md:px-4">
-            <p className="label-mono">{q}</p>
-            <p className={`mt-2 self-start border px-2 py-0.5 font-mono text-xs ${fixed ? "border-foreground/30 text-foreground" : "border-case-highlight text-case-highlight"}`}>{fixed ? "Fixed" : "Gated"}</p>
-            <p className="mt-4 mb-6 text-sm leading-relaxed text-foreground">{ships}</p>
-            {gate && <p className="mt-6 border-t border-hairline pt-3 text-xs leading-relaxed text-case-highlight lg:mt-auto">Check: {gate}</p>}
+          <li key={q} className="grid gap-3 bg-background px-5 py-6 sm:grid-cols-[9rem_minmax(0,1fr)_minmax(0,1fr)] sm:gap-6 lg:flex lg:flex-col lg:gap-0 lg:px-4">
+            <div>
+              <p className="label-mono">{q}</p>
+              <p className={`mt-2 inline-block border px-2 py-0.5 font-mono text-xs ${fixed ? "border-foreground/30 text-foreground" : "border-case-highlight text-case-highlight"}`}>{fixed ? "Fixed" : "Gated"}</p>
+            </div>
+            <p className="text-sm leading-relaxed text-foreground lg:mt-4 lg:mb-6">{ships}</p>
+            {gate ? <p className="border-t border-hairline pt-3 text-xs leading-relaxed text-case-highlight sm:border-t-0 sm:pt-0 lg:mt-auto lg:border-t lg:pt-3">Check: {gate}</p> : <span className="hidden sm:block" />}
           </li>
         ))}
       </ol>

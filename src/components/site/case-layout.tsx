@@ -172,6 +172,7 @@ export function CaseSection({
   lead,
   accentClass,
   figure,
+  wide,
   children,
 }: {
   id: string;
@@ -180,6 +181,7 @@ export function CaseSection({
   lead?: string;
   accentClass: string;
   figure?: ReactNode;
+  wide?: ReactNode;
   children: ReactNode;
 }) {
   return (
@@ -199,6 +201,7 @@ export function CaseSection({
         </div>
       </div>
       {figure ? <div className="mt-12 md:mt-16">{figure}</div> : null}
+      {wide ? <div className="mt-12 space-y-14 md:mt-16 md:space-y-20">{wide}</div> : null}
     </section>
   );
 }

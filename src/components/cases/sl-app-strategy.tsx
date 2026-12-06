@@ -49,25 +49,21 @@ export function SlAppStrategyCase() {
               <BriefBox />
               <ResearchScope />
             </CaseSection>
-            <CaseSection id="problem" index="02" title="The real problem" lead="Most of the cost sits in SL card top-ups. Shops handle 76 per cent of them." accentClass={ACCENT} figure={<CaseFigure caption="Of 100 app users, from the course data."><AdoptionFunnel /></CaseFigure>}>
+            <CaseSection id="problem" index="02" title="The real problem" lead="Most of the cost sits in SL card top-ups. Shops handle 76 per cent of them." accentClass={ACCENT} figure={<CaseFigure caption="Of 100 app users, from the course data."><AdoptionFunnel /></CaseFigure>} wide={<TarsTable />}>
               <CostTrap />
               <p>The app sells at about 2 per cent, yet its share of card revenue fell from 6.1 to 3.5 per cent over the year. In 62 per cent of lost-card cases, the rider also lost the money on the card.</p>
-              <p><S>We first blamed the June redesign. The data did not support it.</S> App purchases held at about 250 a day through June, then fell in July when the 30-day ticket price changed, in every channel. I checked if it was seasonal:</p>
+              <p><S>We first blamed the June redesign. The data did not support it.</S> App purchases held at about 250 a day through June, then fell in July when the 30-day ticket price changed, in every channel. Last year's July showed the same dip, only smaller.</p>
               <SeasonCompare />
-              <p><S>The redesign did hurt daily use.</S> It removed saved stops from the start screen.</p>
+              <p><S>The redesign did hurt daily use.</S> It removed saved stops from the start screen, and fewer app opens included a departure board.</p>
               <BeforeAfter />
-              <p>We ran TARS on each feature. Riders who adopted a feature stayed, so the problem was adoption, and for scanning, satisfaction.</p>
-              <TarsTable />
+              <p>We then ran TARS on each feature. Riders who adopted a feature stayed, so the problem was adoption, and for scanning, satisfaction.</p>
             </CaseSection>
-            <CaseSection id="contribution" index="03" title="What we did" lead="We moved card top-ups and lost-card cases into the app, and added saved stops to bring riders back each day." accentClass={ACCENT}>
-              <p>We segmented riders by travel frequency first and payment method second.</p>
-              <SegmentGrid />
-              <p>Gate sales already cost only 5 per cent, so the app should not compete with the gate. It should do what the gate cannot: renew a card without a shop visit, and return the money when a card is lost. We scored seven features on impact and urgency.</p>
-              <PriorityMatrix />
+            <CaseSection id="contribution" index="03" title="What we did" lead="We moved card top-ups and lost-card cases into the app, and added saved stops to bring riders back each day." accentClass={ACCENT} wide={<><SegmentGrid /><PriorityMatrix /></>}>
+              <p>We segmented riders by travel frequency first and payment method second, and built for the largest cost driver: daily riders on the physical SL card.</p>
+              <p>Gate sales already cost only 5 per cent, so the app should not compete with the gate. It should do what the gate cannot: renew a card without a shop visit, and return the money when a card is lost. We then scored seven features on impact and urgency.</p>
             </CaseSection>
-            <CaseSection id="changed" index="04" title="What changed" lead="We delivered a strategy with a cost target and a metric for each priority." accentClass={ACCENT} figure={<CaseFigure caption="Targets in the strategy. Nothing was built, so none of these are results."><StrategyTargets /></CaseFigure>}>
+            <CaseSection id="changed" index="04" title="What changed" lead="We delivered a strategy with a cost target and a metric for each priority." accentClass={ACCENT} figure={<CaseFigure caption="Targets in the strategy. Nothing was built, so none of these are results."><StrategyTargets /></CaseFigure>} wide={<GatedRoadmap />}>
               <p>We handed in a two-page strategy and a three-page feature and work plan, Q4 2026 to Q1 2028. Two priorities cut cost: move top-ups to the app and reduce lost-card cases. The third, more reasons to open the app, supports them.</p>
-              <GatedRoadmap />
               <SavingsModel />
               <p>We cut both documents hard. A teacher asked us to move risks and assumptions into the strategy itself.</p>
               <WordCuts />
