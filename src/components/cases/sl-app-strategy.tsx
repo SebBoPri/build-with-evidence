@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Section } from "@/components/site/sections";
 import { CaseFigure, CaseFooter, CaseHeader, CaseIntro, CaseSection, ChapterNav, NextCase } from "@/components/site/case-layout";
-import { AdoptionFunnel, BeforeAfter, BriefBox, ChannelCost, CostTrap, DailyRiders, FeatureChoice, ResearchScope, SavingsModel, SeasonCompare, StrategyTargets, WordCuts } from "@/components/site/sl-app-graphics";
+import { AdoptionFunnel, BeforeAfter, BriefBox, ChannelCost, CostTrap, GatedRoadmap, PriorityMatrix, ResearchScope, SavingsModel, SeasonCompare, SegmentGrid, StrategyTargets, TarsTable, WordCuts } from "@/components/site/sl-app-graphics";
 
 const ACCENT = "text-case-highlight";
 const chapters = [
@@ -56,16 +56,18 @@ export function SlAppStrategyCase() {
               <SeasonCompare />
               <p><S>The redesign did hurt daily use.</S> It removed saved stops from the start screen.</p>
               <BeforeAfter />
-              <p>Riders who used a feature stayed: 97 per cent retention for departures, 92 per cent for card scanning. The problem was adoption.</p>
+              <p>We ran TARS on each feature. Riders who adopted a feature stayed, so the problem was adoption, and for scanning, satisfaction.</p>
+              <TarsTable />
             </CaseSection>
             <CaseSection id="contribution" index="03" title="What we did" lead="We moved card top-ups and lost-card cases into the app, and added saved stops to bring riders back each day." accentClass={ACCENT}>
               <p>We segmented riders by travel frequency first and payment method second.</p>
-              <DailyRiders />
-              <p>Gate sales already cost only 5 per cent, so the app should not compete with the gate. It should do what the gate cannot: renew a card without a shop visit, and return the money when a card is lost. We ranked seven features on impact and urgency.</p>
-              <FeatureChoice />
+              <SegmentGrid />
+              <p>Gate sales already cost only 5 per cent, so the app should not compete with the gate. It should do what the gate cannot: renew a card without a shop visit, and return the money when a card is lost. We scored seven features on impact and urgency.</p>
+              <PriorityMatrix />
             </CaseSection>
             <CaseSection id="changed" index="04" title="What changed" lead="We delivered a strategy with a cost target and a metric for each priority." accentClass={ACCENT} figure={<CaseFigure caption="Targets in the strategy. Nothing was built, so none of these are results."><StrategyTargets /></CaseFigure>}>
               <p>We handed in a two-page strategy and a three-page feature and work plan, Q4 2026 to Q1 2028. Two priorities cut cost: move top-ups to the app and reduce lost-card cases. The third, more reasons to open the app, supports them.</p>
+              <GatedRoadmap />
               <SavingsModel />
               <p>We cut both documents hard. A teacher asked us to move risks and assumptions into the strategy itself.</p>
               <WordCuts />

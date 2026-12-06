@@ -154,60 +154,157 @@ export function SeasonCompare() {
   );
 }
 
-export function DailyRiders() {
+const SEGMENTS: { name: string; card: number; app: number; tap: number; riders: string; trips: string; revenue: string }[] = [
+  { name: "Daily", card: 30, app: 17, tap: 6, riders: "53%", trips: "73%", revenue: "67%" },
+  { name: "Regular", card: 7, app: 2, tap: 5, riders: "13%", trips: "19%", revenue: "20%" },
+  { name: "Occasional", card: 11, app: 6, tap: 15, riders: "32%", trips: "8%", revenue: "13%" },
+];
+
+function Cell({ v, hot }: { v: number; hot?: boolean }) {
   return (
-    <div>
-      <p className="label-mono">Daily riders, the main segment</p>
-      <ul className="mt-5 space-y-4" aria-label="Daily riders' share">
-        {([["of SL cards", 48], ["of trips", 73], ["of revenue", 67]] as [string, number][]).map(([label, v]) => (
-          <li key={label} className="grid grid-cols-[4rem_minmax(0,1fr)] items-center gap-4">
-            <span className="font-display text-2xl text-case-highlight">{v}%</span>
-            <span className="min-w-0">
-              <span className="block text-sm text-foreground/90">{label}</span>
-              <span className="mt-2 block h-2 bg-hairline"><span className="block h-2 bg-case-highlight" style={{ width: `${v}%` }} /></span>
-            </span>
+    <span className={`flex h-14 items-center justify-center font-mono text-sm ${hot ? "bg-case-highlight text-case-highlight-foreground" : "text-foreground"}`} style={hot ? undefined : { backgroundColor: `color-mix(in oklab, var(--case-highlight) ${Math.round(v * 2.2)}%, transparent)` }}>
+      {v}%
+    </span>
+  );
+}
+
+export function SegmentGrid() {
+  return (
+    <figure>
+      <p className="label-mono">Segmentation: travel frequency x payment method, share of riders</p>
+      <div className="mt-5 hidden md:block">
+        <div className="grid grid-cols-[8rem_repeat(3,minmax(0,1fr))_repeat(3,4.5rem)] gap-px bg-hairline text-sm">
+          {["", "SL card", "App ticket", "Tap", "Riders", "Trips", "Revenue"].map((h, i) => (
+            <span key={i} className="bg-background px-3 py-2 label-mono">{h}</span>
+          ))}
+          {SEGMENTS.map((s) => (
+            <div key={s.name} className="contents">
+              <span className="flex items-center bg-background px-3 text-foreground">{s.name}</span>
+              <span className="bg-background"><Cell v={s.card} hot={s.name === "Daily"} /></span>
+              <span className="bg-background"><Cell v={s.app} /></span>
+              <span className="bg-background"><Cell v={s.tap} /></span>
+              {[s.riders, s.trips, s.revenue].map((x, i) => (
+                <span key={i} className="flex items-center justify-center bg-background font-mono text-sm text-muted-foreground">{x}</span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+      <ul className="mt-5 grid gap-px bg-hairline md:hidden">
+        {SEGMENTS.map((s) => (
+          <li key={s.name} className="bg-background px-5 py-5">
+            <p className="text-base text-foreground">{s.name}</p>
+            <p className="mt-1 text-sm text-muted-foreground">{s.riders} of riders, {s.trips} of trips, {s.revenue} of revenue</p>
+            <div className="mt-3 grid grid-cols-3 gap-px bg-hairline text-center">
+              {([["SL card", s.card], ["App", s.app], ["Tap", s.tap]] as [string, number][]).map(([l, v]) => (
+                <span key={l} className="bg-background"><span className="block pt-2 label-mono">{l}</span><Cell v={v} hot={s.name === "Daily" && l === "SL card"} /></span>
+              ))}
+            </div>
           </li>
         ))}
       </ul>
-    </div>
+      <figcaption className="mt-4 text-sm text-muted-foreground">Visitors, 3% of riders, mostly tap. Highlighted: daily riders on the physical SL card, 30% of all riders and the segment we built for.</figcaption>
+    </figure>
   );
 }
 
-export function FeatureChoice() {
-  const chosen = [
-    ["Card top-up", "Moves top-ups away from 30% shop commission"],
-    ["Card scanning", "Top-up needs a working scan first"],
-    ["Saved stops", "Gives riders a daily reason to open the app"],
+export function TarsTable() {
+  const rows: [string, string[], string][] = [
+    ["Card top-up", ["100", "3", "2", "<1"], "Riders never find it"],
+    ["Card scanning", ["100", "14", "13", "2"], "Riders stay, but are not satisfied"],
+    ["Departures", ["100", "93", "90", "43"], "A healthy daily habit"],
   ];
-  const rejected = [
-    ["Better trip planner", "62% of riders already plan in Google Maps"],
-    ["Crowding information", "Only 32% rated it important"],
+  const heads = ["Target", "Adopted", "Retained", "Satisfied"];
+  return (
+    <figure>
+      <p className="label-mono">TARS per feature, of 100 riders in the target group</p>
+      <ul className="mt-5 grid gap-px bg-hairline">
+        {rows.map(([f, vals, read]) => (
+          <li key={f} className="grid gap-4 bg-background px-5 py-5 md:grid-cols-[10rem_minmax(0,1fr)_14rem] md:items-center md:px-6">
+            <span className="text-base text-foreground">{f}</span>
+            <span className="grid grid-cols-4 gap-2">
+              {vals.map((v, i) => (
+                <span key={i} className="min-w-0">
+                  <span className="block label-mono">{heads[i]}</span>
+                  <span className={`mt-1 block font-display text-2xl ${i === 0 ? "text-muted-foreground" : "text-case-highlight"}`}>{v}</span>
+                </span>
+              ))}
+            </span>
+            <span className="text-sm text-muted-foreground">{read}</span>
+          </li>
+        ))}
+      </ul>
+    </figure>
+  );
+}
+
+const FEATURES: { f: string; impact: number; urgency: number; chosen?: boolean }[] = [
+  { f: "Card scanning", impact: 4.4, urgency: 7, chosen: true },
+  { f: "Saved stops", impact: 4.6, urgency: 5, chosen: true },
+  { f: "Card top-up", impact: 5.2, urgency: 3, chosen: true },
+  { f: "Wallet SL card", impact: 5.4, urgency: 3 },
+  { f: "Digital SL card", impact: 5.0, urgency: 1 },
+  { f: "Disruption alerts", impact: 4.6, urgency: 1 },
+  { f: "Ticket quick buy", impact: 4.4, urgency: 1 },
+];
+
+export function PriorityMatrix() {
+  const x = (u: number) => `${6 + (u / 8) * 88}%`;
+  const y = (i: number) => `${92 - ((i - 4.2) / 1.4) * 84}%`;
+  return (
+    <figure>
+      <p className="label-mono">Impact vs urgency, seven candidate features</p>
+      <div className="relative mt-5 hidden aspect-[16/9] border-b border-l border-foreground/30 md:block">
+        <span className="absolute inset-y-0 left-1/2 w-px bg-hairline" />
+        <span className="absolute inset-x-0 top-1/2 h-px bg-hairline" />
+        {FEATURES.map((p) => (
+          <span key={p.f} className="absolute flex -translate-x-1/2 translate-y-1/2 flex-col items-center" style={{ left: x(p.urgency), bottom: `calc(100% - ${y(p.impact)})` }}>
+            <span className={`block h-3 w-3 rounded-full ${p.chosen ? "bg-case-highlight" : "bg-foreground/30"}`} />
+            <span className={`mt-1 whitespace-nowrap text-xs ${p.chosen ? "text-foreground" : "text-muted-foreground"}`}>{p.f}</span>
+          </span>
+        ))}
+        <span className="absolute -bottom-7 right-0 label-mono">Urgency →</span>
+        <span className="absolute -left-1 top-0 -translate-x-full pr-2 label-mono [writing-mode:vertical-rl] rotate-180">Impact →</span>
+      </div>
+      <ol className="mt-5 grid gap-px bg-hairline md:hidden">
+        {FEATURES.map((p) => (
+          <li key={p.f} className="grid grid-cols-[minmax(0,1fr)_auto] gap-3 bg-background px-5 py-3">
+            <span className={`min-w-0 ${p.chosen ? "text-foreground" : "text-muted-foreground"}`}>{p.f}</span>
+            <span className={`font-mono text-xs ${p.chosen ? "text-case-highlight" : "text-muted-foreground"}`}>impact {p.impact.toFixed(1)} · urgency {p.urgency}</span>
+          </li>
+        ))}
+      </ol>
+      <figcaption className="mt-10 text-sm leading-relaxed text-muted-foreground">
+        <span className="text-foreground">Chosen, in accent.</span> Impact scored on five factors: size of opportunity, strategic link, problem severity, business impact in SEK and frequency. Scanning ranks most urgent because top-up needs a working scan. A better trip planner and crowding information were cut before scoring: 62% already plan in Google Maps, and only 32% rated crowding important.
+      </figcaption>
+    </figure>
+  );
+}
+
+export function GatedRoadmap() {
+  const rows: [string, string, string, boolean][] = [
+    ["Q4 2026", "Scan fix, saved card, top-up from the saved card", "Scan failures under 5% before top-up is promoted", true],
+    ["Q1 2027", "Top-up onboarding to a test group, My Stops on the start screen", "Test group tops up more than other cardholders before full rollout", true],
+    ["Q2 2027", "Wallet SL card if the gates accept it, disruption alerts, quick buy", "Go or no-go on Wallet from SL's answer on the gates", false],
+    ["Q3 2027", "Disruption alerts, quick buy, block and restore", "Alerts reach riders who saved a stop", false],
+    ["Q4 2027 to Q1 2028", "Block and restore a lost card, digital SL card", "", false],
   ];
   return (
-    <div className="grid gap-px bg-hairline md:grid-cols-2">
-      <div className="bg-background px-5 py-6 md:px-6">
-        <p className="label-mono">Chosen, in order</p>
-        <ol className="mt-5 space-y-4">
-          {chosen.map(([f, why], i) => (
-            <li key={f} className="grid grid-cols-[2rem_minmax(0,1fr)] gap-2">
-              <span className="font-mono text-sm text-case-highlight">0{i + 1}</span>
-              <span className="min-w-0"><span className="block text-base text-foreground">{f}</span><span className="block text-sm text-muted-foreground">{why}</span></span>
-            </li>
-          ))}
-        </ol>
-      </div>
-      <div className="bg-background px-5 py-6 md:px-6">
-        <p className="label-mono">Rejected</p>
-        <ul className="mt-5 space-y-4">
-          {rejected.map(([f, why]) => (
-            <li key={f}><span className="block text-base text-muted-foreground line-through">{f}</span><span className="block text-sm text-muted-foreground">{why}</span></li>
-          ))}
-        </ul>
-      </div>
-    </div>
+    <figure>
+      <p className="label-mono">Work plan: two fixed quarters, then each step waits on a checkpoint</p>
+      <ol className="mt-5 grid gap-px bg-hairline sm:grid-cols-2 lg:grid-cols-5">
+        {rows.map(([q, ships, gate, fixed]) => (
+          <li key={q} className="flex flex-col bg-background px-5 py-6 md:px-4">
+            <p className="label-mono">{q}</p>
+            <p className={`mt-2 self-start border px-2 py-0.5 font-mono text-xs ${fixed ? "border-foreground/30 text-foreground" : "border-case-highlight text-case-highlight"}`}>{fixed ? "Fixed" : "Gated"}</p>
+            <p className="mt-4 mb-6 text-sm leading-relaxed text-foreground">{ships}</p>
+            {gate && <p className="mt-6 border-t border-hairline pt-3 text-xs leading-relaxed text-case-highlight lg:mt-auto">Check: {gate}</p>}
+          </li>
+        ))}
+      </ol>
+    </figure>
   );
 }
-
 export function SavingsModel() {
   return (
     <div className="grid gap-px bg-hairline sm:grid-cols-2">
@@ -244,3 +341,4 @@ export function WordCuts() {
     </ul>
   );
 }
+
