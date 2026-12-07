@@ -1,6 +1,6 @@
 import { Section } from "@/components/site/sections";
 import { CaseFigure, CaseFooter, CaseHeader, CaseIntro, CaseSection, ChapterNav, NextCase } from "@/components/site/case-layout";
-import { EngagementLadder, EveningRunSheet, OwnershipSplit } from "@/components/site/tedxfika-graphics";
+import { AssumptionShift, ConceptFilter, ConstraintMap, EngagementLadder, EveningRunSheet, OwnershipSplit } from "@/components/site/tedxfika-graphics";
 import tedxTeam from "@/assets/tedxfika-team.jpg.asset.json";
 
 
@@ -52,14 +52,16 @@ export function TedxFikaCase() {
         <ChapterNav chapters={chapters} accentClass={ACCENT} />
         <Section>
           <div className="mx-auto max-w-[72rem] space-y-20 md:space-y-24">
-            <CaseSection id="situation" index="01" title="The situation" lead="700 people one night a year, then nothing." accentClass={ACCENT}>
+            <CaseSection id="situation" index="01" title="The situation" lead="700 people one night a year, then nothing." accentClass={ACCENT} figure={<CaseFigure caption="From the sprint board: starting assumptions and the riskiest one."><AssumptionShift /></CaseFigure>}>
               <p>In a one-week sprint, we were asked to develop a concept for TEDxStockholm. The organisation fills a room with around 700 people at its flagship event, but has no next step between buying a ticket and joining the core team. Every year, the audience has to be rebuilt from scratch.</p>
+              <p>We started from three assumptions and named the riskiest one before doing any research, so the sprint would test it instead of confirming it.</p>
             </CaseSection>
-            <CaseSection id="problem" index="02" title="The real problem" lead="Not a lack of interest. A lack of a next step." accentClass={ACCENT}>
+            <CaseSection id="problem" index="02" title="The real problem" lead="Not a lack of interest. A lack of a next step." accentClass={ACCENT} figure={<CaseFigure caption="Constraints from interviews with two TEDxStockholm organisers, and the problem statement they led to."><ConstraintMap /></CaseFigure>}>
               <p>People left the event inspired, but nothing turned that into continued involvement. TEDxStockholm had run salons before and let them lapse, so any new format had to be cheap enough to survive on volunteers alone. Research on networking pointed the same way: wanting to connect doesn’t lead to new connections unless the format is designed for it.</p>
             </CaseSection>
             <section id="contribution" className="scroll-mt-36 space-y-12 md:space-y-16">
               <CaseSection id="contribution-body" index="03" title="What we did" lead="One talk, one question, one room, once a month." accentClass={ACCENT} figure={<CaseFigure caption="The proposed engagement ladder."><EngagementLadder /></CaseFigure>}>
+                <p>We explored several directions, then filtered them against the constraints from the interviews. Only one survived all three.</p>
                 <p>TEDxFika is a 90-minute monthly gathering: one screened TED Talk, tables of six, one question per table, coffee and a bulle. A 50 SEK fee covers the coffee, and there’s a cap of 35 people.</p>
                 <ul className="space-y-6">
                   <li><strong className="font-medium text-foreground">Built to run on two volunteers.</strong> Tables are hosted by people who came the month before, so every evening recruits the next one.</li>
@@ -67,6 +69,7 @@ export function TedxFikaCase() {
                   <li><strong className="font-medium text-foreground">A ladder, not an event.</strong> Attend, participate, contribute, own. TEDxStockholm keeps the format and the brand, and the community owns the narrative.</li>
                 </ul>
               </CaseSection>
+              <CaseFigure caption="Directions explored in the sprint, filtered by the constraints."><ConceptFilter /></CaseFigure>
               <CaseFigure caption="Proposed evening sequence within the 18:00 to 20:00 window."><EveningRunSheet /></CaseFigure>
               <CaseFigure caption="The proposed ownership split."><OwnershipSplit /></CaseFigure>
             </section>

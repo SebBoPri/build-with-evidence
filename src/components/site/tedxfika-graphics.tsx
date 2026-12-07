@@ -53,3 +53,78 @@ export function OwnershipSplit() {
     </dl>
   );
 }
+/** Constraints surfaced in the organiser interviews. */
+export function ConstraintMap() {
+  const items = [
+    ["Budget", "No budget for a new programme"],
+    ["People", "Run entirely by volunteers"],
+    ["Data", "No baseline data on the audience"],
+    ["Audience", "Attendees used to watching, not taking part"],
+    ["Rhythm", "One flagship event a year"],
+  ];
+  return (
+    <div>
+      <dl className="grid gap-px bg-hairline sm:grid-cols-2 lg:grid-cols-5">
+        {items.map(([label, text]) => (
+          <div key={label} className="bg-background px-5 py-6">
+            <dt className="label-mono text-case-highlight">{label}</dt>
+            <dd className="mt-3 text-sm leading-relaxed text-foreground">{text}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="mt-6 max-w-3xl font-display text-xl leading-snug text-foreground md:text-2xl">
+        Brand relevance and community energy are both tied to a single annual moment, with no structure in between to keep either alive.
+      </p>
+    </div>
+  );
+}
+
+/** Starting assumptions and the one the team chose to test first. */
+export function AssumptionShift() {
+  return (
+    <div className="grid gap-px bg-hairline md:grid-cols-[2fr_1fr]">
+      <div className="bg-background px-5 py-6 md:px-6">
+        <p className="label-mono text-muted-foreground">Starting assumptions</p>
+        <ol className="mt-4 space-y-3 text-sm text-foreground">
+          <li><span className="font-mono text-xs text-case-highlight">01</span> People are not engaging</li>
+          <li><span className="font-mono text-xs text-case-highlight">02</span> There is no community</li>
+          <li><span className="font-mono text-xs text-case-highlight">03</span> The content is not attractive enough</li>
+        </ol>
+      </div>
+      <div className="bg-case-highlight px-5 py-6 text-case-highlight-foreground md:px-6">
+        <p className="label-mono text-case-highlight-foreground/70">Riskiest assumption</p>
+        <p className="mt-4 font-display text-xl leading-snug">That engagement is the main problem.</p>
+        <p className="mt-4 text-sm text-case-highlight-foreground/80">What would change our mind? Facts.</p>
+      </div>
+    </div>
+  );
+}
+
+/** Directions explored before converging. No rejection reasons beyond the shared constraints. */
+export function ConceptFilter() {
+  return (
+    <div className="grid items-stretch gap-px bg-hairline md:grid-cols-3">
+      <div className="bg-background px-5 py-6">
+        <p className="label-mono text-muted-foreground">Explored</p>
+        <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
+          <li>Discussion threads on a forum</li>
+          <li>Messaging channels with a one-page kit</li>
+          <li>Corporate partner sponsorship</li>
+          <li>Speaker-led hangouts</li>
+        </ul>
+      </div>
+      <div className="bg-background px-5 py-6">
+        <p className="label-mono text-muted-foreground">Filtered by</p>
+        <ul className="mt-4 space-y-2 text-sm text-foreground">
+          <li>No budget</li>
+          <li>Low organiser overhead</li>
+          <li>Keeps itself going</li>
+        </ul>
+      </div>
+      <div className="bg-brand-gold px-5 py-6 text-brand-ink">
+        <p className="label-mono text-brand-ink/70">Chosen</p>
+        <p className="mt-4 font-display text-2xl leading-snug">One talk, one question, one room.</p>
+      </div>
+    </div>
+  );
+}
