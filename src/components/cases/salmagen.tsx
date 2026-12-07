@@ -11,6 +11,7 @@ import {
 import salmagenHero from "@/assets/salmagen-hero.webp.asset.json";
 import iceRescue from "@/assets/ice-rescue-training.jpg.asset.json";
 import nixProcessSketch from "@/assets/nix-process-sketch.jpg.asset.json";
+import { AssumptionSequence, LoadPath, TwoContexts, TwoFailures } from "@/components/site/salmagen-graphics";
 
 
 const ACCENT = "text-case-highlight";
@@ -91,6 +92,7 @@ export function SalmagenCase() {
               index="02"
               title="The real problem"
               lead="The person in the water is one problem. The person pulling them out is the other."
+              wide={<TwoFailures />}
             >
               <p>
                 We studied how rescues actually play out: interviews with skaters, literature from
@@ -117,6 +119,12 @@ export function SalmagenCase() {
               index="03"
               title="What we did"
               lead="Make the wrong action physically impossible, not the right action clearer."
+              wide={
+                <>
+                  <TwoContexts />
+                  <LoadPath />
+                </>
+              }
             >
               <ul className="space-y-8">
                 <li className="grid gap-6 sm:grid-cols-2 sm:items-start">
@@ -139,19 +147,9 @@ export function SalmagenCase() {
                   </figure>
                 </li>
                 <li className="border-t border-hairline pt-6">
-                  <span className="text-foreground">Requirements from failure modes.</span> The load
-                  runs through the vest rather than through webbing never rated to lift a person,
-                  and a buoyancy element rights a face-down person before the pulling begins.
-                </li>
-                <li className="border-t border-hairline pt-6">
                   <span className="text-foreground">Built to glide.</span> A low-friction front lets
                   the person slide out over the ice edge while their companion pulls, like a seal on
                   its belly. Hence the name: Sälmagen, &ldquo;seal belly&rdquo;.
-                </li>
-                <li className="border-t border-hairline pt-6">
-                  <span className="text-foreground">Interface split by stress level.</span> The
-                  emergency side can&rsquo;t be got wrong. The mounting side carries a printed
-                  label, because mounting happens calmly at home and can afford to be learned.
                 </li>
               </ul>
             </CaseSection>
@@ -189,35 +187,11 @@ export function SalmagenCase() {
                   A safety product only works if it&rsquo;s worn on the day it&rsquo;s needed.
               </blockquote>
 
-              <div className="mt-12 grid gap-px bg-case-highlight-foreground/20 md:grid-cols-3">
-                {[
-                  [
-                    "Assumption",
-                    "Skaters would wear the vest over their own backpack on every ordinary tour.",
-                  ],
-                  [
-                    "Test today",
-                    "Give club members a simple mock-up to wear on several ordinary tours.",
-                  ],
-                  [
-                    "Kill-line",
-                    "Stop if most remove it, leave it at home, or need a different backpack.",
-                  ],
-                ].map(([label, text]) => (
-                  <div key={label} className="bg-case-highlight px-5 py-6 md:px-6 md:py-8">
-                    <p className="label-mono text-case-highlight-foreground/60">{label}</p>
-                    <p className="mt-4 text-[1rem] leading-relaxed text-case-highlight-foreground/90">
-                      {text}
-                    </p>
-                  </div>
-                ))}
-              </div>
+              <AssumptionSequence />
 
               <div className="mt-10 grid gap-8 text-[1rem] leading-relaxed text-case-highlight-foreground/75 md:grid-cols-2">
                 <p>
-                  Two other assumptions also remained open: whether the low-friction front reduced
-                  pulling force, and whether the design could depend on a backpack the team did not
-                  control.
+                  Assumptions 02 and 03 stayed open too. They only matter if the vest is worn.
                 </p>
                 <p>
                   The wear test comes first. If the vest is not there when the ice breaks, the rest
