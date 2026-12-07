@@ -8,12 +8,9 @@ import {
   ChapterNav,
   NextCase,
 } from "@/components/site/case-layout";
-import heroDq from "@/assets/hero-dq.png.asset.json";
-import heroDqWebp from "@/assets/hero-dq.webp.asset.json";
 import reviewMeeting from "@/assets/dq-review-meeting.png.asset.json";
 import reviewMeetingWebp from "@/assets/dq-review-meeting.webp.asset.json";
-import dqProcess from "@/assets/dq-process.png.asset.json";
-import dqProcessWebp from "@/assets/dq-process.webp.asset.json";
+import { PreventionProposal, RemediationLoop, ResolutionFunnel, VisibilityShift } from "@/components/site/dq-graphics";
 
 
 
@@ -80,6 +77,10 @@ export function DataQualityCase() {
                 clear picture of how many issues existed, where they were, or what needed to be
                 fixed before go-live.
               </p>
+              <p>
+                With a fixed go-live date, an unsized problem is a risk nobody can manage. Payroll
+                depends on this data, so guessing was not an option.
+              </p>
             </CaseSection>
 
             <CaseSection
@@ -88,26 +89,12 @@ export function DataQualityCase() {
               title="Making the problem visible"
               accentClass={ACCENT}
               lead="Measure what had previously been a gut feeling."
-              figure={
-                <CaseFigure caption="Thousands of issues, filtered down to a list that could be worked through. Illustration, not a screenshot.">
-                  <picture>
-                    <source srcSet={heroDqWebp.url} type="image/webp" />
-                    <img
-                      src={heroDq.url}
-                      alt="Illustration: a dense tangled cloud of many coloured points joined by chaotic curved lines on the left passes through four upright translucent panes, one colour each, and emerges on the right as four neat, evenly spaced horizontal rows of dots"
-                      width={1376}
-                      height={768}
-                      className="natural w-full"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </picture>
-                </CaseFigure>
-              }
+              wide={<VisibilityShift />}
             >
               <p>
                 As Product Owner, I owned a Power BI solution that monitored HR data quality and
-                gave stakeholders a shared view of the issues and their scale.
+                gave stakeholders a shared view of the issues and their scale. Leadership saw the size of
+                the problem; the people fixing it saw a list they could work through.
               </p>
               <p>
                 The analysis surfaced more than 10,000 data quality issues. With the problem now
@@ -122,22 +109,7 @@ export function DataQualityCase() {
               title="From measurement to action"
               accentClass={ACCENT}
               lead="Prioritise the issues with the most impact, then stop them coming back."
-              figure={
-                <CaseFigure caption="The process: detect, report, fix, then feed the fix back into the systems. Illustration, not a screenshot.">
-                  <picture>
-                    <source srcSet={dqProcessWebp.url} type="image/webp" />
-                    <img
-                      src={dqProcess.url}
-                      alt="Illustration of the data quality process in three steps: a DQ engine reading HR systems, an errors report, and a remediation team of three people, with two return paths back into the systems labelled Correct and Implement"
-                      width={1536}
-                      height={1024}
-                      className="natural w-full"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </picture>
-                </CaseFigure>
-              }
+              wide={<RemediationLoop />}
             >
               <p>
                 I worked with HR business partners and other stakeholders to identify and
@@ -151,7 +123,14 @@ export function DataQualityCase() {
               </p>
             </CaseSection>
 
-            <CaseSection id="outcome" index="04" title="The outcome" accentClass={ACCENT} lead="Over 8,000 issues identified and resolved before go-live.">
+            <CaseSection
+              id="outcome"
+              index="04"
+              title="The outcome"
+              accentClass={ACCENT}
+              lead="Over 8,000 issues identified and resolved before go-live."
+              wide={<ResolutionFunnel />}
+            >
               <p>
                 More than 8,000 issues were identified and resolved ahead of go-live. Payroll ran without
                 problems after the migration, and a process was in place to manage data quality
@@ -174,6 +153,7 @@ export function DataQualityCase() {
                   evidence to identify which processes needed to change.
                 </p>
               </div>
+              <PreventionProposal />
             </section>
           </div>
         </Section>
