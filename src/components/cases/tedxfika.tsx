@@ -1,10 +1,21 @@
 import { Section } from "@/components/site/sections";
 import { CaseFigure, CaseFooter, CaseHeader, CaseIntro, CaseSection, ChapterNav, NextCase } from "@/components/site/case-layout";
 import { AssumptionShift, ConceptFilter, ConstraintMap, EngagementLadder, EveningRunSheet, OwnershipSplit } from "@/components/site/tedxfika-graphics";
+import type { ReactNode } from "react";
 import tedxTeam from "@/assets/tedxfika-team.jpg.asset.json";
 
 
 const ACCENT = "text-case-highlight";
+/** Figure with its caption aligned to the graphic's own left edge. */
+function Fig({ caption, children }: { caption: string; children: ReactNode }) {
+  return (
+    <figure>
+      {children}
+      <figcaption className="mt-4 px-5 text-xs md:px-6 leading-relaxed text-muted-foreground">{caption}</figcaption>
+    </figure>
+  );
+}
+
 const chapters = [
   ["01", "The situation", "situation"],
   ["02", "The real problem", "problem"],
@@ -52,15 +63,20 @@ export function TedxFikaCase() {
         <ChapterNav chapters={chapters} accentClass={ACCENT} />
         <Section>
           <div className="mx-auto max-w-[72rem] space-y-20 md:space-y-24">
-            <CaseSection id="situation" index="01" title="The situation" lead="700 people one night a year, then nothing." accentClass={ACCENT} figure={<CaseFigure caption="From the sprint board: starting assumptions and the riskiest one."><AssumptionShift /></CaseFigure>}>
+            <CaseSection id="situation" index="01" title="The situation" lead="700 people one night a year, then nothing." accentClass={ACCENT} figure={<Fig caption="From the sprint board: starting assumptions and the riskiest one."><AssumptionShift /></Fig>}>
               <p>In a one-week sprint, we were asked to develop a concept for TEDxStockholm. The organisation fills a room with around 700 people at its flagship event, but has no next step between buying a ticket and joining the core team. Every year, the audience has to be rebuilt from scratch.</p>
               <p>We started from three assumptions and named the riskiest one before doing any research, so the sprint would test it instead of confirming it.</p>
             </CaseSection>
-            <CaseSection id="problem" index="02" title="The real problem" lead="Not a lack of interest. A lack of a next step." accentClass={ACCENT} figure={<CaseFigure caption="Constraints from interviews with two TEDxStockholm organisers, and the problem statement they led to."><ConstraintMap /></CaseFigure>}>
+            <CaseSection id="problem" index="02" title="The real problem" lead="Not a lack of interest. A lack of a next step." accentClass={ACCENT} figure={<Fig caption="Constraints from interviews with two TEDxStockholm organisers."><ConstraintMap /></Fig>}>
               <p>People left the event inspired, but nothing turned that into continued involvement. TEDxStockholm had run salons before and let them lapse, so any new format had to be cheap enough to survive on volunteers alone. Research on networking pointed the same way: wanting to connect doesn’t lead to new connections unless the format is designed for it.</p>
+              <blockquote className="border-l-2 border-case-highlight pl-5 font-display text-xl leading-snug text-foreground md:text-2xl">Brand relevance and community energy are both tied to a single annual moment, with no structure in between to keep either alive.</blockquote>
             </CaseSection>
-            <section id="contribution" className="scroll-mt-36 space-y-12 md:space-y-16">
-              <CaseSection id="contribution-body" index="03" title="What we did" lead="One talk, one question, one room, once a month." accentClass={ACCENT} figure={<CaseFigure caption="The proposed engagement ladder."><EngagementLadder /></CaseFigure>}>
+            <CaseSection id="contribution" index="03" title="What we did" lead="One talk, one question, one room, once a month." accentClass={ACCENT} wide={<>
+              <Fig caption="Directions explored in the sprint, filtered by the constraints."><ConceptFilter /></Fig>
+              <Fig caption="The proposed engagement ladder."><EngagementLadder /></Fig>
+              <Fig caption="Proposed evening sequence within the 18:00 to 20:00 window."><EveningRunSheet /></Fig>
+              <Fig caption="The proposed ownership split."><OwnershipSplit /></Fig>
+            </>}>
                 <p>We explored several directions, then filtered them against the constraints from the interviews. Only one survived all three.</p>
                 <p>TEDxFika is a 90-minute monthly gathering: one screened TED Talk, tables of six, one question per table, coffee and a bulle. A 50 SEK fee covers the coffee, and there’s a cap of 35 people.</p>
                 <ul className="space-y-6">
@@ -68,11 +84,7 @@ export function TedxFikaCase() {
                   <li><strong className="font-medium text-foreground">The conversation continues.</strong> Each table’s takeaway goes up on the TEDx Forum the next morning, which also shows the core team what the community cares about.</li>
                   <li><strong className="font-medium text-foreground">A ladder, not an event.</strong> Attend, participate, contribute, own. TEDxStockholm keeps the format and the brand, and the community owns the narrative.</li>
                 </ul>
-              </CaseSection>
-              <CaseFigure caption="Directions explored in the sprint, filtered by the constraints."><ConceptFilter /></CaseFigure>
-              <CaseFigure caption="Proposed evening sequence within the 18:00 to 20:00 window."><EveningRunSheet /></CaseFigure>
-              <CaseFigure caption="The proposed ownership split."><OwnershipSplit /></CaseFigure>
-            </section>
+            </CaseSection>
             <CaseSection id="changed" index="04" title="What changed" lead="A format TEDxStockholm could run next month." accentClass={ACCENT}>
               <p>We pitched TEDxFika to TEDxStockholm with a lean canvas, a full facilitation template and a single success metric: the share of returning faces.</p>
             </CaseSection>
