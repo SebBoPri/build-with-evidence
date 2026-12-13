@@ -7,6 +7,7 @@ import {
   PortfolioHeader,
   StudioHeader,
 } from "@/components/site/case-layout";
+import { PortfolioHero } from "@/components/site/portfolio-hero";
 import { casePath, useSiteVariant } from "@/components/site/site-variant";
 
 export function WorkIndex() {
@@ -16,12 +17,12 @@ export function WorkIndex() {
       {variant === "portfolio" ? <PortfolioHeader /> : <StudioHeader />}
 
       <main>
-        {/* Statement */}
+        {variant === "portfolio" ? <PortfolioHero /> : (
         <section>
           <div className="mx-auto w-full max-w-[84rem] px-6 pb-16 pt-24 md:px-10 md:pb-20 md:pt-32">
-            <WorkLabel className="fade-up">{variant === "portfolio" ? "Portfolio" : "Work"}</WorkLabel>
+            <WorkLabel className="fade-up">Work</WorkLabel>
             <h1 className="fade-up delay-1 mt-10 max-w-4xl font-display text-5xl leading-[1.05] tracking-tight text-foreground md:text-7xl">
-              {variant === "portfolio" ? "Work that shows how I think." : "Cases and work that show how I think."}
+              Cases and work that show how I think.
             </h1>
             <p className="fade-up delay-2 mt-10 max-w-2xl text-xl font-light leading-relaxed text-muted-foreground md:text-2xl">
               Every case follows the same shape: the question, the risk, the evidence, the
@@ -30,6 +31,7 @@ export function WorkIndex() {
             </p>
           </div>
         </section>
+        )}
 
         {/* Featured grid */}
         <section>
