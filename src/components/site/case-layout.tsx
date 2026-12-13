@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useLocation } from "@tanstack/react-router";
 import { Wordmark } from "@/components/site/brand";
 import { CtaButton } from "@/components/site/cta-button";
 import { cn } from "@/lib/utils";
@@ -303,6 +303,46 @@ export function CaseIntro({
   );
 }
 
+type PortfolioNextCase = {
+  slug: CaseSlug;
+  title: string;
+  context: string;
+  surfaceClass: string;
+};
+
+const portfolioNextCases: Record<CaseSlug, PortfolioNextCase> = {
+  "sl-app-strategy": {
+    slug: "data-quality-migration",
+    title: "Sizing an unknown risk before a fixed go-live",
+    context: "HR data migration, 2022 to 2024",
+    surfaceClass: "bg-brand-gold text-brand-ink",
+  },
+  "data-quality-migration": {
+    slug: "spotify-feature-prioritisation",
+    title: "Testing value before building: which Spotify features first?",
+    context: "Hyper Island course project, September 2026",
+    surfaceClass: "bg-brand-ink text-primary-foreground",
+  },
+  "spotify-feature-prioritisation": {
+    slug: "salmagen",
+    title: "When the user can't think straight, remove the wrong choice",
+    context: "University thesis, 2018",
+    surfaceClass: "bg-case-highlight text-case-highlight-foreground",
+  },
+  salmagen: {
+    slug: "tedxfika",
+    title: "Keeping a 700-person audience engaged between events",
+    context: "Hyper Island sprint, September 2026",
+    surfaceClass: "bg-brand-gold text-brand-ink",
+  },
+  tedxfika: {
+    slug: "sl-app-strategy",
+    title: "Cutting SL's sales costs by moving riders from shops to the app",
+    context: "Hyper Island course project, December 2026",
+    surfaceClass: "bg-case-highlight text-case-highlight-foreground",
+  },
+};
+
 export function NextCase({
   to,
   title,
@@ -315,7 +355,17 @@ export function NextCase({
   surfaceClass: string;
 }) {
   const variant = useSiteVariant();
-  const target = casePath(variant, to.replace("/work/", "") as CaseSlug);
+  const pathname = useLocation({ select: (location) => location.pathname });
+  const currentSlug = pathname.split("/").filter(Boolean).pop();
+  const portfolioNext = variant === "portfolio" && currentSlug && currentSlug in portfolioNextCases
+    ? portfolioNextCases[currentSlug as CaseSlug]
+    : undefined;
+  const target = portfolioNext
+    ? casePath(variant, portfolioNext.slug)
+    : casePath(variant, to.replace("/work/", "") as CaseSlug);
+  const nextTitle = portfolioNext?.title ?? title;
+  const nextContext = portfolioNext?.context ?? context;
+  const nextSurfaceClass = portfolioNext?.surfaceClass ?? surfaceClass;
   return (
     <section className="mx-auto w-full max-w-[72rem] px-6 py-16 md:px-10 md:py-24">
       <p className="label-mono">Next case</p>
@@ -323,11 +373,11 @@ export function NextCase({
         to={target}
         className={cn(
           "next-case-card group mt-6 block px-7 py-10 transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground md:px-12 md:py-14",
-          surfaceClass,
+          nextSurfaceClass,
         )}
       >
-        <p className="label-mono opacity-70">{context}</p>
-        <p className="mt-5 max-w-3xl font-display text-3xl leading-tight md:text-5xl">{title}</p>
+        <p className="label-mono opacity-70">{nextContext}</p>
+        <p className="mt-5 max-w-3xl font-display text-3xl leading-tight md:text-5xl">{nextTitle}</p>
         <p className="mt-8 text-sm">
           Read the case <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-1">&rarr;</span>
         </p>
