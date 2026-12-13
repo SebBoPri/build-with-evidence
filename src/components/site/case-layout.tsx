@@ -37,9 +37,29 @@ export function PortfolioContact() {
       <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
         I&rsquo;m happy to walk through any of these cases in more detail.
       </p>
-      <CtaButton href={`mailto:${PORTFOLIO_EMAIL}`} className="mt-8">
-        {PORTFOLIO_EMAIL}
-      </CtaButton>
+      <div className="mt-8 flex flex-wrap items-center gap-3">
+        <a
+          href={`mailto:${PORTFOLIO_EMAIL}`}
+          className="btn-solid inline-flex h-10 items-center bg-primary px-4 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90"
+        >
+          Email me
+        </a>
+        <a
+          href="https://www.linkedin.com/in/sebastian-bouvier/"
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex h-10 items-center border border-input px-4 text-xs font-medium text-foreground transition-colors hover:border-foreground"
+        >
+          LinkedIn
+        </a>
+        <a
+          href="/Sebastian-Bouvier-CV.pdf"
+          download
+          className="inline-flex h-10 items-center border border-input px-4 text-xs font-medium text-foreground transition-colors hover:border-foreground"
+        >
+          Download CV (PDF)
+        </a>
+      </div>
     </div>
   );
 }
