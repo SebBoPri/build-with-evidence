@@ -17,3 +17,8 @@
 - [x] Replace the /portfolio hero with the personal positioning layout: eyebrow, headline, body, "Open to" line, three buttons, facts row. /work unchanged.
 - [ ] CV PDF not supplied yet. The "Download CV (PDF)" button points to /Sebastian-Bouvier-CV.pdf, which 404s until the file is added to public/.
 - [ ] Optional: phone headline breaks over five lines and the buttons sit below the fold at 375px. Tighten the phone type size only if the user asks.
+
+## Portfolio case list (Dec 13 2026)
+- [x] Reorder /portfolio into three featured cards and a compact More work list, leaving /work unchanged.
+- [x] Rename the portfolio data quality card and case title to "Sizing an unknown risk before a fixed go-live".
+- [x] Verify links, removed entries and tags, and layouts at 375 / 768 / 1440.

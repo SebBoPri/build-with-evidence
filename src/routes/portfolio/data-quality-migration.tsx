@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { DataQualityCase } from "@/components/cases/data-quality-migration";
 
-const title = "Turning data quality concerns into measurable action | Sebastian Bouvier";
+const title = "Sizing an unknown risk before a fixed go-live | Sebastian Bouvier";
 const description = "How a data quality process turned migration concerns into a list that could be worked through before go-live.";
 
 export const Route = createFileRoute("/portfolio/data-quality-migration")({

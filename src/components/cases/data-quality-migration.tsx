@@ -11,6 +11,7 @@ import {
 import reviewMeeting from "@/assets/dq-review-meeting.png.asset.json";
 import reviewMeetingWebp from "@/assets/dq-review-meeting.webp.asset.json";
 import { PreventionProposal, RemediationLoop, ResolutionFunnel, VisibilityShift } from "@/components/site/dq-graphics";
+import { useSiteVariant } from "@/components/site/site-variant";
 
 
 
@@ -31,13 +32,18 @@ const chapters = [
 ] as const;
 
 export function DataQualityCase() {
+  const variant = useSiteVariant();
+
   return (
     <div className="min-h-screen">
       <CaseHeader />
 
       <main>
         <CaseIntro
-          title="Turning data quality concerns into measurable action"
+          title={variant === "portfolio"
+            ? "Sizing an unknown risk before a fixed go-live"
+            : "Turning data quality concerns into measurable action"
+          }
           meta={meta}
           accentClass={ACCENT}
           keyFigure={{ value: "8,000+", label: "issues identified and resolved before go-live" }}

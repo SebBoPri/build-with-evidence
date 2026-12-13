@@ -8,6 +8,7 @@ import {
   StudioHeader,
 } from "@/components/site/case-layout";
 import { PortfolioHero } from "@/components/site/portfolio-hero";
+import { PortfolioCaseList } from "@/components/cases/portfolio-case-list";
 import { casePath, useSiteVariant } from "@/components/site/site-variant";
 
 export function WorkIndex() {
@@ -33,7 +34,10 @@ export function WorkIndex() {
         </section>
         )}
 
+        {variant === "portfolio" ? <PortfolioCaseList /> : null}
+
         {/* Featured grid */}
+        {variant === "studio" ? (
         <section>
           <div className="mx-auto w-full max-w-[84rem] px-6 pb-24 md:px-10 md:pb-32">
             <div className="mb-10">
@@ -228,6 +232,7 @@ export function WorkIndex() {
             </div>
           </div>
         </section>
+        ) : null}
 
         {/* Closing */}
         <Section id="contact">
