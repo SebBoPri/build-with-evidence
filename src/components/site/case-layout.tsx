@@ -3,7 +3,7 @@ import { Link, useLocation } from "@tanstack/react-router";
 import { Wordmark } from "@/components/site/brand";
 import { CtaButton } from "@/components/site/cta-button";
 import { cn } from "@/lib/utils";
-import { casePath, indexPath, PORTFOLIO_EMAIL, useSiteVariant, type CaseSlug } from "@/components/site/site-variant";
+import { casePath, indexPath, PORTFOLIO_EMAIL, useSiteVariant, type CaseSlug, type PortfolioCaseSlug } from "@/components/site/site-variant";
 
 const homeNav = [
   { label: "The problem", hash: "problem" },
@@ -336,14 +336,20 @@ export function CaseIntro({
 }
 
 type PortfolioNextCase = {
-  slug: CaseSlug;
+  slug: PortfolioCaseSlug;
   title: string;
   context: string;
   surfaceClass: string;
 };
 
-const portfolioNextCases: Record<CaseSlug, PortfolioNextCase> = {
+const portfolioNextCases: Record<PortfolioCaseSlug, PortfolioNextCase> = {
   "sl-app-strategy": {
+    slug: "femea",
+    title: "Guiding women to the right preventive health check",
+    context: "Femea · Hyper Island team project · Nov 2026",
+    surfaceClass: "bg-brand-purple text-primary-foreground",
+  },
+  femea: {
     slug: "data-quality-migration",
     title: "Sizing an unknown risk before a fixed go-live",
     context: "HR data migration, 2022 to 2024",
@@ -390,10 +396,10 @@ export function NextCase({
   const pathname = useLocation({ select: (location) => location.pathname });
   const currentSlug = pathname.split("/").filter(Boolean).pop();
   const portfolioNext = variant === "portfolio" && currentSlug && currentSlug in portfolioNextCases
-    ? portfolioNextCases[currentSlug as CaseSlug]
+    ? portfolioNextCases[currentSlug as PortfolioCaseSlug]
     : undefined;
   const target = portfolioNext
-    ? casePath(variant, portfolioNext.slug)
+    ? casePath("portfolio", portfolioNext.slug)
     : casePath(variant, to.replace("/work/", "") as CaseSlug);
   const nextTitle = portfolioNext?.title ?? title;
   const nextContext = portfolioNext?.context ?? context;

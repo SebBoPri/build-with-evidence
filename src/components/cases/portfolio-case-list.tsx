@@ -44,6 +44,31 @@ export function PortfolioCaseList() {
           </Link>
 
           <Link
+            to={casePath("portfolio", "femea")}
+            className={`next-case-card group relative block aspect-[4/5] min-w-0 overflow-hidden bg-brand-purple text-primary-foreground md:col-span-4 md:aspect-auto ${focusRing}`}
+          >
+            <div className="absolute inset-0 z-10 flex flex-col justify-between p-6 lg:p-8">
+              <div className="flex items-start justify-between gap-4">
+                <span className="border border-primary-foreground/30 px-3 py-1 text-xs font-bold uppercase tracking-widest">
+                  Build and test
+                </span>
+                <span className="font-mono text-xs text-primary-foreground/40">02</span>
+              </div>
+              <div>
+                <h3 className="mb-3 font-display text-2xl">
+                  Guiding women to the right preventive health check
+                </h3>
+                <p className="text-xs font-medium uppercase tracking-widest text-primary-foreground/70">
+                  Femea · Hyper Island team project · Nov 2026 · Read the case
+                </p>
+              </div>
+            </div>
+            <svg className="absolute right-0 top-[20%] w-3/4 opacity-15 transition-opacity duration-500 group-hover:opacity-25" viewBox="0 0 200 200" aria-hidden="true">
+              <path d="M25 20 V85 Q25 105 45 105 H150 M75 20 V65 Q75 85 95 85 H150 M125 20 V45 Q125 65 145 65 H150" fill="none" stroke="currentColor" strokeWidth="2" />
+            </svg>
+          </Link>
+
+          <Link
             to={casePath("portfolio", "data-quality-migration")}
             className={`next-case-card group relative block aspect-[4/5] min-w-0 overflow-hidden bg-brand-gold text-brand-ink md:col-span-4 md:aspect-auto ${focusRing}`}
           >
@@ -52,7 +77,7 @@ export function PortfolioCaseList() {
                 <span className="border border-brand-ink/30 px-3 py-1 text-xs font-bold uppercase tracking-widest">
                   Delivery
                 </span>
-                <span className="font-mono text-xs text-brand-ink/40">02</span>
+                <span className="font-mono text-xs text-brand-ink/40">03</span>
               </div>
               <div>
                 <h3 className="mb-3 font-display text-2xl">
@@ -76,19 +101,19 @@ export function PortfolioCaseList() {
 
           <Link
             to={casePath("portfolio", "spotify-feature-prioritisation")}
-            className={`next-case-card group relative flex min-h-96 min-w-0 flex-col justify-between overflow-hidden bg-brand-ink p-6 text-primary-foreground md:col-span-12 md:aspect-[3/1] md:min-h-0 lg:p-12 ${focusRing}`}
+            className={`next-case-card group relative flex min-h-96 min-w-0 flex-col justify-between overflow-hidden bg-brand-ink p-6 text-primary-foreground md:col-span-8 md:min-h-[26rem] min-[900px]:aspect-[2/1] min-[900px]:min-h-0! lg:p-8 ${focusRing}`}
           >
             <div className="relative z-10 flex items-start justify-between gap-4">
               <span className="text-xs font-bold uppercase tracking-widest text-primary-foreground/60">
                 Discovery
               </span>
-              <span className="font-mono text-xs text-primary-foreground/30">03</span>
+              <span className="font-mono text-xs text-primary-foreground/30">04</span>
             </div>
             <div className="relative z-10">
-              <h3 className="mb-4 max-w-3xl font-display text-3xl md:text-4xl">
+              <h3 className="mb-3 max-w-2xl font-display text-2xl">
                 Testing value before building: which Spotify features first?
               </h3>
-              <p className="text-sm font-semibold uppercase tracking-widest text-primary-foreground/60">
+              <p className="text-xs uppercase tracking-widest text-primary-foreground/60">
                 Hyper Island course project · Sep 2026 · Read the case
               </p>
             </div>
@@ -111,7 +136,7 @@ export function PortfolioCaseList() {
               to={casePath("portfolio", "salmagen")}
               className={`group grid gap-3 border-b border-hairline py-7 md:grid-cols-12 md:items-center md:gap-6 ${focusRing}`}
             >
-              <span className="font-mono text-xs text-muted-foreground md:col-span-1">04</span>
+              <span className="font-mono text-xs text-muted-foreground md:col-span-1">05</span>
               <h3 className="font-display text-xl leading-snug text-foreground md:col-span-4">
                 Sälmagen rescue vest
               </h3>
@@ -128,7 +153,7 @@ export function PortfolioCaseList() {
               to={casePath("portfolio", "tedxfika")}
               className={`group grid gap-3 border-b border-hairline py-7 md:grid-cols-12 md:items-center md:gap-6 ${focusRing}`}
             >
-              <span className="font-mono text-xs text-muted-foreground md:col-span-1">05</span>
+              <span className="font-mono text-xs text-muted-foreground md:col-span-1">06</span>
               <h3 className="font-display text-xl leading-snug text-foreground md:col-span-4">
                 Keeping a 700-person audience engaged between events
               </h3>

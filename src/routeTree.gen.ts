@@ -15,6 +15,7 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as WorkRouteRouteImport } from './routes/work/route'
 import { Route as PortfolioIndexRouteImport } from './routes/portfolio/index'
 import { Route as PortfolioDataQualityMigrationRouteImport } from './routes/portfolio/data-quality-migration'
+import { Route as PortfolioFemeaRouteImport } from './routes/portfolio/femea'
 import { Route as PortfolioSalmagenRouteImport } from './routes/portfolio/salmagen'
 import { Route as PortfolioSlAppStrategyRouteImport } from './routes/portfolio/sl-app-strategy'
 import { Route as PortfolioSpotifyFeaturePrioritisationRouteImport } from './routes/portfolio/spotify-feature-prioritisation'
@@ -58,6 +59,11 @@ const PortfolioDataQualityMigrationRoute =
     path: '/data-quality-migration',
     getParentRoute: () => PortfolioRouteRoute,
   } as any)
+const PortfolioFemeaRoute = PortfolioFemeaRouteImport.update({
+  id: '/femea',
+  path: '/femea',
+  getParentRoute: () => PortfolioRouteRoute,
+} as any)
 const PortfolioSalmagenRoute = PortfolioSalmagenRouteImport.update({
   id: '/salmagen',
   path: '/salmagen',
@@ -123,6 +129,7 @@ export interface FileRoutesByFullPath {
   '/work': typeof WorkRouteRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/portfolio/data-quality-migration': typeof PortfolioDataQualityMigrationRoute
+  '/portfolio/femea': typeof PortfolioFemeaRoute
   '/portfolio/salmagen': typeof PortfolioSalmagenRoute
   '/portfolio/sl-app-strategy': typeof PortfolioSlAppStrategyRoute
   '/portfolio/spotify-feature-prioritisation': typeof PortfolioSpotifyFeaturePrioritisationRoute
@@ -140,6 +147,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/portfolio/data-quality-migration': typeof PortfolioDataQualityMigrationRoute
+  '/portfolio/femea': typeof PortfolioFemeaRoute
   '/portfolio/salmagen': typeof PortfolioSalmagenRoute
   '/portfolio/sl-app-strategy': typeof PortfolioSlAppStrategyRoute
   '/portfolio/spotify-feature-prioritisation': typeof PortfolioSpotifyFeaturePrioritisationRoute
@@ -160,6 +168,7 @@ export interface FileRoutesById {
   '/work': typeof WorkRouteRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/portfolio/data-quality-migration': typeof PortfolioDataQualityMigrationRoute
+  '/portfolio/femea': typeof PortfolioFemeaRoute
   '/portfolio/salmagen': typeof PortfolioSalmagenRoute
   '/portfolio/sl-app-strategy': typeof PortfolioSlAppStrategyRoute
   '/portfolio/spotify-feature-prioritisation': typeof PortfolioSpotifyFeaturePrioritisationRoute
@@ -181,6 +190,7 @@ export interface FileRouteTypes {
     | '/work'
     | '/sitemap.xml'
     | '/portfolio/data-quality-migration'
+    | '/portfolio/femea'
     | '/portfolio/salmagen'
     | '/portfolio/sl-app-strategy'
     | '/portfolio/spotify-feature-prioritisation'
@@ -198,6 +208,7 @@ export interface FileRouteTypes {
     | '/'
     | '/sitemap.xml'
     | '/portfolio/data-quality-migration'
+    | '/portfolio/femea'
     | '/portfolio/salmagen'
     | '/portfolio/sl-app-strategy'
     | '/portfolio/spotify-feature-prioritisation'
@@ -217,6 +228,7 @@ export interface FileRouteTypes {
     | '/work'
     | '/sitemap.xml'
     | '/portfolio/data-quality-migration'
+    | '/portfolio/femea'
     | '/portfolio/salmagen'
     | '/portfolio/sl-app-strategy'
     | '/portfolio/spotify-feature-prioritisation'
@@ -280,6 +292,13 @@ declare module '@tanstack/react-router' {
       path: '/data-quality-migration'
       fullPath: '/portfolio/data-quality-migration'
       preLoaderRoute: typeof PortfolioDataQualityMigrationRouteImport
+      parentRoute: typeof PortfolioRouteRoute
+    }
+    '/portfolio/femea': {
+      id: '/portfolio/femea'
+      path: '/femea'
+      fullPath: '/portfolio/femea'
+      preLoaderRoute: typeof PortfolioFemeaRouteImport
       parentRoute: typeof PortfolioRouteRoute
     }
     '/portfolio/salmagen': {
@@ -364,6 +383,7 @@ declare module '@tanstack/react-router' {
 
 interface PortfolioRouteRouteChildren {
   PortfolioDataQualityMigrationRoute: typeof PortfolioDataQualityMigrationRoute
+  PortfolioFemeaRoute: typeof PortfolioFemeaRoute
   PortfolioSalmagenRoute: typeof PortfolioSalmagenRoute
   PortfolioSlAppStrategyRoute: typeof PortfolioSlAppStrategyRoute
   PortfolioSpotifyFeaturePrioritisationRoute: typeof PortfolioSpotifyFeaturePrioritisationRoute
@@ -373,6 +393,7 @@ interface PortfolioRouteRouteChildren {
 
 const PortfolioRouteRouteChildren: PortfolioRouteRouteChildren = {
   PortfolioDataQualityMigrationRoute: PortfolioDataQualityMigrationRoute,
+  PortfolioFemeaRoute: PortfolioFemeaRoute,
   PortfolioSalmagenRoute: PortfolioSalmagenRoute,
   PortfolioSlAppStrategyRoute: PortfolioSlAppStrategyRoute,
   PortfolioSpotifyFeaturePrioritisationRoute:

@@ -27,3 +27,10 @@
 ## Portfolio case summaries (Dec 13 2026)
 - [x] Add the supplied My part, Shows and Team values to all five portfolio cases, replacing Contribution and Skills only on portfolio.
 - [x] Verify all five portfolio summaries at 375 / 768 / 842 / 1280 / 1440, with exact values, tinted first fields and Team next to Timeframe; confirm all five Work summaries unchanged.
+
+## Femea portfolio case (Dec 13 2026)
+- [x] Add a portfolio-only Femea summary page using the supplied contribution, skills, team and project facts.
+- [x] Add Femea as featured card 02 and arrange SL wide + Femea narrow, Data quality narrow + Spotify wide; continue More work numbering at 05 and 06.
+- [x] Insert Femea after SL app strategy in the portfolio Next case cycle.
+- [ ] Add the full case story in the Sälmagen template. Waiting for the missing Femea text attachment; the page explicitly says the write-up is coming.
+- [x] Verify grid, summary and links at 375 / 768 / 842 / 945 / 1280 / 1440; click the full six-case cycle and confirm Work archive and SL next link unchanged, with no browser errors.
