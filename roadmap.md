@@ -23,3 +23,6 @@
 - [x] Rename the portfolio data quality card and case title to "Sizing an unknown risk before a fixed go-live".
 - [x] Verify links, removed entries and tags, and layouts at 375 / 768 / 1440.
 - [x] Align the portfolio hero and card proportions with the supplied front-page reference while retaining the written three-card structure.
+
+## Portfolio case summaries (Dec 13 2026)
+- [ ] Add My part, Shows and Team values to all five portfolio cases. Blocked: the referenced values table was not included in the request.

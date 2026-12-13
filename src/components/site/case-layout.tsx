@@ -252,12 +252,16 @@ export function CaseFigure({
 
 export function CaseIntro({
   title,
+  myPart,
+  shows,
   meta,
   keyFigure,
   overview,
   accentClass,
 }: {
   title: ReactNode;
+  myPart?: string;
+  shows?: string;
   meta: { label: string; value: string }[];
   keyFigure?: { value: string; label: string };
   overview: [string, string][];
@@ -290,14 +294,32 @@ export function CaseIntro({
             </div>
           ))}
         </dl>
-        <dl className="fade-up delay-3 mt-10 grid grid-cols-2 gap-px bg-hairline lg:grid-cols-4">
-          {overview.map(([label, value]) => (
-            <div key={label} className="bg-background px-4 py-4 md:px-5 md:py-5">
-              <dt className="label-mono">{label}</dt>
-              <dd className="mt-2 text-sm text-foreground/90">{value}</dd>
-            </div>
-          ))}
-        </dl>
+        <div className="fade-up delay-3 mt-10">
+          {myPart || shows ? (
+            <dl className="grid gap-px bg-hairline md:grid-cols-2">
+              {myPart ? (
+                <div className="bg-brand-gold/20 px-4 py-4 md:px-5 md:py-5">
+                  <dt className="label-mono">My part</dt>
+                  <dd className="mt-2 text-sm text-foreground/90">{myPart}</dd>
+                </div>
+              ) : null}
+              {shows ? (
+                <div className="bg-brand-gold/20 px-4 py-4 md:px-5 md:py-5">
+                  <dt className="label-mono">Shows</dt>
+                  <dd className="mt-2 text-sm text-foreground/90">{shows}</dd>
+                </div>
+              ) : null}
+            </dl>
+          ) : null}
+          <dl className={`grid grid-cols-2 gap-px bg-hairline lg:grid-cols-4 ${myPart || shows ? "mt-px" : ""}`}>
+            {overview.map(([label, value]) => (
+              <div key={label} className="bg-background px-4 py-4 md:px-5 md:py-5">
+                <dt className="label-mono">{label}</dt>
+                <dd className="mt-2 text-sm text-foreground/90">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </div>
     </section>
   );
