@@ -34,5 +34,5 @@
 - [x] Insert Femea after SL app strategy in the portfolio Next case cycle.
 - [x] Add the supplied Femea story in the five-chapter Sälmagen template, preserving confirmed ownership and research limits; omit bracketed personal claims and the unconfirmed rating scale.
 - [x] Verify the full story and five chapter links at 375 / 768 / 842 / 1280 / 1440, with no overflow or browser errors and the correct next case.
-- [ ] Confirm whether the confidence rating was out of 5. Current copy says rating of 4 without an unconfirmed maximum.
+- [x] Confirm the confidence scale and update the result to 4 out of 5, retaining the small-sample caveat.
 - [x] Verify grid, summary and links at 375 / 768 / 842 / 945 / 1280 / 1440; click the full six-case cycle and confirm Work archive and SL next link unchanged, with no browser errors.

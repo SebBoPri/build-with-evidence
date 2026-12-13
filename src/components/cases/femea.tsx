@@ -69,7 +69,7 @@ export function FemeaCase() {
               <p><strong className="font-medium text-foreground">My ownership:</strong> I owned the Public route in the three-lane navigator and helped with Request summary.</p>
             </CaseSection>
             <CaseSection id="changed" index="04" title="What changed" accentClass={ACCENT} lead="An early confidence signal, not proof of action.">
-              <p>Three testers rated their confidence before and after using the check. Two reached a confidence rating of 4, and one stayed the same.</p>
+              <p>Three testers rated their confidence before and after using the check. Two reached a confidence rating of 4 out of 5, and one stayed the same.</p>
               <p>That is a signal, not proof. The three-lane structure gave testers something to act on that the earlier versions had not. It does not establish that they booked a check.</p>
             </CaseSection>
             <section id="reading" className="scroll-mt-36 bg-case-highlight px-7 py-12 text-case-highlight-foreground md:px-14 md:py-16 lg:px-20 lg:py-20">
