@@ -12,3 +12,8 @@
 - [x] Extended the Work page's light editorial colour system across the full site.
 - [x] Make the Hyper Island Work card clickable and verify its matching placeholder page.
 - [x] Add TEDxFika case, graphics, Work card and sitemap entry; verify the page at 375 / 768 / 1440.
+
+## Portfolio hero (Dec 13 2026)
+- [x] Replace the /portfolio hero with the personal positioning layout: eyebrow, headline, body, "Open to" line, three buttons, facts row. /work unchanged.
+- [ ] CV PDF not supplied yet. The "Download CV (PDF)" button points to /Sebastian-Bouvier-CV.pdf, which 404s until the file is added to public/.
+- [ ] Optional: phone headline breaks over five lines and the buttons sit below the fold at 375px. Tighten the phone type size only if the user asks.
