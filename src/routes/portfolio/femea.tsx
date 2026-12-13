@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { FemeaCase } from "@/components/cases/femea";
 
 const title = "Guiding women to the right preventive health check | Sebastian Bouvier";
-const description = "Femea, a Hyper Island team project: ownership of the Public route in a three-lane navigator and work on Request summary.";
+const description = "How user testing changed Femea from a preventive health awareness tool into a three-lane navigator. A Hyper Island build-and-test case by Sebastian Bouvier.";
 
 export const Route = createFileRoute("/portfolio/femea")({
   head: () => ({

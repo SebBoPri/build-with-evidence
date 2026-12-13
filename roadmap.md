@@ -32,5 +32,7 @@
 - [x] Add a portfolio-only Femea summary page using the supplied contribution, skills, team and project facts.
 - [x] Add Femea as featured card 02 and arrange SL wide + Femea narrow, Data quality narrow + Spotify wide; continue More work numbering at 05 and 06.
 - [x] Insert Femea after SL app strategy in the portfolio Next case cycle.
-- [ ] Add the full case story in the Sälmagen template. Waiting for the missing Femea text attachment; the page explicitly says the write-up is coming.
+- [x] Add the supplied Femea story in the five-chapter Sälmagen template, preserving confirmed ownership and research limits; omit bracketed personal claims and the unconfirmed rating scale.
+- [x] Verify the full story and five chapter links at 375 / 768 / 842 / 1280 / 1440, with no overflow or browser errors and the correct next case.
+- [ ] Confirm whether the confidence rating was out of 5. Current copy says rating of 4 without an unconfirmed maximum.
 - [x] Verify grid, summary and links at 375 / 768 / 842 / 945 / 1280 / 1440; click the full six-case cycle and confirm Work archive and SL next link unchanged, with no browser errors.
