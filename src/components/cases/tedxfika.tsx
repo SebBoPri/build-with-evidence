@@ -30,6 +30,9 @@ export function TedxFikaCase() {
       <CaseHeader />
       <main>
         <CaseIntro
+          myPart="Planned the sprint and facilitated our concept decisions; pitched the segment on turning the audience into co-creators"
+          shows="Concept: engagement ladder, lean canvas, facilitation format"
+          team="6 people"
           title="Keeping a 700-person audience engaged between events"
           accentClass={ACCENT}
           meta={[

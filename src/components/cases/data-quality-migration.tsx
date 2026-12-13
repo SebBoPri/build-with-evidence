@@ -40,6 +40,9 @@ export function DataQualityCase() {
 
       <main>
         <CaseIntro
+          myPart="Owned the data quality dashboard and drove the 10-person remediation team"
+          shows="Delivery: sizing the problem, prioritising with stakeholders, driving the fixes"
+          team="10-person remediation team"
           title={variant === "portfolio"
             ? "Sizing an unknown risk before a fixed go-live"
             : "Turning data quality concerns into measurable action"

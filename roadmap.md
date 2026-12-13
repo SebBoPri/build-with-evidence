@@ -25,4 +25,5 @@
 - [x] Align the portfolio hero and card proportions with the supplied front-page reference while retaining the written three-card structure.
 
 ## Portfolio case summaries (Dec 13 2026)
-- [ ] Add My part, Shows and Team values to all five portfolio cases. Blocked: the referenced values table was not included in the request.
+- [x] Add the supplied My part, Shows and Team values to all five portfolio cases, replacing Contribution and Skills only on portfolio.
+- [x] Verify all five portfolio summaries at 375 / 768 / 842 / 1280 / 1440, with exact values, tinted first fields and Team next to Timeframe; confirm all five Work summaries unchanged.

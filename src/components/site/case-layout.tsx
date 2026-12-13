@@ -254,6 +254,7 @@ export function CaseIntro({
   title,
   myPart,
   shows,
+  team,
   meta,
   keyFigure,
   overview,
@@ -262,12 +263,21 @@ export function CaseIntro({
   title: ReactNode;
   myPart?: string;
   shows?: string;
+  team?: string;
   meta: { label: string; value: string }[];
   keyFigure?: { value: string; label: string };
   overview: [string, string][];
   accentClass: string;
 }) {
   const variant = useSiteVariant();
+  const portfolioSummary = variant === "portfolio" && Boolean(myPart || shows);
+  const summaryMeta = variant === "portfolio"
+    ? meta.filter((field) => field.label !== "Skills" && field.label !== "Contribution" && (!team || field.label !== "Team"))
+      .flatMap((field) => field.label === "Timeframe" && team ? [field, { label: "Team", value: team }] : [field])
+    : meta;
+  const summaryOverview = portfolioSummary
+    ? overview.filter(([label]) => label !== "Contribution" && label !== "Skills")
+    : overview;
   return (
     <section>
       <div className="mx-auto w-full max-w-[72rem] px-6 pb-10 pt-12 md:px-10 md:pb-14 md:pt-20">
@@ -287,7 +297,7 @@ export function CaseIntro({
           ) : null}
         </div>
         <dl className="fade-up delay-2 mt-10 grid gap-x-px gap-y-5 border-t border-hairline pt-6 sm:grid-cols-2 lg:grid-cols-4">
-          {meta.map((m) => (
+          {summaryMeta.map((m) => (
             <div key={m.label} className="px-4 md:px-5">
               <dt className={cn("label-mono", accentClass)}>{m.label}</dt>
               <dd className="mt-1 text-[0.9rem] leading-snug text-foreground/90">{m.value}</dd>
@@ -295,7 +305,7 @@ export function CaseIntro({
           ))}
         </dl>
         <div className="fade-up delay-3 mt-10">
-          {myPart || shows ? (
+          {portfolioSummary ? (
             <dl className="grid gap-px bg-hairline md:grid-cols-2">
               {myPart ? (
                 <div className="bg-brand-gold/20 px-4 py-4 md:px-5 md:py-5">
@@ -311,8 +321,8 @@ export function CaseIntro({
               ) : null}
             </dl>
           ) : null}
-          <dl className={`grid grid-cols-2 gap-px bg-hairline lg:grid-cols-4 ${myPart || shows ? "mt-px" : ""}`}>
-            {overview.map(([label, value]) => (
+          <dl className={cn("grid grid-cols-2 gap-px bg-hairline", summaryOverview.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4", portfolioSummary && "mt-px")}>
+            {summaryOverview.map(([label, value]) => (
               <div key={label} className="bg-background px-4 py-4 md:px-5 md:py-5">
                 <dt className="label-mono">{label}</dt>
                 <dd className="mt-2 text-sm text-foreground/90">{value}</dd>

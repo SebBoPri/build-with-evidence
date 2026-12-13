@@ -29,6 +29,9 @@ export function SpotifyCase() {
       <CaseHeader />
       <main>
         <CaseIntro
+          myPart="Wrote the interview guide, ran about five of the 12 interviews, and facilitated the team from research to prioritisation and recommendation"
+          shows="Discovery: interviews, a survey, evidence-based prioritisation"
+          team="4 people"
           title="Testing value before building: which Spotify features first?"
           accentClass={ACCENT}
           keyFigure={{ value: "7 → 3", label: "features prioritised, ranked on evidence of user value" }}

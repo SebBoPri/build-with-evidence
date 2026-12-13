@@ -37,6 +37,9 @@ export function SalmagenCase() {
 
       <main>
         <CaseIntro
+          myPart="Developed the Sälmagen rescue vest within the NIX team"
+          shows="Discovery and design: user research, requirements from failure modes, prototyping"
+          team="6 people"
           title={<>When the user can&rsquo;t think straight, remove the wrong choice</>}
           meta={meta}
           accentClass={ACCENT}

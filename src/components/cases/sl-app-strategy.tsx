@@ -20,6 +20,9 @@ export function SlAppStrategyCase() {
       <CaseHeader />
       <main>
         <CaseIntro
+          myPart="Planned the work and facilitated the team from data to decision: analysis, problem definition and the feature choices"
+          shows="Strategy: segmentation, prioritisation, unit economics, a gated roadmap"
+          team="4 people"
           title="Cutting SL's sales costs by moving riders from shops to the app"
           accentClass={ACCENT}
           meta={[
