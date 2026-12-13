@@ -22,3 +22,4 @@
 - [x] Reorder /portfolio into three featured cards and a compact More work list, leaving /work unchanged.
 - [x] Rename the portfolio data quality card and case title to "Sizing an unknown risk before a fixed go-live".
 - [x] Verify links, removed entries and tags, and layouts at 375 / 768 / 1440.
+- [x] Align the portfolio hero and card proportions with the supplied front-page reference while retaining the written three-card structure.

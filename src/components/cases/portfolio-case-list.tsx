@@ -9,9 +9,9 @@ export function PortfolioCaseList() {
   return (
     <section>
       <div className="mx-auto w-full max-w-[84rem] px-6 pb-24 md:px-10 md:pb-32">
-        <div className="mb-10 flex flex-col gap-4 border-b border-hairline pb-4 md:flex-row md:items-end md:justify-between">
+        <div className="mb-6 flex flex-col gap-4 border-b border-hairline pb-4 md:flex-row md:items-end md:justify-between">
           <h2 className="shrink-0 font-display text-sm italic text-foreground">Featured work</h2>
-          <p className="max-w-xl text-sm leading-relaxed text-muted-foreground md:text-right">
+          <p className="max-w-xl text-xs leading-relaxed text-muted-foreground md:text-right">
             Each case: the problem, what I did, what happened, and what I&apos;d test first today.
           </p>
         </div>
@@ -19,7 +19,7 @@ export function PortfolioCaseList() {
         <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
           <Link
             to={casePath("portfolio", "sl-app-strategy")}
-            className={`next-case-card group relative flex min-h-96 flex-col justify-between overflow-hidden bg-brand-blue p-8 text-primary-foreground md:col-span-8 md:min-h-[26rem] ${focusRing}`}
+            className={`next-case-card group relative flex min-h-96 min-w-0 flex-col justify-between overflow-hidden bg-brand-blue p-6 text-primary-foreground md:col-span-8 md:min-h-[26rem] min-[900px]:aspect-[2/1] min-[900px]:min-h-0! lg:p-8 ${focusRing}`}
           >
             <div className="relative z-10 flex items-start justify-between gap-4">
               <span className="text-xs font-bold uppercase tracking-widest">Strategy</span>
@@ -45,9 +45,9 @@ export function PortfolioCaseList() {
 
           <Link
             to={casePath("portfolio", "data-quality-migration")}
-            className={`next-case-card group relative block aspect-[4/5] overflow-hidden bg-brand-gold text-brand-ink md:col-span-4 md:aspect-auto ${focusRing}`}
+            className={`next-case-card group relative block aspect-[4/5] min-w-0 overflow-hidden bg-brand-gold text-brand-ink md:col-span-4 md:aspect-auto ${focusRing}`}
           >
-            <div className="absolute inset-0 z-10 flex flex-col justify-between p-8">
+            <div className="absolute inset-0 z-10 flex flex-col justify-between p-6 lg:p-8">
               <div className="flex items-start justify-between gap-4">
                 <span className="border border-brand-ink/30 px-3 py-1 text-xs font-bold uppercase tracking-widest">
                   Delivery
@@ -76,7 +76,7 @@ export function PortfolioCaseList() {
 
           <Link
             to={casePath("portfolio", "spotify-feature-prioritisation")}
-            className={`next-case-card group relative flex min-h-96 flex-col justify-between overflow-hidden bg-brand-ink p-8 text-primary-foreground md:col-span-12 md:min-h-[26rem] md:p-12 ${focusRing}`}
+            className={`next-case-card group relative flex min-h-96 min-w-0 flex-col justify-between overflow-hidden bg-brand-ink p-6 text-primary-foreground md:col-span-12 md:aspect-[3/1] md:min-h-0 lg:p-12 ${focusRing}`}
           >
             <div className="relative z-10 flex items-start justify-between gap-4">
               <span className="text-xs font-bold uppercase tracking-widest text-primary-foreground/60">
@@ -111,7 +111,7 @@ export function PortfolioCaseList() {
               to={casePath("portfolio", "salmagen")}
               className={`group grid gap-3 border-b border-hairline py-7 md:grid-cols-12 md:items-center md:gap-6 ${focusRing}`}
             >
-              <span className="font-mono text-xs text-muted-foreground md:col-span-1">01</span>
+              <span className="font-mono text-xs text-muted-foreground md:col-span-1">04</span>
               <h3 className="font-display text-xl leading-snug text-foreground md:col-span-4">
                 Sälmagen rescue vest
               </h3>
@@ -128,7 +128,7 @@ export function PortfolioCaseList() {
               to={casePath("portfolio", "tedxfika")}
               className={`group grid gap-3 border-b border-hairline py-7 md:grid-cols-12 md:items-center md:gap-6 ${focusRing}`}
             >
-              <span className="font-mono text-xs text-muted-foreground md:col-span-1">02</span>
+              <span className="font-mono text-xs text-muted-foreground md:col-span-1">05</span>
               <h3 className="font-display text-xl leading-snug text-foreground md:col-span-4">
                 Keeping a 700-person audience engaged between events
               </h3>
