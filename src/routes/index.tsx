@@ -48,7 +48,7 @@ export const Route = createFileRoute("/")({
 function HomePage() {
   return (
     <PersonalShell>
-      <section className="grid gap-7 *:min-w-0 px-5 pb-10 pt-10 md:grid-cols-[1.08fr_0.92fr] md:items-end md:px-8 md:pb-12 md:pt-14">
+      <section className="grid gap-x-10 gap-y-8 *:min-w-0 px-5 pb-12 pt-10 md:grid-cols-[minmax(0,1fr)_auto] md:px-8 md:pb-16 md:pt-14">
         <div>
           <p className="text-[0.625rem] font-semibold uppercase tracking-[0.16em] text-personal-muted">
             Independent mind · Product practice · Stockholm
@@ -78,20 +78,29 @@ function HomePage() {
             </span>
           </h1>
         </div>
-        <div className="max-w-md md:justify-self-end">
-          <div className="flex items-start gap-4">
-            <img
-              src={sebastianPortrait.url}
-              alt="Sebastian Bouvier"
-              width={1254}
-              height={1254}
-              fetchPriority="high"
-              className="mt-1 size-16 shrink-0 -rotate-3 rounded-2xl object-cover object-top ring-1 ring-personal-line md:size-20"
-            />
-            <p className="min-w-0 text-base leading-relaxed tracking-[-0.02em] text-personal-ink/75">
-              I&apos;m Sebastian, a product-minded generalist with a background in data, technology and business. I enjoy getting close to problems, connecting the dots and helping turn good questions into better products.
-            </p>
-          </div>
+
+        <figure className="relative flex items-end gap-4 md:row-span-2 md:block md:self-center md:pr-4 md:pt-2">
+          <img
+            src={sebastianPortrait.url}
+            alt="Sebastian Bouvier"
+            width={1254}
+            height={1254}
+            fetchPriority="high"
+            className="aspect-[4/5] w-32 shrink-0 -rotate-2 rounded-2xl object-cover object-top ring-1 ring-personal-line sm:w-40 md:w-52 md:rotate-3 lg:w-72"
+          />
+          <figcaption className="flex items-center gap-2 pb-3 font-display text-lg italic text-personal-ink md:mt-5 md:justify-end md:pb-0 lg:text-xl">
+            <svg aria-hidden="true" viewBox="0 0 44 30" className="h-6 w-9 shrink-0 text-personal-coral md:-scale-x-100 md:rotate-[70deg]">
+              <path d="M42 26 C 26 26, 12 20, 5 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+              <path d="M3 15 L 5 5 L 14 9" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            Stockholm
+          </figcaption>
+        </figure>
+
+        <div className="max-w-xl">
+          <p className="text-base leading-relaxed tracking-[-0.02em] text-personal-ink/75 md:text-lg">
+            I&apos;m Sebastian, a product-minded generalist with a background in data, technology and business. I enjoy getting close to problems, connecting the dots and helping turn good questions into better products.
+          </p>
           <div className="mt-6 flex flex-wrap gap-2.5">
             <a
               href="#work"

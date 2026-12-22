@@ -1,6 +1,12 @@
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import salmagenSketch from "@/assets/nix-concept-linework.png.asset.json";
+import salmagenConcept from "@/assets/nix-concept-color.png.asset.json";
+import {
+  DataQualityPanel,
+  FemeaLanesVisual,
+  SlLineVisual,
+  SpotifyChipsVisual,
+} from "@/components/site/home-card-visuals";
 import tedxTeam from "@/assets/tedxfika-team.jpg.asset.json";
 
 const cardFocus =
@@ -38,12 +44,6 @@ function Role({ children }: { children: ReactNode }) {
   );
 }
 
-const dqFigures = [
-  { value: "10,000+", label: "issues surfaced", bar: "w-full" },
-  { value: "8,000+", label: "identified and resolved before go-live", bar: "w-4/5" },
-  { value: "10", label: "people in the remediation team", bar: null },
-];
-
 export function HomeMasonry() {
   return (
     <section id="work" aria-labelledby="selected-work-title" className="scroll-mt-6 px-3 md:px-6">
@@ -57,9 +57,10 @@ export function HomeMasonry() {
       <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-12">
         <Link
           to="/portfolio/sl-app-strategy"
-          className={`${cardBase} min-h-[18rem] justify-between gap-12 bg-personal-cobalt p-5 text-personal-paper md:p-7 lg:col-span-7 lg:min-h-[23rem]`}
+          className={`${cardBase} justify-between gap-10 bg-personal-cobalt p-5 text-personal-paper md:col-span-2 md:p-7 lg:col-span-7 lg:min-h-[31rem]`}
         >
           <CardTop tag="Strategy · Hyper Island" />
+          <SlLineVisual />
           <div>
             <h3 className={`max-w-2xl ${titleLarge}`}>
               Cutting SL&apos;s sales costs by moving riders from shops to the app
@@ -69,10 +70,23 @@ export function HomeMasonry() {
         </Link>
 
         <Link
+          to="/portfolio/data-quality-migration"
+          className={`${cardBase} justify-between gap-8 bg-personal-butter p-5 text-personal-ink md:col-span-2 md:p-7 lg:col-span-5`}
+        >
+          <CardTop tag="Delivery · Data quality" />
+          <DataQualityPanel />
+          <div>
+            <h3 className={titleSmall}>Sizing an unknown risk before a fixed go-live</h3>
+            <Role>Owned the data quality dashboard and drove the remediation team.</Role>
+          </div>
+        </Link>
+
+        <Link
           to="/portfolio/femea"
-          className={`${cardBase} min-h-[18rem] justify-between gap-12 border border-personal-line/70 bg-personal-soft p-5 text-personal-ink md:p-7 lg:col-span-5`}
+          className={`${cardBase} justify-between gap-8 border border-personal-line/70 bg-personal-soft p-5 text-personal-ink md:p-7 lg:col-span-5`}
         >
           <CardTop tag="Build and test · Femea" />
+          <FemeaLanesVisual />
           <div>
             <h3 className={titleSmall}>Guiding women to the right preventive health check</h3>
             <Role>Owned the Public route in the three-lane navigator.</Role>
@@ -80,38 +94,11 @@ export function HomeMasonry() {
         </Link>
 
         <Link
-          to="/portfolio/data-quality-migration"
-          className={`${cardBase} gap-8 bg-personal-butter p-5 text-personal-ink md:p-7 lg:col-span-5`}
-        >
-          <CardTop tag="Delivery · Data quality" />
-          <div>
-            <h3 className={titleSmall}>Sizing an unknown risk before a fixed go-live</h3>
-            <Role>Owned the data quality dashboard and drove the remediation team.</Role>
-          </div>
-          <dl className="mt-auto border-t border-personal-ink/20">
-            {dqFigures.map((figure) => (
-              <div key={figure.label} className="border-b border-personal-ink/20 py-3 last:border-b-0 last:pb-0">
-                <div className="flex items-baseline gap-3">
-                  <dd className="order-1 text-[clamp(2rem,3.4vw,2.9rem)] font-semibold leading-none tracking-[-0.06em] tabular-nums">
-                    {figure.value}
-                  </dd>
-                  <dt className="order-2 text-xs leading-snug">{figure.label}</dt>
-                </div>
-                {figure.bar ? (
-                  <div aria-hidden="true" className="mt-2.5 h-1.5 rounded-full bg-personal-ink/10">
-                    <div className={`h-full rounded-full bg-personal-ink ${figure.bar}`} />
-                  </div>
-                ) : null}
-              </div>
-            ))}
-          </dl>
-        </Link>
-
-        <Link
           to="/portfolio/spotify-feature-prioritisation"
-          className={`${cardBase} min-h-[18rem] justify-between gap-12 bg-personal-dark p-5 text-personal-paper md:p-7 lg:col-span-7`}
+          className={`${cardBase} justify-between gap-8 bg-personal-dark p-5 text-personal-paper md:p-7 lg:col-span-7`}
         >
           <CardTop tag="Discovery · Spotify" />
+          <SpotifyChipsVisual />
           <div>
             <h3 className={`max-w-2xl ${titleLarge}`}>
               Testing value before building: which Spotify features first?
@@ -122,8 +109,18 @@ export function HomeMasonry() {
 
         <Link
           to="/portfolio/salmagen"
-          className={`${cardBase} border border-personal-line/70 bg-white text-personal-ink sm:flex-row md:col-span-2 lg:col-span-7`}
+          className={`${cardBase} border border-personal-line/70 bg-white text-personal-ink sm:flex-row-reverse md:col-span-2 lg:col-span-7`}
         >
+          <div className="flex items-center justify-center bg-personal-sage px-8 py-6 sm:w-[46%] sm:shrink-0 sm:px-6 sm:py-8">
+            <img
+              src={salmagenConcept.url}
+              alt="Concept drawing of the Sälmagen rescue vest with its yellow rescue line and hook"
+              width={838}
+              height={1188}
+              loading="lazy"
+              className="max-h-72 w-auto object-contain mix-blend-multiply sm:max-h-[26rem]"
+            />
+          </div>
           <div className="flex flex-1 flex-col justify-between gap-12 p-5 md:p-7">
             <CardTop tag="Discovery and design · Sälmagen" />
             <div>
@@ -131,31 +128,24 @@ export function HomeMasonry() {
               <Role>Developed the Sälmagen rescue vest within the NIX team.</Role>
             </div>
           </div>
-          <div className="flex items-center justify-center px-8 pb-6 sm:w-[42%] sm:shrink-0 sm:px-4 sm:py-6">
-            <img
-              src={salmagenSketch.url}
-              alt="Line sketch of the Sälmagen rescue vest worn over a backpack"
-              width={1025}
-              height={1165}
-              loading="lazy"
-              className="max-h-64 w-auto object-contain mix-blend-multiply sm:max-h-72"
-            />
-          </div>
         </Link>
 
         <Link
           to="/portfolio/tedxfika"
-          className={`${cardBase} border border-personal-line/70 bg-personal-soft text-personal-ink md:col-span-2 md:min-h-[17rem] md:flex-row lg:col-span-5 lg:flex-col`}
+          className={`${cardBase} border border-personal-line/70 bg-personal-soft text-personal-ink md:col-span-2 lg:col-span-5`}
         >
-          <div className="relative aspect-[16/9] md:aspect-auto md:w-[42%] md:shrink-0 lg:aspect-[16/9] lg:w-full">
+          <div className="relative aspect-[4/3] bg-personal-dark sm:aspect-[16/9] lg:aspect-[5/4]">
             <img
               src={tedxTeam.url}
               alt="The Hyper Island team holding large TEDx letters"
               width={657}
               height={588}
               loading="lazy"
-              className="absolute inset-0 size-full object-cover object-[50%_35%]"
+              className="absolute inset-0 size-full object-cover object-[50%_35%] opacity-60"
             />
+            <p className="absolute inset-x-5 bottom-5 font-display text-[clamp(1.5rem,2.6vw,2.25rem)] italic leading-[1.05] text-personal-paper md:inset-x-7 md:bottom-6">
+              One talk, one question, one room.
+            </p>
           </div>
           <div className="flex flex-1 flex-col justify-between gap-8 p-5 md:p-7">
             <CardTop tag="Concept · TEDxFika" />

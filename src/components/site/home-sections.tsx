@@ -1,26 +1,22 @@
 import { Link } from "@tanstack/react-router";
 import sebastianPortrait from "@/assets/sebastian-bouvier.png.asset.json";
 
-const steps = [
+const beliefs = [
   {
-    number: "01 / Get close",
-    title: "Understand people",
-    body: "Listen, observe and understand the context behind the request.",
+    statement: "Start with the person, not the request.",
+    note: "What someone asks for is rarely the whole story.",
   },
   {
-    number: "02 / Make sense",
-    title: "Frame the problem",
-    body: "Connect customer needs, business goals and technical realities.",
+    statement: "Name the real problem before anyone designs anything.",
+    note: "Most wasted work starts with a fuzzy problem.",
   },
   {
-    number: "03 / Explore",
-    title: "Test assumptions",
-    body: "Find the riskiest unknowns and learn before committing.",
+    statement: "Find the assumption that could sink it, and test that first.",
+    note: null,
   },
   {
-    number: "04 / Move forward",
-    title: "Make a decision",
-    body: "Turn evidence into a clear recommendation and next step.",
+    statement: "Evidence only matters if it ends in a decision.",
+    note: null,
   },
 ];
 
@@ -28,34 +24,47 @@ const interests = ["Product discovery", "Data & AI", "Consumer products", "Strat
 
 export function ApproachSection() {
   return (
-    <section id="approach" className="mx-3 mt-10 scroll-mt-6 border-t border-personal-line px-2 py-16 md:mx-8 md:px-0 md:py-24">
-      <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-        <h2 className="max-w-2xl text-[clamp(2.5rem,4.7vw,4rem)] font-semibold leading-[0.95] tracking-[-0.065em]">How I like to work.</h2>
-        <p className="max-w-sm text-sm leading-relaxed text-personal-muted">
-          I&apos;m most energised when a team is still figuring out what matters, and can turn uncertainty into a direction worth pursuing.
-        </p>
+    <section id="approach" className="mt-3 scroll-mt-6 px-3 md:px-6">
+      <div className="rounded-2xl bg-personal-dark px-5 py-14 text-personal-paper md:px-10 md:py-20">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <h2 className="max-w-2xl text-[clamp(2.5rem,4.7vw,4rem)] font-semibold leading-[0.95] tracking-[-0.065em]">How I like to work.</h2>
+          <p className="max-w-sm text-sm leading-relaxed text-personal-paper/75">
+            I&apos;m most energised when a team is still figuring out what matters, and can turn uncertainty into a direction worth pursuing.
+          </p>
+        </div>
+        <ol className="mt-12 md:mt-16">
+          {beliefs.map((belief, index) => (
+            <li
+              key={belief.statement}
+              className="grid gap-x-8 gap-y-3 border-t border-personal-paper/15 py-7 md:grid-cols-[4rem_minmax(0,1fr)] md:py-9"
+            >
+              <span className="flex items-center gap-2.5 self-start text-[0.625rem] font-semibold uppercase tracking-[0.14em] text-personal-paper/75 md:pt-3">
+                <span
+                  aria-hidden="true"
+                  className={`size-[9px] rounded-full ${index === beliefs.length - 1 ? "bg-personal-coral" : "bg-personal-paper/60"}`}
+                />
+                0{index + 1}
+              </span>
+              <div>
+                <h3 className="max-w-4xl font-display text-[clamp(1.75rem,3.6vw,3.25rem)] italic leading-[1.06] tracking-[-0.02em]">
+                  {belief.statement}
+                </h3>
+                {belief.note ? (
+                  <p className="mt-3 max-w-xl text-sm leading-relaxed text-personal-paper/75">{belief.note}</p>
+                ) : null}
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
-      <ol className="mt-12 grid gap-x-0 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-        {steps.map((step, index) => (
-          <li key={step.number} className="relative border-t border-personal-ink/25 pr-6 pt-7">
-            <span
-              aria-hidden="true"
-              className={`absolute -top-[5px] left-0 size-[9px] rounded-full ${index === steps.length - 1 ? "bg-personal-coral" : "bg-personal-cobalt"}`}
-            />
-            <span className="text-[0.625rem] font-semibold uppercase tracking-[0.14em] text-personal-muted">{step.number}</span>
-            <h3 className="mt-5 text-2xl font-semibold tracking-[-0.05em]">{step.title}</h3>
-            <p className="mt-2 max-w-[16rem] text-sm leading-relaxed text-personal-muted">{step.body}</p>
-          </li>
-        ))}
-      </ol>
     </section>
   );
 }
 
 export function AboutPreview() {
   return (
-    <section id="about" aria-labelledby="about-preview-title" className="mx-3 scroll-mt-6 border-t border-personal-line px-2 py-16 md:mx-8 md:px-0 md:py-24">
-      <div className="grid items-center gap-8 md:grid-cols-[0.8fr_1.2fr] md:gap-12">
+    <section id="about" aria-labelledby="about-preview-title" className="mx-3 scroll-mt-6 px-2 py-16 md:mx-8 md:px-0 md:py-28">
+      <div className="grid items-center gap-8 md:grid-cols-[0.8fr_1.2fr] md:gap-16">
         <div className="relative overflow-hidden rounded-2xl bg-personal-dark">
           <img
             src={sebastianPortrait.url}
@@ -63,7 +72,7 @@ export function AboutPreview() {
             width={1254}
             height={1254}
             loading="lazy"
-            className="aspect-[4/3] w-full object-cover object-top opacity-90"
+            className="aspect-[4/3] w-full object-cover object-top opacity-90 md:aspect-[4/5]"
           />
           <span className="absolute bottom-4 left-4 rounded-full border border-personal-paper/60 px-3 py-1.5 text-[0.625rem] text-personal-paper">
             Stockholm · Curious about the world
