@@ -39,6 +39,7 @@
 
 ## Personal site rebuild (Dec 22 2026)
 - [x] Phase 1: build the personal home page, mixed six-case masonry grid and shared navigation from the supplied prototype; verify all case links, keyboard focus, reduced motion and layouts at 375 / 768 / 1440.
+- [x] Phase 1 refinement: reduce the home grid to six quiet case cards, remove internal diagrams and extra statement tiles, limit strong colours and verify all layouts and links again.
 - [ ] Phase 1 checkpoint: user visual direction validation before expanding the secondary pages.
 - [ ] Phase 2 after visual validation: create the complete About page with confirmed history, principles and personal details.
 - [ ] Phase 3: make `/work` the personal six-case archive, add canonical Femea, preserve case content and redirect `/portfolio/*`.
