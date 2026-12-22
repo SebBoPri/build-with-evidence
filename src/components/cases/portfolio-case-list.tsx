@@ -27,7 +27,7 @@ export function PortfolioCaseList() {
             </div>
             <div className="relative z-10">
               <h3 className="mb-3 max-w-2xl font-display text-2xl">
-                Cutting SL&apos;s sales costs by moving riders from shops to the app
+                Finding the right growth opportunity
               </h3>
               <p className="text-xs uppercase tracking-widest text-primary-foreground/70">
                 Hyper Island course project · December 2026 · Read the case

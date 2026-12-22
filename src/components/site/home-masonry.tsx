@@ -34,14 +34,9 @@ function CardTop({ tag }: { tag: string }) {
   );
 }
 
-/** One line on Sebastian's own contribution, taken from the confirmed case summaries. */
+/** One unlabelled line on Sebastian's own contribution, taken from the confirmed case summaries. */
 function Role({ children }: { children: ReactNode }) {
-  return (
-    <p className="mt-4 max-w-md text-[0.8125rem] leading-relaxed opacity-80">
-      <span className="mr-1.5 text-[0.6875rem] font-semibold uppercase tracking-[0.1em]">My part</span>
-      {children}
-    </p>
-  );
+  return <p className="mt-4 max-w-md text-[0.8125rem] leading-relaxed opacity-80">{children}</p>;
 }
 
 export function HomeMasonry({ heading = "Selected work" }: { heading?: string }) {
@@ -62,9 +57,7 @@ export function HomeMasonry({ heading = "Selected work" }: { heading?: string })
           <CardTop tag="Strategy · Hyper Island" />
           <SlLineVisual />
           <div>
-            <h3 className={`max-w-2xl ${titleLarge}`}>
-              Cutting SL&apos;s sales costs by moving riders from shops to the app
-            </h3>
+            <h3 className={`max-w-2xl ${titleLarge}`}>Finding the right growth opportunity</h3>
             <Role>Planned the work and facilitated the team from data to decision.</Role>
           </div>
         </Link>

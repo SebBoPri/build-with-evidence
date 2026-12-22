@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
 import { cn } from "@/lib/utils";
 import { casePath, indexPath, useSiteVariant, type CaseSlug, type PortfolioCaseSlug } from "@/components/site/site-variant";
@@ -10,62 +10,6 @@ export function CaseHeader() {
 
 export function CaseFooter() {
   return <PersonalFooter />;
-}
-
-export type Chapter = readonly [number: string, label: string, id: string];
-
-/** Sticky chapter bar under the header; highlights the chapter in view. */
-export function ChapterNav({ chapters, accentClass }: { chapters: readonly Chapter[]; accentClass: string }) {
-  const [active, setActive] = useState<string>(chapters[0]?.[2] ?? "");
-
-  useEffect(() => {
-    const els = chapters
-      .map(([, , id]) => document.getElementById(id))
-      .filter((el): el is HTMLElement => Boolean(el));
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.filter((e) => e.isIntersecting);
-        if (visible.length) {
-          visible.sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-          const first = visible[0];
-          if (first) setActive(first.target.id);
-        }
-      },
-      { rootMargin: "-140px 0px -55% 0px" },
-    );
-    els.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, [chapters]);
-
-  return (
-    <nav
-      aria-label="Case chapters"
-      className="sticky top-[4.5rem] z-40 border-y border-personal-line bg-personal-paper/95 backdrop-blur-md md:top-[5.125rem]"
-    >
-      <ol className="mx-auto flex w-full max-w-[72rem] snap-x gap-1 overflow-x-auto px-4 [scrollbar-width:none] md:px-8 [&::-webkit-scrollbar]:hidden">
-        {chapters.map(([number, label, id]) => {
-          const isActive = active === id;
-          return (
-            <li key={id} className="shrink-0 snap-start">
-              <a
-                href={`#${id}`}
-                aria-current={isActive ? "true" : undefined}
-                className={cn(
-                  "flex h-11 items-center gap-2 border-b-2 px-3 text-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-personal-cobalt",
-                  isActive
-                    ? "border-current text-personal-ink"
-                    : "border-transparent text-personal-muted hover:text-personal-ink",
-                )}
-              >
-                <span className={cn("font-mono text-[0.6875rem]", accentClass)}>{number}</span>
-                <span className="whitespace-nowrap">{label}</span>
-              </a>
-            </li>
-          );
-        })}
-      </ol>
-    </nav>
-  );
 }
 
 export function CaseSection({
@@ -135,32 +79,20 @@ export function CaseFigure({
 
 export function CaseIntro({
   title,
-  myPart,
-  shows,
-  team,
   meta,
   keyFigure,
-  overview,
+  outcome,
   accentClass,
 }: {
   title: ReactNode;
-  myPart?: string;
-  shows?: string;
-  team?: string;
+  /** One compact strip: Role, Context, Timeframe, Team, Project type. */
   meta: { label: string; value: string }[];
   keyFigure?: { value: string; label: string };
-  overview: [string, string][];
+  /** Short key outcome, shown when the case has no single headline figure. */
+  outcome?: string;
   accentClass: string;
 }) {
   const variant = useSiteVariant();
-  const portfolioSummary = variant === "portfolio" && Boolean(myPart || shows);
-  const summaryMeta = variant === "portfolio"
-    ? meta.filter((field) => field.label !== "Skills" && field.label !== "Contribution" && (!team || field.label !== "Team"))
-      .flatMap((field) => field.label === "Timeframe" && team ? [field, { label: "Team", value: team }] : [field])
-    : meta;
-  const summaryOverview = portfolioSummary
-    ? overview.filter(([label]) => label !== "Contribution" && label !== "Skills")
-    : overview;
   return (
     <section>
       <div className="mx-auto w-full max-w-[72rem] px-6 pb-10 pt-12 md:px-10 md:pb-12 md:pt-16">
@@ -177,41 +109,43 @@ export function CaseIntro({
               <p className={cn("font-display text-5xl leading-none md:text-6xl", accentClass)}>{keyFigure.value}</p>
               <p className="mt-3 max-w-xs text-sm leading-snug text-personal-muted">{keyFigure.label}</p>
             </div>
+          ) : outcome ? (
+            <div className="lg:col-span-4">
+              <p className={cn("label-mono", accentClass)}>Outcome</p>
+              <p className="mt-3 max-w-sm font-display text-xl leading-snug text-personal-ink">{outcome}</p>
+            </div>
           ) : null}
         </div>
-        <dl className="mt-10 grid gap-x-6 gap-y-5 border-t border-personal-line pt-6 sm:grid-cols-2 lg:grid-cols-4">
-          {summaryMeta.map((m) => (
-            <div key={m.label}>
+        <dl className="mt-10 grid gap-x-6 gap-y-5 border-t border-personal-line pt-6 sm:grid-cols-2 lg:grid-cols-6">
+          {meta.map((m) => (
+            <div key={m.label} className={m.label === "Context" ? "lg:col-span-2" : undefined}>
               <dt className={cn("label-mono", accentClass)}>{m.label}</dt>
               <dd className="mt-2 text-sm leading-relaxed text-personal-ink/90">{m.value}</dd>
             </div>
           ))}
         </dl>
-        {portfolioSummary ? (
-          <dl className="mt-8 grid gap-4 md:grid-cols-2">
-            {myPart ? (
-              <div className="rounded-xl bg-personal-pale/60 px-5 py-5">
-                <dt className="label-mono">My part</dt>
-                <dd className="mt-2 text-sm leading-relaxed text-personal-ink/90">{myPart}</dd>
-              </div>
-            ) : null}
-            {shows ? (
-              <div className="rounded-xl bg-personal-pale/60 px-5 py-5">
-                <dt className="label-mono">Shows</dt>
-                <dd className="mt-2 text-sm leading-relaxed text-personal-ink/90">{shows}</dd>
-              </div>
-            ) : null}
-          </dl>
-        ) : null}
-        <dl className={cn("mt-8 grid gap-x-6 gap-y-5 border-t border-personal-line pt-6 sm:grid-cols-2", summaryOverview.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4")}>
-          {summaryOverview.map(([label, value]) => (
-            <div key={label}>
-              <dt className="label-mono">{label}</dt>
-              <dd className="mt-2 text-sm leading-relaxed text-personal-ink/85">{value}</dd>
-            </div>
-          ))}
-        </dl>
       </div>
+    </section>
+  );
+}
+
+/** Closing section 04: one reflection as a pull quote with a short note. */
+export function CaseLearning({
+  quote,
+  surfaceClass,
+  labelClass,
+  children,
+}: {
+  quote: ReactNode;
+  surfaceClass: string;
+  labelClass: string;
+  children: ReactNode;
+}) {
+  return (
+    <section id="learned" className={cn("scroll-mt-36 rounded-2xl px-7 py-12 md:px-14 md:py-16", surfaceClass)}>
+      <h2 className={cn("label-mono", labelClass)}>04 / What I learned</h2>
+      <blockquote className="mt-8 max-w-4xl font-display text-3xl leading-tight md:text-5xl">{quote}</blockquote>
+      <div className="mt-8 max-w-2xl text-[1.0625rem] leading-[1.7] opacity-90">{children}</div>
     </section>
   );
 }
@@ -256,7 +190,7 @@ const portfolioNextCases: Record<PortfolioCaseSlug, PortfolioNextCase> = {
   },
   tedxfika: {
     slug: "sl-app-strategy",
-    title: "Cutting SL's sales costs by moving riders from shops to the app",
+    title: "Finding the right growth opportunity",
     context: "Hyper Island course project, December 2026",
     surfaceClass: "bg-personal-cobalt text-personal-paper",
   },

@@ -11,7 +11,7 @@
 
 ## Case pages
 - Work detail pages reuse `src/components/site/case-layout.tsx` for chapter navigation, typography, summaries and closing links; case-specific coded graphics stay in focused site modules.
-- Case bodies live in `src/components/cases/` and use the personal contribution fields and shared personal header, footer and contact treatment.
+- Case bodies live in `src/components/cases/` and share one four-section structure (challenge, contribution, outcome, learning) built from `CaseIntro`, `CaseSection` and `CaseLearning`, with no chapter bar, so every case reads the same way.
 - All six cases have canonical routes under `/work/*`, including Femea; `/portfolio/*` routes are permanent redirects, never separate case renderers.
 
 ## Personal portfolio rebuild

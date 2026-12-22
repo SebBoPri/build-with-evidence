@@ -71,3 +71,8 @@
 - [x] Checked 375 / 768 / 1440, six case links, no overflow or browser errors.
 - [ ] About: still needs Sebastian's own outside-work interests and observations; interest pills kept until then. A second photo would avoid using the same portrait in the hero and About.
 - [ ] Swap drawn card graphics for real artefacts (Femea screens, SL slides, Spotify board) if Sebastian supplies them.
+
+## Case consolidation PRD (Dec 22 2026)
+- [x] All six cases rewritten to four sections (challenge, contribution, outcome, learning), 205 to 250 words each, one compact metadata strip, no chapter bar, one main visual each.
+- [x] "My part" label removed from the project cards. SL case retitled "Finding the right growth opportunity".
+- [ ] The uploaded PRD cut off inside Case 1. Case-specific "Preserve" notes for cases 2 to 6 were never received; revisit the copy if Sebastian supplies them.
