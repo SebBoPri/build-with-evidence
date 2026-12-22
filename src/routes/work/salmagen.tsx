@@ -4,7 +4,7 @@ import { SalmagenCase } from "@/components/cases/salmagen";
 export const Route = createFileRoute("/work/salmagen")({
   head: () => ({
     meta: [
-      { title: "Sälmagen: when the user can't think straight, remove the wrong choice | Slipstream Labs" },
+      { title: "Sälmagen: when the user can't think straight, remove the wrong choice | Sebastian Bouvier" },
       {
         name: "description",
         content:
@@ -12,7 +12,7 @@ export const Route = createFileRoute("/work/salmagen")({
       },
       {
         property: "og:title",
-        content: "Sälmagen: when the user can't think straight, remove the wrong choice | Slipstream Labs",
+        content: "Sälmagen: when the user can't think straight, remove the wrong choice | Sebastian Bouvier",
       },
       {
         property: "og:description",
@@ -24,7 +24,7 @@ export const Route = createFileRoute("/work/salmagen")({
       { name: "twitter:card", content: "summary" },
       {
         name: "twitter:title",
-        content: "Sälmagen: when the user can't think straight, remove the wrong choice | Slipstream Labs",
+        content: "Sälmagen: when the user can't think straight, remove the wrong choice | Sebastian Bouvier",
       },
     ],
     links: [{ rel: "canonical", href: "https://slipstreamlabs.se/work/salmagen" }],

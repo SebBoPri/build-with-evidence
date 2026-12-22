@@ -3,7 +3,7 @@
  * the case write-ups; nothing is illustrative data.
  */
 
-const label = "text-[0.5625rem] font-semibold uppercase tracking-[0.14em]";
+const label = "text-[0.6875rem] font-semibold uppercase tracking-[0.11em]";
 
 const slStops = [
   { name: "Shop", cost: "30%", last: false },
@@ -56,7 +56,7 @@ export function FemeaLanesVisual() {
         </svg>
         <ol className="grid h-36 min-w-0 flex-1 grid-rows-3">
           {lanes.map((lane) => (
-            <li key={lane} className="flex items-center text-[clamp(1rem,1.5vw,1.25rem)] font-semibold leading-tight tracking-[-0.04em]">
+            <li key={lane} className="flex items-center text-[clamp(1rem,1.5vw,1.25rem)] font-semibold leading-tight tracking-[-0.035em]">
               {lane}
             </li>
           ))}
@@ -66,77 +66,51 @@ export function FemeaLanesVisual() {
   );
 }
 
-/** Data quality: dashboard panel built from the three confirmed figures. */
+/** Data quality: the three confirmed figures, set directly into the card. */
 export function DataQualityPanel() {
   return (
-    <dl className="rounded-xl bg-personal-dark p-5 text-personal-paper md:p-6">
+    <dl className="text-personal-ink">
       <div>
-        <dt className={`${label} text-personal-paper/75`}>Issues surfaced</dt>
+        <dt className={`${label} text-personal-ink/65`}>Issues surfaced</dt>
         <dd className="mt-2 text-[clamp(3rem,6vw,4.75rem)] font-semibold leading-[0.9] tracking-[-0.07em] tabular-nums">
           10,000+
         </dd>
       </div>
-      <div className="mt-6 border-t border-personal-paper/15 pt-5">
-        <div className="flex items-baseline justify-between gap-4">
-          <dt className={`${label} text-personal-paper/75`}>Identified and resolved before go-live</dt>
-          <dd className="text-2xl font-semibold leading-none tracking-[-0.05em] tabular-nums text-personal-butter">8,000+</dd>
-        </div>
-        <div aria-hidden="true" className="mt-3 h-3 rounded-full bg-personal-paper/15">
-          <div className="h-full w-4/5 rounded-full bg-personal-butter" />
-        </div>
+      <div className="mt-5 flex items-end justify-between gap-4 border-t border-personal-ink/15 pt-4">
+        <dt className="max-w-48 text-xs leading-relaxed text-personal-ink/70">Identified and resolved before go-live</dt>
+        <dd className="text-3xl font-semibold leading-none tracking-[-0.05em] tabular-nums">8,000+</dd>
       </div>
-      <div className="mt-6 flex items-center justify-between gap-4 border-t border-personal-paper/15 pt-5">
-        <dt className={`${label} text-personal-paper/75`}>People in the remediation team</dt>
-        <dd className="flex items-center gap-3">
-          <span aria-hidden="true" className="grid grid-cols-5 gap-1">
-            {Array.from({ length: 10 }, (_, index) => (
-              <span key={index} className="size-2 rounded-full bg-personal-paper" />
-            ))}
-          </span>
-          <span className="text-2xl font-semibold leading-none tracking-[-0.05em] tabular-nums">10</span>
-        </dd>
+      <div className="mt-4 flex items-center justify-between gap-4 border-t border-personal-ink/15 pt-4">
+        <dt className="text-xs text-personal-ink/70">People in the remediation team</dt>
+        <dd className="text-sm font-semibold tabular-nums">10</dd>
       </div>
     </dl>
   );
 }
 
-const spotifyFeatures: { name: string; rank?: string }[] = [
-  { name: "Just ask Spotify", rank: "1" },
-  { name: "Superfan ticketing", rank: "2" },
-  { name: "AI covers and remixes", rank: "3" },
-  { name: "Never lose the plot between books" },
-  { name: "Prompted playlist for audiobooks" },
-  { name: "AI-powered self-publishing" },
-  { name: "Personal podcast creation" },
-];
+const rankedFeatures = [
+  ["1", "Just ask Spotify"],
+  ["2", "Superfan ticketing"],
+  ["3", "AI covers and remixes"],
+] as const;
 
-/** Spotify: the seven features in scope, three ranked, four not tested in the research. */
+/** Spotify: the three ranked picks, with the remaining research scope summarised. */
 export function SpotifyChipsVisual() {
   return (
     <div>
       <p className={`${label} text-personal-paper/75`}>12 interviews · 7 features · 3 ranked</p>
-      <ul className="mt-4 flex flex-wrap gap-2">
-        {spotifyFeatures.map((feature) => (
-          <li
-            key={feature.name}
-            className={
-              feature.rank
-                ? "inline-flex items-center gap-2 rounded-full bg-personal-paper py-1.5 pl-1.5 pr-3.5 text-sm font-medium text-personal-dark"
-                : "inline-flex items-center rounded-full border border-dashed border-personal-paper/40 px-3.5 py-1.5 text-sm text-personal-paper/75"
-            }
-          >
-            {feature.rank ? (
-              <span className="grid size-6 place-items-center rounded-full bg-personal-coral text-xs font-semibold text-personal-dark">
-                <span className="sr-only">Ranked </span>
-                {feature.rank}
-              </span>
-            ) : null}
-            {feature.name}
-            {feature.rank ? null : <span className="sr-only"> (not tested in our research)</span>}
+      <ol className="mt-5">
+        {rankedFeatures.map(([rank, name]) => (
+          <li key={rank} className="flex items-center gap-3 border-t border-personal-paper/15 py-3 text-sm font-medium">
+            <span className="grid size-7 shrink-0 place-items-center rounded-full bg-personal-coral text-xs font-semibold text-personal-dark">
+              <span className="sr-only">Ranked </span>
+              {rank}
+            </span>
+            {name}
           </li>
         ))}
-      </ul>
-      <p aria-hidden="true" className="mt-3 text-xs text-personal-paper/75">Dashed: not tested in our research</p>
+      </ol>
+      <p className="mt-2 text-xs leading-relaxed text-personal-paper/70">4 more features were not tested in our research.</p>
     </div>
   );
 }

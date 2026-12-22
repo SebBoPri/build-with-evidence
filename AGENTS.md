@@ -10,11 +10,9 @@
 <!-- LOVABLE:END -->
 
 ## Case pages
-- Work detail pages reuse `src/components/site/case-layout.tsx`, including placeholder entries, to keep navigation, typography and closing links consistent without inventing case content.
-- Case-specific coded graphics live in focused site modules, keeping proposed formats separate from shared case layout and observed outcomes.
-- Case bodies live in `src/components/cases/` and are rendered by both `/work/*` and `/portfolio/*`; a `SiteVariantContext` swaps header, closing and footer so the portfolio never links to the consultancy site.
-- `CaseIntro` applies personal contribution fields, legacy-field replacement and team metadata only in the portfolio variant, so shared case content preserves Work summaries.
-- Portfolio-only cases use `PortfolioCaseSlug` and a route under `/portfolio`; do not invent matching Work routes, so the consultancy archive remains independent.
+- Work detail pages reuse `src/components/site/case-layout.tsx` for chapter navigation, typography, summaries and closing links; case-specific coded graphics stay in focused site modules.
+- Case bodies live in `src/components/cases/` and use the personal contribution fields and shared personal header, footer and contact treatment.
+- All six cases have canonical routes under `/work/*`, including Femea; `/portfolio/*` routes are permanent redirects, never separate case renderers.
 
 ## Personal portfolio rebuild
-- The approved destination is one personal portfolio with all six canonical cases under `/work/*` and redirects from `/portfolio/*`; the home page follows the supplied mixed-card prototype, because the user chose to replace the consultancy site and fold the portfolio into it.
+- The site is one personal portfolio. The home page follows the supplied mixed-card prototype, with calm hierarchy, readable metadata, limited accents and no duplicated personal statements.

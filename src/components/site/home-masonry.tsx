@@ -12,16 +12,16 @@ import tedxTeam from "@/assets/tedxfika-team.jpg.asset.json";
 const cardFocus =
   "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-personal-cobalt";
 const cardMotion =
-  "motion-safe:transition-[transform,box-shadow] motion-safe:duration-200 motion-safe:hover:-translate-y-1 motion-safe:hover:shadow-[0_10px_24px_rgba(32,35,43,0.09)] motion-reduce:transition-none";
+  "motion-safe:transition-[transform,box-shadow] motion-safe:duration-200 motion-safe:hover:-translate-y-0.5 motion-safe:hover:shadow-[0_8px_20px_rgba(32,35,43,0.07)] motion-reduce:transition-none";
 const cardBase = `group relative flex flex-col overflow-hidden rounded-2xl ${cardMotion} ${cardFocus}`;
 
-const titleLarge = "text-[clamp(1.75rem,3vw,2.75rem)] font-semibold leading-[1.02] tracking-[-0.055em]";
-const titleSmall = "text-[clamp(1.5rem,2.2vw,2rem)] font-semibold leading-[1.04] tracking-[-0.055em]";
+const titleLarge = "text-[clamp(1.75rem,3vw,2.65rem)] font-semibold leading-[1.04] tracking-[-0.045em]";
+const titleSmall = "text-[clamp(1.5rem,2.2vw,2rem)] font-semibold leading-[1.06] tracking-[-0.045em]";
 
 function CardTop({ tag }: { tag: string }) {
   return (
     <div className="flex items-start justify-between gap-4">
-      <span className="inline-flex w-fit rounded-full border border-current px-2.5 py-1 text-[0.5625rem] font-medium leading-none">
+      <span className="inline-flex w-fit rounded-full border border-current px-2.5 py-1 text-[0.6875rem] font-medium leading-none tracking-[-0.01em]">
         {tag}
       </span>
       <span
@@ -37,27 +37,27 @@ function CardTop({ tag }: { tag: string }) {
 /** One line on Sebastian's own contribution, taken from the confirmed case summaries. */
 function Role({ children }: { children: ReactNode }) {
   return (
-    <p className="mt-4 max-w-md text-[0.8125rem] leading-snug opacity-80">
-      <span className="mr-1.5 text-[0.5625rem] font-semibold uppercase tracking-[0.14em]">My part</span>
+    <p className="mt-4 max-w-md text-[0.8125rem] leading-relaxed opacity-80">
+      <span className="mr-1.5 text-[0.6875rem] font-semibold uppercase tracking-[0.1em]">My part</span>
       {children}
     </p>
   );
 }
 
-export function HomeMasonry() {
+export function HomeMasonry({ heading = "Selected work" }: { heading?: string }) {
   return (
     <section id="work" aria-labelledby="selected-work-title" className="scroll-mt-6 px-3 md:px-6">
       <div className="flex items-baseline justify-between gap-6 px-2 pb-5 md:px-2">
         <h2 id="selected-work-title" className="font-display text-2xl italic tracking-[-0.02em] md:text-3xl">
-          Selected work
+          {heading}
         </h2>
-        <p className="text-[0.625rem] font-semibold uppercase tracking-[0.16em] text-personal-muted">Six cases</p>
+        <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-personal-muted">Six cases</p>
       </div>
 
       <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-12">
         <Link
-          to="/portfolio/sl-app-strategy"
-          className={`${cardBase} justify-between gap-10 bg-personal-cobalt p-5 text-personal-paper md:col-span-2 md:p-7 lg:col-span-7 lg:min-h-[31rem]`}
+          to="/work/sl-app-strategy"
+          className={`${cardBase} justify-between gap-8 bg-personal-cobalt p-5 text-personal-paper md:col-span-2 md:p-7 lg:col-span-7 lg:min-h-[28rem]`}
         >
           <CardTop tag="Strategy · Hyper Island" />
           <SlLineVisual />
@@ -70,7 +70,7 @@ export function HomeMasonry() {
         </Link>
 
         <Link
-          to="/portfolio/data-quality-migration"
+          to="/work/data-quality-migration"
           className={`${cardBase} justify-between gap-8 bg-personal-butter p-5 text-personal-ink md:col-span-2 md:p-7 lg:col-span-5`}
         >
           <CardTop tag="Delivery · Data quality" />
@@ -82,7 +82,7 @@ export function HomeMasonry() {
         </Link>
 
         <Link
-          to="/portfolio/femea"
+          to="/work/femea"
           className={`${cardBase} justify-between gap-8 border border-personal-line/70 bg-personal-soft p-5 text-personal-ink md:p-7 lg:col-span-5`}
         >
           <CardTop tag="Build and test · Femea" />
@@ -94,7 +94,7 @@ export function HomeMasonry() {
         </Link>
 
         <Link
-          to="/portfolio/spotify-feature-prioritisation"
+          to="/work/spotify-feature-prioritisation"
           className={`${cardBase} justify-between gap-8 bg-personal-dark p-5 text-personal-paper md:p-7 lg:col-span-7`}
         >
           <CardTop tag="Discovery · Spotify" />
@@ -108,20 +108,20 @@ export function HomeMasonry() {
         </Link>
 
         <Link
-          to="/portfolio/salmagen"
-          className={`${cardBase} border border-personal-line/70 bg-white text-personal-ink sm:flex-row-reverse md:col-span-2 lg:col-span-7`}
+          to="/work/salmagen"
+          className={`${cardBase} border border-personal-line/70 bg-personal-paper text-personal-ink sm:flex-row-reverse md:col-span-2 lg:col-span-7`}
         >
-          <div className="flex items-center justify-center bg-personal-sage px-8 py-6 sm:w-[46%] sm:shrink-0 sm:px-6 sm:py-8">
+          <div className="flex items-center justify-center bg-personal-sage px-6 py-5 sm:w-[42%] sm:shrink-0 sm:px-4">
             <img
               src={salmagenConcept.url}
               alt="Concept drawing of the Sälmagen rescue vest with its yellow rescue line and hook"
               width={838}
               height={1188}
               loading="lazy"
-              className="max-h-72 w-auto object-contain mix-blend-multiply sm:max-h-[26rem]"
+              className="max-h-56 w-auto object-contain mix-blend-multiply sm:max-h-64"
             />
           </div>
-          <div className="flex flex-1 flex-col justify-between gap-12 p-5 md:p-7">
+          <div className="flex flex-1 flex-col justify-between gap-8 p-5 md:p-7">
             <CardTop tag="Discovery and design · Sälmagen" />
             <div>
               <h3 className={titleSmall}>When the user can&apos;t think straight, remove the wrong choice</h3>
@@ -131,23 +131,20 @@ export function HomeMasonry() {
         </Link>
 
         <Link
-          to="/portfolio/tedxfika"
+          to="/work/tedxfika"
           className={`${cardBase} border border-personal-line/70 bg-personal-soft text-personal-ink md:col-span-2 lg:col-span-5`}
         >
-          <div className="relative aspect-[4/3] bg-personal-dark sm:aspect-[16/9] lg:aspect-[5/4]">
+          <div className="relative aspect-[16/10] bg-personal-dark">
             <img
               src={tedxTeam.url}
               alt="The Hyper Island team holding large TEDx letters"
               width={657}
               height={588}
               loading="lazy"
-              className="absolute inset-0 size-full object-cover object-[50%_35%] opacity-60"
+              className="absolute inset-0 size-full object-cover object-[50%_35%]"
             />
-            <p className="absolute inset-x-5 bottom-5 font-display text-[clamp(1.5rem,2.6vw,2.25rem)] italic leading-[1.05] text-personal-paper md:inset-x-7 md:bottom-6">
-              One talk, one question, one room.
-            </p>
           </div>
-          <div className="flex flex-1 flex-col justify-between gap-8 p-5 md:p-7">
+          <div className="flex flex-1 flex-col justify-between gap-7 p-5 md:p-7">
             <CardTop tag="Concept · TEDxFika" />
             <div>
               <h3 className={titleSmall}>Keeping a 700-person audience engaged between events</h3>

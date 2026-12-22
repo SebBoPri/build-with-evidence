@@ -1,22 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { DataQualityCase } from "@/components/cases/data-quality-migration";
-
-const title = "Sizing an unknown risk before a fixed go-live | Sebastian Bouvier";
-const description = "How a data quality process turned migration concerns into a list that could be worked through before go-live.";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/portfolio/data-quality-migration")({
-  head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { name: "robots", content: "noindex" },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "article" },
-      { property: "og:url", content: "https://slipstreamlabs.se/portfolio/data-quality-migration" },
-      { name: "twitter:card", content: "summary" },
-    ],
-    links: [{ rel: "canonical", href: "https://slipstreamlabs.se/work/data-quality-migration" }],
-  }),
-  component: DataQualityCase,
+  beforeLoad: () => {
+    throw redirect({ to: "/work/data-quality-migration", statusCode: 301 });
+  },
 });

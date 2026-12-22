@@ -1,4 +1,12 @@
 
+## Calm, coherent portfolio (Dec 22 2026)
+- [x] Simplify the home hero, card visuals, type sizes and section rhythm.
+- [x] Make `/work` the personal six-case archive and add canonical `/work/femea`.
+- [x] Apply the personal header, footer, palette and contact treatment to every case.
+- [x] Redirect `/portfolio/*` to `/work/*` and update titles, descriptions and the sitemap.
+- [x] Build the real About page with confirmed facts only.
+- [x] Verify home, Work, About and all six cases at 375 / 768 / 1440, including redirects, keyboard navigation and reduced motion.
+
 ## Work page colour treatment (Sep 24 2026)
 - User rejected sand #EAC77F directions entirely ("did not like the colors at all").
 - New direction: classical white background, black text for Work pages; possibly accent colours.
@@ -40,10 +48,11 @@
 ## Personal site rebuild (Dec 22 2026)
 - [x] Phase 1: build the personal home page, mixed six-case masonry grid and shared navigation from the supplied prototype; verify all case links, keyboard focus, reduced motion and layouts at 375 / 768 / 1440.
 - [x] Phase 1 refinement: reduce the home grid to six quiet case cards, remove internal diagrams and extra statement tiles, limit strong colours and verify all layouts and links again.
-- [ ] Phase 1 checkpoint: user visual direction validation before expanding the secondary pages.
-- [ ] Phase 2 after visual validation: create the complete About page with confirmed history, principles and personal details.
-- [ ] Phase 3: make `/work` the personal six-case archive, add canonical Femea, preserve case content and redirect `/portfolio/*`.
-- [ ] Phase 4: finish personal metadata, structured data, sitemap, favicon, error states and contact actions.
+- [x] Phase 1 checkpoint: visual direction validated, then calmed further after Sebastian said the entry had too much happening.
+- [x] Phase 2: create the complete About page with confirmed history, principles and current direction. Personal interests remain open below.
+- [x] Phase 3: make `/work` the personal six-case archive, add canonical Femea, preserve case content and redirect `/portfolio/*`.
+- [x] Phase 4a: personal metadata, structured data, sitemap and contact actions.
+- [ ] Phase 4b: favicon and error-state visual treatment remain from the original rebuild backlog.
 - [ ] CV PDF is still not supplied. Keep download actions hidden until the real file arrives.
 
 ## Design refinement brief (Dec 22 2026)

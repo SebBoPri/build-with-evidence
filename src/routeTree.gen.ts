@@ -23,6 +23,7 @@ import { Route as PortfolioSpotifyFeaturePrioritisationRouteImport } from './rou
 import { Route as PortfolioTedxfikaRouteImport } from './routes/portfolio/tedxfika'
 import { Route as WorkIndexRouteImport } from './routes/work/index'
 import { Route as WorkDataQualityMigrationRouteImport } from './routes/work/data-quality-migration'
+import { Route as WorkFemeaRouteImport } from './routes/work/femea'
 import { Route as WorkHyperIslandRouteImport } from './routes/work/hyper-island'
 import { Route as WorkSalmagenRouteImport } from './routes/work/salmagen'
 import { Route as WorkSlAppStrategyRouteImport } from './routes/work/sl-app-strategy'
@@ -102,6 +103,11 @@ const WorkDataQualityMigrationRoute =
     path: '/data-quality-migration',
     getParentRoute: () => WorkRouteRoute,
   } as any)
+const WorkFemeaRoute = WorkFemeaRouteImport.update({
+  id: '/femea',
+  path: '/femea',
+  getParentRoute: () => WorkRouteRoute,
+} as any)
 const WorkHyperIslandRoute = WorkHyperIslandRouteImport.update({
   id: '/hyper-island',
   path: '/hyper-island',
@@ -142,6 +148,7 @@ export interface FileRoutesByFullPath {
   '/portfolio/spotify-feature-prioritisation': typeof PortfolioSpotifyFeaturePrioritisationRoute
   '/portfolio/tedxfika': typeof PortfolioTedxfikaRoute
   '/work/data-quality-migration': typeof WorkDataQualityMigrationRoute
+  '/work/femea': typeof WorkFemeaRoute
   '/work/hyper-island': typeof WorkHyperIslandRoute
   '/work/salmagen': typeof WorkSalmagenRoute
   '/work/sl-app-strategy': typeof WorkSlAppStrategyRoute
@@ -161,6 +168,7 @@ export interface FileRoutesByTo {
   '/portfolio/spotify-feature-prioritisation': typeof PortfolioSpotifyFeaturePrioritisationRoute
   '/portfolio/tedxfika': typeof PortfolioTedxfikaRoute
   '/work/data-quality-migration': typeof WorkDataQualityMigrationRoute
+  '/work/femea': typeof WorkFemeaRoute
   '/work/hyper-island': typeof WorkHyperIslandRoute
   '/work/salmagen': typeof WorkSalmagenRoute
   '/work/sl-app-strategy': typeof WorkSlAppStrategyRoute
@@ -183,6 +191,7 @@ export interface FileRoutesById {
   '/portfolio/spotify-feature-prioritisation': typeof PortfolioSpotifyFeaturePrioritisationRoute
   '/portfolio/tedxfika': typeof PortfolioTedxfikaRoute
   '/work/data-quality-migration': typeof WorkDataQualityMigrationRoute
+  '/work/femea': typeof WorkFemeaRoute
   '/work/hyper-island': typeof WorkHyperIslandRoute
   '/work/salmagen': typeof WorkSalmagenRoute
   '/work/sl-app-strategy': typeof WorkSlAppStrategyRoute
@@ -206,6 +215,7 @@ export interface FileRouteTypes {
     | '/portfolio/spotify-feature-prioritisation'
     | '/portfolio/tedxfika'
     | '/work/data-quality-migration'
+    | '/work/femea'
     | '/work/hyper-island'
     | '/work/salmagen'
     | '/work/sl-app-strategy'
@@ -225,6 +235,7 @@ export interface FileRouteTypes {
     | '/portfolio/spotify-feature-prioritisation'
     | '/portfolio/tedxfika'
     | '/work/data-quality-migration'
+    | '/work/femea'
     | '/work/hyper-island'
     | '/work/salmagen'
     | '/work/sl-app-strategy'
@@ -246,6 +257,7 @@ export interface FileRouteTypes {
     | '/portfolio/spotify-feature-prioritisation'
     | '/portfolio/tedxfika'
     | '/work/data-quality-migration'
+    | '/work/femea'
     | '/work/hyper-island'
     | '/work/salmagen'
     | '/work/sl-app-strategy'
@@ -363,6 +375,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkDataQualityMigrationRouteImport
       parentRoute: typeof WorkRouteRoute
     }
+    '/work/femea': {
+      id: '/work/femea'
+      path: '/femea'
+      fullPath: '/work/femea'
+      preLoaderRoute: typeof WorkFemeaRouteImport
+      parentRoute: typeof WorkRouteRoute
+    }
     '/work/hyper-island': {
       id: '/work/hyper-island'
       path: '/hyper-island'
@@ -428,6 +447,7 @@ const PortfolioRouteRouteWithChildren = PortfolioRouteRoute._addFileChildren(
 
 interface WorkRouteRouteChildren {
   WorkDataQualityMigrationRoute: typeof WorkDataQualityMigrationRoute
+  WorkFemeaRoute: typeof WorkFemeaRoute
   WorkHyperIslandRoute: typeof WorkHyperIslandRoute
   WorkSalmagenRoute: typeof WorkSalmagenRoute
   WorkSlAppStrategyRoute: typeof WorkSlAppStrategyRoute
@@ -438,6 +458,7 @@ interface WorkRouteRouteChildren {
 
 const WorkRouteRouteChildren: WorkRouteRouteChildren = {
   WorkDataQualityMigrationRoute: WorkDataQualityMigrationRoute,
+  WorkFemeaRoute: WorkFemeaRoute,
   WorkHyperIslandRoute: WorkHyperIslandRoute,
   WorkSalmagenRoute: WorkSalmagenRoute,
   WorkSlAppStrategyRoute: WorkSlAppStrategyRoute,

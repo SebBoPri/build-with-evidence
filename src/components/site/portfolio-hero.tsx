@@ -6,8 +6,6 @@ const facts = [
   { value: "2026–", label: "Product Manager programme, Hyper Island" },
 ];
 
-const solid =
-  "btn-solid inline-flex h-10 items-center bg-primary px-4 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90";
 const outline =
   "inline-flex h-10 items-center border border-input px-4 text-xs font-medium text-foreground transition-colors hover:border-foreground";
 
@@ -38,9 +36,6 @@ export function PortfolioHero() {
         </div>
 
         <div className="fade-up delay-3 mt-5 flex flex-wrap items-center gap-3">
-          <a href="/Sebastian-Bouvier-CV.pdf" download className={solid}>
-            Download CV (PDF)
-          </a>
           <a
             href="https://www.linkedin.com/in/sebastian-bouvier/"
             target="_blank"

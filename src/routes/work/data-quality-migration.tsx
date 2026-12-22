@@ -4,7 +4,7 @@ import { DataQualityCase } from "@/components/cases/data-quality-migration";
 export const Route = createFileRoute("/work/data-quality-migration")({
   head: () => ({
     meta: [
-      { title: "Turning data quality concerns into measurable action | Slipstream Labs" },
+      { title: "Sizing an unknown risk before a fixed go-live | Sebastian Bouvier" },
       {
         name: "description",
         content:
@@ -12,7 +12,7 @@ export const Route = createFileRoute("/work/data-quality-migration")({
       },
       {
         property: "og:title",
-        content: "Turning data quality concerns into measurable action | Slipstream Labs",
+        content: "Sizing an unknown risk before a fixed go-live | Sebastian Bouvier",
       },
       {
         property: "og:description",
@@ -24,7 +24,7 @@ export const Route = createFileRoute("/work/data-quality-migration")({
       { name: "twitter:card", content: "summary" },
       {
         name: "twitter:title",
-        content: "Turning data quality concerns into measurable action | Slipstream Labs",
+        content: "Sizing an unknown risk before a fixed go-live | Sebastian Bouvier",
       },
     ],
     links: [{ rel: "canonical", href: "https://slipstreamlabs.se/work/data-quality-migration" }],

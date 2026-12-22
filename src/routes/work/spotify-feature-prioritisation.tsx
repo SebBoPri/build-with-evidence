@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SpotifyCase } from "@/components/cases/spotify-feature-prioritisation";
 const URL = "https://slipstreamlabs.se/work/spotify-feature-prioritisation";
-const title = "Testing value before building: which Spotify features first? | Slipstream Labs";
+const title = "Testing value before building: which Spotify features first? | Sebastian Bouvier";
 const description =
   "A Hyper Island course project ranking seven proposed Spotify features on evidence of user value, combining user research, Spotify's stated strategy and a market analysis.";
 

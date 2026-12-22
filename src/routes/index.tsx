@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { PersonalContact, PersonalShell } from "@/components/site/personal-shell";
 import { HomeMasonry } from "@/components/site/home-masonry";
 import { AboutPreview, ApproachSection } from "@/components/site/home-sections";
@@ -48,74 +48,41 @@ export const Route = createFileRoute("/")({
 function HomePage() {
   return (
     <PersonalShell>
-      <section className="grid gap-x-10 gap-y-8 *:min-w-0 px-5 pb-12 pt-10 md:grid-cols-[minmax(0,1fr)_auto] md:px-8 md:pb-16 md:pt-14">
-        <div>
-          <p className="text-[0.625rem] font-semibold uppercase tracking-[0.16em] text-personal-muted">
-            Independent mind · Product practice · Stockholm
+      <section className="flex flex-col gap-y-7 px-5 pb-10 pt-9 *:min-w-0 md:grid md:grid-cols-[minmax(0,1fr)_auto] md:gap-x-12 md:gap-y-7 md:px-8 md:pb-12 md:pt-12">
+        <div className="order-1 md:order-none md:col-start-1 md:row-start-1">
+          <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-personal-muted">
+            Product · Stockholm
           </p>
-          <h1 className="mt-6 max-w-4xl text-[clamp(2.9rem,6.6vw,5.7rem)] font-semibold leading-[0.92] tracking-[-0.075em]">
-            I like figuring out{" "}
-            <span className="relative inline-block sm:whitespace-nowrap">
-              how things work.
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 300 14"
-                preserveAspectRatio="none"
-                className="absolute -bottom-[0.14em] left-0 h-[0.14em] w-full text-personal-coral"
-              >
-                <path
-                  d="M3 9 C 50 2, 95 12, 150 6 S 250 3, 297 8"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="3.5"
-                  strokeLinecap="round"
-                  vectorEffect="non-scaling-stroke"
-                />
-              </svg>
-            </span>
-            <span className="mt-3 block font-display font-normal italic tracking-[-0.04em] text-personal-cobalt">
+          <h1 className="mt-5 max-w-4xl text-[clamp(2.75rem,6.2vw,5.5rem)] font-semibold leading-[0.94] tracking-[-0.06em]">
+            I like figuring out how things work.
+            <span className="mt-2 block font-display font-normal italic tracking-[-0.035em] text-personal-cobalt">
               And making them better.
             </span>
           </h1>
         </div>
 
-        <figure className="relative flex items-end gap-4 md:row-span-2 md:block md:self-center md:pr-4 md:pt-2">
+        <div className="order-2 max-w-xl md:order-none md:col-start-1 md:row-start-2 md:pt-2">
+          <p className="text-base leading-relaxed tracking-[-0.015em] text-personal-ink/75 md:text-lg">
+            I&apos;m Sebastian, a product-minded generalist with a background in data, technology and business. I enjoy getting close to problems, connecting the dots and helping turn good questions into better products.
+          </p>
+          <a
+            href="#work"
+            className="mt-6 inline-flex min-h-11 items-center rounded-full bg-personal-ink px-5 py-2.5 text-xs font-medium text-personal-paper transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-personal-cobalt"
+          >
+            Explore selected work <span aria-hidden="true" className="ml-2">↘</span>
+          </a>
+        </div>
+
+        <figure className="order-3 self-end md:order-none md:col-start-2 md:row-start-1 md:row-span-2 md:self-center md:pr-2">
           <img
             src={sebastianPortrait.url}
             alt="Sebastian Bouvier"
             width={1254}
             height={1254}
             fetchPriority="high"
-            className="aspect-[4/5] w-32 shrink-0 -rotate-2 rounded-2xl object-cover object-top ring-1 ring-personal-line sm:w-40 md:w-52 md:rotate-3 lg:w-72"
+            className="aspect-[4/5] w-24 rounded-2xl object-cover object-top ring-1 ring-personal-line sm:w-32 md:w-52 lg:w-60"
           />
-          <figcaption className="flex items-center gap-2 pb-3 font-display text-lg italic text-personal-ink md:mt-5 md:justify-end md:pb-0 lg:text-xl">
-            <svg aria-hidden="true" viewBox="0 0 44 30" className="h-6 w-9 shrink-0 text-personal-coral md:-scale-x-100 md:rotate-[70deg]">
-              <path d="M42 26 C 26 26, 12 20, 5 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-              <path d="M3 15 L 5 5 L 14 9" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-            Stockholm
-          </figcaption>
         </figure>
-
-        <div className="max-w-xl">
-          <p className="text-base leading-relaxed tracking-[-0.02em] text-personal-ink/75 md:text-lg">
-            I&apos;m Sebastian, a product-minded generalist with a background in data, technology and business. I enjoy getting close to problems, connecting the dots and helping turn good questions into better products.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-2.5">
-            <a
-              href="#work"
-              className="rounded-full bg-personal-ink px-4 py-2.5 text-xs font-medium text-personal-paper transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-personal-cobalt"
-            >
-              Explore selected work <span aria-hidden="true">↘</span>
-            </a>
-            <Link
-              to="/about"
-              className="rounded-full border border-personal-line px-4 py-2.5 text-xs font-medium transition-colors hover:border-personal-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-personal-cobalt"
-            >
-              A little about me
-            </Link>
-          </div>
-        </div>
       </section>
 
       <HomeMasonry />

@@ -1,4 +1,5 @@
 import { createFileRoute, Outlet } from "@tanstack/react-router";
+import { SiteVariantContext } from "@/components/site/site-variant";
 
 export const Route = createFileRoute("/work")({
   component: WorkLayout,
@@ -6,8 +7,10 @@ export const Route = createFileRoute("/work")({
 
 function WorkLayout() {
   return (
-    <div className="theme-paper">
-      <Outlet />
-    </div>
+    <SiteVariantContext.Provider value="portfolio">
+      <div className="theme-paper">
+        <Outlet />
+      </div>
+    </SiteVariantContext.Provider>
   );
 }

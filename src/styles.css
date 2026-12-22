@@ -256,33 +256,36 @@
   animation-delay: 0.36s;
 }
 
-/* Paper treatment retained as a local boundary for Work routes. */
+/* Personal paper treatment shared by the Work index and every case. */
 .theme-paper {
-  --background: oklch(0.99 0 0);
-  --foreground: oklch(0.16 0 0);
-  --card: oklch(0.97 0 0);
-  --card-foreground: oklch(0.16 0 0);
-  --surface: oklch(0.965 0 0);
-  --muted: oklch(0.95 0 0);
-  --muted-foreground: oklch(0.42 0 0);
-  --border: oklch(0 0 0 / 12%);
-  --hairline: oklch(0 0 0 / 10%);
-  --ring: oklch(0.36 0.14 265);
+  --background: var(--personal-paper);
+  --foreground: var(--personal-ink);
+  --card: var(--personal-soft);
+  --card-foreground: var(--personal-ink);
+  --surface: var(--personal-soft);
+  --muted: var(--personal-soft);
+  --muted-foreground: var(--personal-muted);
+  --border: var(--personal-line);
+  --hairline: var(--personal-line);
+  --ring: var(--personal-cobalt);
   --paper-violet: var(--brand-purple);
   --paper-sand: var(--brand-gold);
-  --paper-ink: var(--brand-ink);
-  --paper-blue: var(--brand-blue);
-  --case-highlight: oklch(0.431 0.139 261.7);
-  --case-highlight-foreground: oklch(1 0 0);
+  --paper-ink: var(--personal-ink);
+  --paper-blue: var(--personal-cobalt);
+  --case-highlight: var(--personal-cobalt);
+  --case-highlight-foreground: var(--personal-paper);
+  --primary: var(--personal-ink);
+  --primary-foreground: var(--personal-paper);
+  --accent: var(--personal-ink);
+  --accent-foreground: var(--personal-paper);
+  --input: var(--personal-line);
   background: var(--background);
   color: var(--foreground);
   min-height: 100vh;
 }
 .theme-paper figure img { filter: invert(1) contrast(0.95); }
 .theme-paper figure img.natural { filter: none; }
-.theme-paper a:not(.next-case-card):not(.theme-dark-band *):not(.btn-solid):hover { color: var(--paper-blue); }
 .paper-bar { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; height: 6px; }
-.theme-paper { --primary: oklch(0.16 0 0); --primary-foreground: oklch(0.99 0 0); --accent: oklch(0.16 0 0); --accent-foreground: oklch(0.99 0 0); --input: oklch(0 0 0 / 14%); }
 .theme-paper header stop { stop-color: var(--foreground); }
 
 .ink-on-paper {
