@@ -35,17 +35,19 @@ export function ApproachSection() {
           I&apos;m most energised when a team is still figuring out what matters, and can turn uncertainty into a direction worth pursuing.
         </p>
       </div>
-      <div className="mt-9 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
-        {steps.map((step) => (
-          <article key={step.number} className="flex min-h-44 flex-col justify-between rounded-2xl bg-personal-soft p-5">
-            <span className="text-[0.625rem] text-personal-muted">{step.number}</span>
-            <div className="mt-8">
-              <h3 className="text-xl font-semibold tracking-[-0.045em]">{step.title}</h3>
-              <p className="mt-2 text-xs leading-relaxed text-personal-muted">{step.body}</p>
-            </div>
-          </article>
+      <ol className="mt-12 grid gap-x-0 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+        {steps.map((step, index) => (
+          <li key={step.number} className="relative border-t border-personal-ink/25 pr-6 pt-7">
+            <span
+              aria-hidden="true"
+              className={`absolute -top-[5px] left-0 size-[9px] rounded-full ${index === steps.length - 1 ? "bg-personal-coral" : "bg-personal-cobalt"}`}
+            />
+            <span className="text-[0.625rem] font-semibold uppercase tracking-[0.14em] text-personal-muted">{step.number}</span>
+            <h3 className="mt-5 text-2xl font-semibold tracking-[-0.05em]">{step.title}</h3>
+            <p className="mt-2 max-w-[16rem] text-sm leading-relaxed text-personal-muted">{step.body}</p>
+          </li>
         ))}
-      </div>
+      </ol>
     </section>
   );
 }

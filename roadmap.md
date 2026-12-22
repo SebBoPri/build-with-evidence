@@ -45,3 +45,12 @@
 - [ ] Phase 3: make `/work` the personal six-case archive, add canonical Femea, preserve case content and redirect `/portfolio/*`.
 - [ ] Phase 4: finish personal metadata, structured data, sitemap, favicon, error states and contact actions.
 - [ ] CV PDF is still not supplied. Keep download actions hidden until the real file arrives.
+
+## Design refinement brief (Dec 22 2026)
+- [x] Step 2: hero with more expressive type, a hand-drawn detail and the portrait.
+- [x] Step 3: asymmetric selected-work grid, role line per card, data quality figures (10,000+ surfaced, 8,000+ resolved, team of 10), real sketch and team photo only.
+- [ ] Step 4: About with more personal character. Needs Sebastian's own interests, opinions and observations; do not invent them.
+- [x] Step 5a: Approach steps as a connected dotted path instead of four boxes.
+- [ ] Step 5b: carry the line and dot motif into the About page, Work archive and case pages once the direction is confirmed.
+- [x] Step 6: home checked at 375 / 768 / 1440, all six case links, no clipped text, no browser errors.
+- Brief palette: cobalt #3549C9, coral #EF765D, butter #F0D98A, sage #DCE7DC, ink #222832, paper #F8F5EE. Not every card colourful.
