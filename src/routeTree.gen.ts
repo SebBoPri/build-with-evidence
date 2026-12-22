@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as PortfolioRouteRouteImport } from './routes/portfolio/route'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as WorkRouteRouteImport } from './routes/work/route'
@@ -31,6 +32,11 @@ import { Route as WorkTedxfikaRouteImport } from './routes/work/tedxfika'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PortfolioRouteRoute = PortfolioRouteRouteImport.update({
@@ -127,6 +133,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/portfolio': typeof PortfolioRouteRouteWithChildren
   '/work': typeof WorkRouteRouteWithChildren
+  '/about': typeof AboutRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/portfolio/data-quality-migration': typeof PortfolioDataQualityMigrationRoute
   '/portfolio/femea': typeof PortfolioFemeaRoute
@@ -145,6 +152,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/portfolio/data-quality-migration': typeof PortfolioDataQualityMigrationRoute
   '/portfolio/femea': typeof PortfolioFemeaRoute
@@ -166,6 +174,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/portfolio': typeof PortfolioRouteRouteWithChildren
   '/work': typeof WorkRouteRouteWithChildren
+  '/about': typeof AboutRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/portfolio/data-quality-migration': typeof PortfolioDataQualityMigrationRoute
   '/portfolio/femea': typeof PortfolioFemeaRoute
@@ -188,6 +197,7 @@ export interface FileRouteTypes {
     | '/'
     | '/portfolio'
     | '/work'
+    | '/about'
     | '/sitemap.xml'
     | '/portfolio/data-quality-migration'
     | '/portfolio/femea'
@@ -206,6 +216,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/about'
     | '/sitemap.xml'
     | '/portfolio/data-quality-migration'
     | '/portfolio/femea'
@@ -226,6 +237,7 @@ export interface FileRouteTypes {
     | '/'
     | '/portfolio'
     | '/work'
+    | '/about'
     | '/sitemap.xml'
     | '/portfolio/data-quality-migration'
     | '/portfolio/femea'
@@ -247,6 +259,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   PortfolioRouteRoute: typeof PortfolioRouteRouteWithChildren
   WorkRouteRoute: typeof WorkRouteRouteWithChildren
+  AboutRoute: typeof AboutRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
 }
 
@@ -257,6 +270,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/portfolio': {
@@ -434,6 +454,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   PortfolioRouteRoute: PortfolioRouteRouteWithChildren,
   WorkRouteRoute: WorkRouteRouteWithChildren,
+  AboutRoute: AboutRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
 }
 export const routeTree = rootRouteImport

@@ -81,25 +81,25 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Slipstream Labs: Find what’s worth building" },
+      { title: "Sebastian Bouvier | Product Portfolio" },
       {
         name: "description",
         content:
-          "Slipstream Labs helps product teams work out what is worth building, with evidence-backed discovery sprints.",
+          "Product portfolio by Sebastian Bouvier in Stockholm, spanning discovery, strategy, delivery and building with users.",
       },
       { name: "author", content: "Sebastian Bouvier" },
-      { property: "og:title", content: "Slipstream Labs: Find what’s worth building" },
+      { property: "og:title", content: "Sebastian Bouvier | Product Portfolio" },
       {
         property: "og:description",
         content:
-          "Evidence-backed product discovery for post-seed and Series A teams. Work out what is worth building before you build it.",
+          "Selected product work by Sebastian Bouvier, with a focus on understanding people, testing assumptions and making clear decisions.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:site_name", content: "Slipstream Labs" },
+      { property: "og:site_name", content: "Sebastian Bouvier" },
       { property: "og:locale", content: "en_GB" },
-      { name: "theme-color", content: "#08090a" },
+      { name: "theme-color", content: "#e9e5dc" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Slipstream Labs: Find what’s worth building" },
+      { name: "twitter:title", content: "Sebastian Bouvier | Product Portfolio" },
     ],
     links: [
       {

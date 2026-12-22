@@ -36,3 +36,11 @@
 - [x] Verify the full story and five chapter links at 375 / 768 / 842 / 1280 / 1440, with no overflow or browser errors and the correct next case.
 - [x] Confirm the confidence scale and update the result to 4 out of 5, retaining the small-sample caveat.
 - [x] Verify grid, summary and links at 375 / 768 / 842 / 945 / 1280 / 1440; click the full six-case cycle and confirm Work archive and SL next link unchanged, with no browser errors.
+
+## Personal site rebuild (Dec 22 2026)
+- [x] Phase 1: build the personal home page, mixed six-case masonry grid and shared navigation from the supplied prototype; verify all case links, keyboard focus, reduced motion and layouts at 375 / 768 / 1440.
+- [ ] Phase 1 checkpoint: user visual direction validation before expanding the secondary pages.
+- [ ] Phase 2 after visual validation: create the complete About page with confirmed history, principles and personal details.
+- [ ] Phase 3: make `/work` the personal six-case archive, add canonical Femea, preserve case content and redirect `/portfolio/*`.
+- [ ] Phase 4: finish personal metadata, structured data, sitemap, favicon, error states and contact actions.
+- [ ] CV PDF is still not supplied. Keep download actions hidden until the real file arrives.

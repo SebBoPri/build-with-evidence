@@ -60,6 +60,18 @@
   --color-brand-purple: var(--brand-purple);
   --color-brand-blue: var(--brand-blue);
   --color-brand-ink: var(--brand-ink);
+  --color-personal-canvas: var(--personal-canvas);
+  --color-personal-paper: var(--personal-paper);
+  --color-personal-ink: var(--personal-ink);
+  --color-personal-muted: var(--personal-muted);
+  --color-personal-line: var(--personal-line);
+  --color-personal-cobalt: var(--personal-cobalt);
+  --color-personal-coral: var(--personal-coral);
+  --color-personal-sage: var(--personal-sage);
+  --color-personal-butter: var(--personal-butter);
+  --color-personal-dark: var(--personal-dark);
+  --color-personal-soft: var(--personal-soft);
+  --color-personal-pale: var(--personal-pale);
 }
 
 :root {
@@ -106,6 +118,18 @@
   --brand-purple: #A05A9A;
   --brand-blue: #214B9B;
   --brand-ink: #151515;
+  --personal-canvas: oklch(0.9225 0.0128 86.83);
+  --personal-paper: oklch(0.9705 0.0098 87.47);
+  --personal-ink: oklch(0.2566 0.0157 269.06);
+  --personal-muted: oklch(0.5166 0.0078 97.46);
+  --personal-line: oklch(0.8655 0.0164 82.79);
+  --personal-cobalt: oklch(0.4745 0.1982 269.98);
+  --personal-coral: oklch(0.7016 0.1546 33.06);
+  --personal-sage: oklch(0.9166 0.0188 145.42);
+  --personal-butter: oklch(0.887 0.1019 93.74);
+  --personal-dark: oklch(0.2754 0.0205 260.6);
+  --personal-soft: oklch(0.9268 0.0094 99.99);
+  --personal-pale: oklch(0.9312 0.0155 269.98);
 }
 
 .dark {
