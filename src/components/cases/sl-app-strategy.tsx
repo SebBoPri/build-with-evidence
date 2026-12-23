@@ -12,7 +12,13 @@ export function SlAppStrategyCase() {
       <main>
         <CaseIntro
           title="Finding the right growth opportunity"
-          backgroundImage={{ src: slSubway.url, width: 1125, height: 750 }}
+          backgroundImage={{
+            src: slSubway.url,
+            width: 1125,
+            height: 750,
+            alt: "Passengers boarding an SL train at a Stockholm subway station",
+            presentation: "framed",
+          }}
           accentClass={ACCENT}
           outcome="A two-page strategy and three features for the first six months. A recommendation: nothing was built."
           meta={[

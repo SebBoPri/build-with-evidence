@@ -138,6 +138,17 @@ export function CaseIntro({
                 {children ? (
                   <div className="mt-8 max-w-[44rem] space-y-6 text-[1.0625rem] leading-[1.7] text-personal-ink/80 md:text-lg">{children}</div>
                 ) : null}
+                {keyFigure ? (
+                  <div className="mt-8 rounded-xl border-l-2 border-personal-coral bg-personal-pale p-5">
+                    <p className={cn("font-display text-5xl italic leading-none md:text-6xl", accentClass)}>{keyFigure.value}</p>
+                    <p className="mt-3 max-w-xs text-sm leading-snug text-personal-muted">{keyFigure.label}</p>
+                  </div>
+                ) : outcome ? (
+                  <div className="mt-8 rounded-xl border-l-2 border-personal-coral bg-personal-pale p-5">
+                    <p className={cn("label-mono", accentClass)}>Outcome</p>
+                    <p className="mt-3 max-w-sm text-base leading-relaxed text-personal-ink">{outcome}</p>
+                  </div>
+                ) : null}
               </div>
               <div className="rounded-xl border border-personal-line bg-personal-pale p-2 md:col-span-4">
                 <img
