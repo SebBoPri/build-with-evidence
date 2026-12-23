@@ -32,15 +32,15 @@ export function CaseSection({
   children: ReactNode;
 }) {
   return (
-    <section id={id} className="scroll-mt-36 border-t border-hairline pt-10 md:pt-14">
+    <section id={id} className="identity-case-section scroll-mt-36 border-t border-hairline pt-10 md:pt-14">
       <div className="grid gap-6 md:grid-cols-12 md:gap-16">
         <div className="md:sticky md:top-36 md:col-span-4 md:self-start">
-          <p className={cn("font-display text-3xl leading-none md:text-4xl", accentClass)}>{index}</p>
-          <h2 className="mt-4 font-display text-2xl text-foreground md:mt-5 md:text-3xl">{title}</h2>
+          <p className={cn("font-mono text-sm leading-none", accentClass)}>{index}<span aria-hidden="true" className="ml-3 inline-block h-px w-8 align-middle bg-personal-coral" /></p>
+          <h2 className="mt-4 text-2xl font-semibold leading-tight tracking-[-0.025em] text-foreground md:mt-5 md:text-3xl">{title}</h2>
         </div>
         <div className="md:col-span-8">
           {lead ? (
-            <p className="max-w-[38rem] font-display text-xl leading-snug text-foreground md:text-2xl">{lead}</p>
+            <p className="max-w-[38rem] font-display text-xl italic leading-snug text-foreground md:text-2xl">{lead}</p>
           ) : null}
           <div className="mt-6 max-w-[38rem] space-y-6 text-[1.0625rem] leading-[1.7] text-foreground/80">
             {children}
@@ -96,23 +96,23 @@ export function CaseIntro({
   return (
     <section>
       <div className="mx-auto w-full max-w-[72rem] px-6 pb-10 pt-12 md:px-10 md:pb-12 md:pt-16">
-        <p className="label-mono">
+        <p className="identity-eyebrow label-mono">
           <Link to={indexPath(variant)} className="transition-colors hover:text-personal-cobalt">
             Work
           </Link>
           {" / "}Case
         </p>
         <div className="mt-8 grid gap-8 md:mt-10 lg:grid-cols-12 lg:items-end">
-          <h1 className="max-w-4xl text-[clamp(2.35rem,5vw,4.5rem)] font-semibold leading-[0.98] tracking-[-0.055em] text-personal-ink lg:col-span-8">{title}</h1>
+          <h1 className="max-w-4xl text-[clamp(2.35rem,5vw,4.5rem)] font-semibold leading-[1.05] tracking-[-0.035em] text-personal-ink lg:col-span-8">{title}</h1>
           {keyFigure ? (
-            <div className="lg:col-span-4">
-              <p className={cn("font-display text-5xl leading-none md:text-6xl", accentClass)}>{keyFigure.value}</p>
+            <div className="rounded-xl border-l-2 border-personal-coral bg-personal-pale p-5 lg:col-span-4">
+              <p className={cn("font-display text-5xl italic leading-none md:text-6xl", accentClass)}>{keyFigure.value}</p>
               <p className="mt-3 max-w-xs text-sm leading-snug text-personal-muted">{keyFigure.label}</p>
             </div>
           ) : outcome ? (
-            <div className="lg:col-span-4">
+            <div className="rounded-xl border-l-2 border-personal-coral bg-personal-pale p-5 lg:col-span-4">
               <p className={cn("label-mono", accentClass)}>Outcome</p>
-              <p className="mt-3 max-w-sm font-display text-xl leading-snug text-personal-ink">{outcome}</p>
+               <p className="mt-3 max-w-sm text-base leading-relaxed text-personal-ink">{outcome}</p>
             </div>
           ) : null}
         </div>
@@ -144,7 +144,7 @@ export function CaseLearning({
   return (
     <section id="learned" className={cn("scroll-mt-36 rounded-2xl px-7 py-12 md:px-14 md:py-16", surfaceClass)}>
       <h2 className={cn("label-mono", labelClass)}>04 / Looking back</h2>
-      <blockquote className="mt-8 max-w-4xl font-display text-3xl leading-tight md:text-5xl">{quote}</blockquote>
+      <blockquote className="mt-8 max-w-4xl border-l-2 border-personal-coral pl-6 font-display text-3xl italic leading-tight md:text-5xl">{quote}</blockquote>
       <div className="mt-8 max-w-2xl text-[1.0625rem] leading-[1.7] opacity-90">{children}</div>
     </section>
   );
@@ -168,19 +168,19 @@ const portfolioNextCases: Record<PortfolioCaseSlug, PortfolioNextCase> = {
     slug: "data-quality-migration",
     title: "Sizing an unknown risk before a fixed go-live",
     context: "HR data migration, 2022 to 2024",
-    surfaceClass: "bg-personal-butter text-personal-ink",
+    surfaceClass: "bg-personal-pale text-personal-ink",
   },
   "data-quality-migration": {
     slug: "spotify-feature-prioritisation",
     title: "Testing value before building: which Spotify features first?",
     context: "Hyper Island course project, September 2026",
-    surfaceClass: "bg-personal-dark text-personal-paper",
+    surfaceClass: "bg-personal-soft text-personal-ink",
   },
   "spotify-feature-prioritisation": {
     slug: "salmagen",
     title: "When the user can't think straight, remove the wrong choice",
     context: "University thesis, 2018",
-    surfaceClass: "bg-personal-sage text-personal-ink",
+    surfaceClass: "bg-personal-soft text-personal-ink",
   },
   salmagen: {
     slug: "tedxfika",
@@ -192,7 +192,7 @@ const portfolioNextCases: Record<PortfolioCaseSlug, PortfolioNextCase> = {
     slug: "sl-app-strategy",
     title: "Finding the right growth opportunity",
     context: "Hyper Island course project, December 2026",
-    surfaceClass: "bg-personal-cobalt text-personal-paper",
+    surfaceClass: "bg-personal-pale text-personal-ink",
   },
 };
 
@@ -225,12 +225,12 @@ export function NextCase({
       <Link
         to={target}
         className={cn(
-          "group mt-5 block rounded-2xl px-6 py-8 transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-personal-cobalt md:px-8 md:py-10",
+          "identity-card group mt-5 block rounded-2xl border border-personal-line px-6 py-8 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-personal-cobalt md:px-8 md:py-10",
           nextSurfaceClass,
         )}
       >
         <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] opacity-70">{nextContext}</p>
-        <p className="mt-4 max-w-3xl font-display text-2xl leading-tight md:text-4xl">{nextTitle}</p>
+        <p className="mt-4 max-w-3xl text-2xl font-semibold leading-tight tracking-[-0.025em] md:text-4xl">{nextTitle}</p>
         <p className="mt-6 text-sm">
           Read the case <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-1">&rarr;</span>
         </p>

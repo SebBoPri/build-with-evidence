@@ -46,8 +46,8 @@ function AboutPage() {
     <PersonalShell>
       <section className="grid gap-10 px-5 pb-14 pt-12 md:grid-cols-[minmax(0,1fr)_auto] md:px-8 md:pb-20 md:pt-16">
         <div>
-          <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-personal-muted">About · Stockholm</p>
-          <h1 className="mt-5 max-w-4xl text-[clamp(2.75rem,6vw,5.25rem)] font-semibold leading-[0.96] tracking-[-0.06em]">
+          <p className="identity-eyebrow text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-personal-muted">About · Stockholm</p>
+          <h1 className="mt-5 max-w-4xl text-[clamp(2.75rem,6vw,5.25rem)] font-semibold leading-[1.05] tracking-[-0.035em]">
             Five years on the delivery side. <span className="ml-1 font-display font-normal italic text-personal-cobalt">Now building the discovery side.</span>
           </h1>
           <p className="mt-7 max-w-2xl text-base leading-relaxed text-personal-muted md:text-lg">
@@ -60,7 +60,7 @@ function AboutPage() {
           width={1254}
           height={1254}
           fetchPriority="high"
-          className="aspect-[4/5] w-32 rounded-2xl object-cover object-top ring-1 ring-personal-line md:w-52"
+          className="identity-portrait aspect-[4/5] w-32 rounded-t-full rounded-b-xl object-cover object-top ring-8 ring-personal-soft md:w-52"
         />
       </section>
 
@@ -68,7 +68,7 @@ function AboutPage() {
         <div className="grid gap-8 border-t border-personal-line pt-8 md:grid-cols-[0.65fr_1.35fr] md:gap-16 md:pt-10">
           <div>
             <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-personal-muted">My path</p>
-            <h2 id="path-title" className="mt-4 font-display text-3xl italic">From delivery into discovery.</h2>
+            <h2 id="path-title" className="mt-4 text-3xl font-semibold tracking-[-0.025em]">From delivery into discovery.</h2>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-personal-muted">
               MSc in Design and Product Development from Linköping University.
             </p>
@@ -89,7 +89,7 @@ function AboutPage() {
 
       <section aria-labelledby="focus-title" className="px-5 py-14 md:px-8 md:py-20">
         <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-personal-muted">What I bring</p>
-        <h2 id="focus-title" className="mt-4 max-w-3xl text-[clamp(2rem,4vw,3.5rem)] font-semibold leading-[1] tracking-[-0.05em]">
+        <h2 id="focus-title" className="mt-4 max-w-3xl text-[clamp(2rem,4vw,3.5rem)] font-semibold leading-[1.08] tracking-[-0.03em]">
           Delivery experience, with a growing discovery practice.
         </h2>
         <dl className="mt-9 grid gap-6 border-t border-personal-line pt-7 md:grid-cols-3">

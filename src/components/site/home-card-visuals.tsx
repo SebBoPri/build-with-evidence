@@ -22,7 +22,7 @@ export function SlLineVisual() {
           <li key={stop.name} className="relative pr-3">
             <span
               aria-hidden="true"
-              className={`block size-[17px] rounded-full border-[3px] ${stop.last ? "border-personal-butter bg-personal-butter" : "border-personal-paper bg-personal-cobalt"}`}
+              className={`block size-[17px] rounded-full border-[3px] ${stop.last ? "border-personal-coral bg-personal-coral" : "border-personal-paper bg-personal-cobalt"}`}
             />
             <p className="mt-4 text-[clamp(1.5rem,3.2vw,2.75rem)] font-semibold leading-none tracking-[-0.06em] tabular-nums">
               {stop.cost}
@@ -72,7 +72,7 @@ export function DataQualityPanel() {
     <dl className="text-personal-ink">
       <div>
         <dt className={`${label} text-personal-ink/65`}>Issues surfaced</dt>
-        <dd className="mt-2 text-[clamp(3rem,6vw,4.75rem)] font-semibold leading-[0.9] tracking-[-0.07em] tabular-nums">
+        <dd className="mt-2 font-display text-[clamp(3rem,6vw,4.75rem)] italic leading-[1] tracking-[-0.045em] text-personal-cobalt tabular-nums">
           10,000+
         </dd>
       </div>
@@ -98,11 +98,11 @@ const rankedFeatures = [
 export function SpotifyChipsVisual() {
   return (
     <div>
-      <p className={`${label} text-personal-paper/75`}>12 interviews · 7 features · 3 ranked</p>
+      <p className={`${label} text-personal-muted`}>12 interviews · 7 features · 3 ranked</p>
       <ol className="mt-5">
         {rankedFeatures.map(([rank, name]) => (
-          <li key={rank} className="flex items-center gap-3 border-t border-personal-paper/15 py-3 text-sm font-medium">
-            <span className="grid size-7 shrink-0 place-items-center rounded-full bg-personal-coral text-xs font-semibold text-personal-dark">
+          <li key={rank} className="flex items-center gap-3 border-t border-personal-line py-3 text-sm font-medium">
+            <span className="grid size-7 shrink-0 place-items-center rounded-full bg-personal-cobalt text-xs font-semibold text-personal-paper">
               <span className="sr-only">Ranked </span>
               {rank}
             </span>
@@ -110,7 +110,7 @@ export function SpotifyChipsVisual() {
           </li>
         ))}
       </ol>
-      <p className="mt-2 text-xs leading-relaxed text-personal-paper/70">4 more features were not tested in our research.</p>
+      <p className="mt-2 text-xs leading-relaxed text-personal-muted">4 more features were not tested in our research.</p>
     </div>
   );
 }

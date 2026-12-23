@@ -12,11 +12,11 @@ import tedxTeam from "@/assets/tedxfika-team.jpg.asset.json";
 const cardFocus =
   "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-personal-cobalt";
 const cardMotion =
-  "motion-safe:transition-[transform,box-shadow] motion-safe:duration-200 motion-safe:hover:-translate-y-0.5 motion-safe:hover:shadow-[0_8px_20px_rgba(32,35,43,0.07)] motion-reduce:transition-none";
+  "identity-card motion-reduce:transition-none";
 const cardBase = `group relative flex flex-col overflow-hidden rounded-2xl ${cardMotion} ${cardFocus}`;
 
-const titleLarge = "text-[clamp(1.75rem,3vw,2.65rem)] font-semibold leading-[1.04] tracking-[-0.045em]";
-const titleSmall = "text-[clamp(1.5rem,2.2vw,2rem)] font-semibold leading-[1.06] tracking-[-0.045em]";
+const titleLarge = "text-[clamp(1.75rem,3vw,2.65rem)] font-semibold leading-[1.1] tracking-[-0.03em]";
+const titleSmall = "text-[clamp(1.5rem,2.2vw,2rem)] font-semibold leading-[1.1] tracking-[-0.03em]";
 
 function CardTop({ tag }: { tag: string }) {
   return (
@@ -43,7 +43,7 @@ export function HomeMasonry({ heading = "Selected work" }: { heading?: string })
   return (
     <section id="work" aria-labelledby="selected-work-title" className="scroll-mt-6 px-3 md:px-6">
       <div className="flex items-baseline justify-between gap-6 px-2 pb-5 md:px-2">
-        <h2 id="selected-work-title" className="font-display text-2xl italic tracking-[-0.02em] md:text-3xl">
+        <h2 id="selected-work-title" className="identity-eyebrow text-2xl font-semibold tracking-[-0.025em] md:text-3xl">
           {heading}
         </h2>
         <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-personal-muted">Six cases</p>
@@ -64,13 +64,27 @@ export function HomeMasonry({ heading = "Selected work" }: { heading?: string })
 
         <Link
           to="/work/data-quality-migration"
-          className={`${cardBase} justify-between gap-8 bg-personal-butter p-5 text-personal-ink md:col-span-2 md:p-7 lg:col-span-5`}
+          className={`${cardBase} justify-between gap-8 border border-personal-line/70 bg-personal-pale p-5 text-personal-ink md:col-span-2 md:p-7 lg:col-span-5`}
         >
           <CardTop tag="Delivery · Data quality" />
           <DataQualityPanel />
           <div>
             <h3 className={titleSmall}>Sizing an unknown risk before a fixed go-live</h3>
             <Role>Owned the data quality dashboard and drove the remediation team.</Role>
+          </div>
+        </Link>
+
+        <Link
+          to="/work/spotify-feature-prioritisation"
+          className={`${cardBase} justify-between gap-8 border border-personal-line/70 bg-personal-soft p-5 text-personal-ink md:p-7 lg:col-span-7`}
+        >
+          <CardTop tag="Discovery · Spotify" />
+          <SpotifyChipsVisual />
+          <div>
+            <h3 className={`max-w-2xl ${titleLarge}`}>
+              Testing value before building: which Spotify features first?
+            </h3>
+            <Role>Wrote the interview guide and ran about five of the 12 interviews.</Role>
           </div>
         </Link>
 
@@ -87,24 +101,10 @@ export function HomeMasonry({ heading = "Selected work" }: { heading?: string })
         </Link>
 
         <Link
-          to="/work/spotify-feature-prioritisation"
-          className={`${cardBase} justify-between gap-8 bg-personal-dark p-5 text-personal-paper md:p-7 lg:col-span-7`}
-        >
-          <CardTop tag="Discovery · Spotify" />
-          <SpotifyChipsVisual />
-          <div>
-            <h3 className={`max-w-2xl ${titleLarge}`}>
-              Testing value before building: which Spotify features first?
-            </h3>
-            <Role>Wrote the interview guide and ran about five of the 12 interviews.</Role>
-          </div>
-        </Link>
-
-        <Link
           to="/work/salmagen"
           className={`${cardBase} border border-personal-line/70 bg-personal-paper text-personal-ink sm:flex-row-reverse md:col-span-2 lg:col-span-7`}
         >
-          <div className="flex items-center justify-center bg-personal-sage px-6 py-5 sm:w-[42%] sm:shrink-0 sm:px-4">
+          <div className="flex items-center justify-center bg-personal-soft px-6 py-5 sm:w-[42%] sm:shrink-0 sm:px-4">
             <img
               src={salmagenConcept.url}
               alt="Concept drawing of the Sälmagen rescue vest with its yellow rescue line and hook"

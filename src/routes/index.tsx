@@ -50,10 +50,10 @@ function HomePage() {
     <PersonalShell>
       <section className="flex flex-col gap-y-7 px-5 pb-10 pt-9 *:min-w-0 md:grid md:grid-cols-[minmax(0,1fr)_auto] md:gap-x-12 md:gap-y-7 md:px-8 md:pb-12 md:pt-12">
         <div className="order-1 md:order-none md:col-start-1 md:row-start-1">
-          <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-personal-muted">
+          <p className="identity-eyebrow text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-personal-muted">
             Product · Stockholm
           </p>
-          <h1 className="mt-5 max-w-4xl text-[clamp(2.75rem,6.2vw,5.5rem)] font-semibold leading-[0.94] tracking-[-0.06em]">
+          <h1 className="mt-5 max-w-4xl text-[clamp(2.75rem,6.2vw,5.5rem)] font-semibold leading-[1.02] tracking-[-0.045em]">
             I like figuring out how things work.
             <span className="mt-2 block font-display font-normal italic tracking-[-0.035em] text-personal-cobalt">
               And making them better.
@@ -67,20 +67,20 @@ function HomePage() {
           </p>
           <a
             href="#work"
-            className="mt-6 inline-flex min-h-11 items-center rounded-full bg-personal-ink px-5 py-2.5 text-xs font-medium text-personal-paper transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-personal-cobalt"
+            className="identity-action mt-6 inline-flex min-h-11 items-center rounded-full bg-personal-cobalt px-5 py-2.5 text-xs font-medium text-personal-paper focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-personal-cobalt"
           >
             Explore selected work <span aria-hidden="true" className="ml-2">↘</span>
           </a>
         </div>
 
-        <figure className="order-3 self-end md:order-none md:col-start-2 md:row-start-1 md:row-span-2 md:self-center md:pr-2">
+        <figure className="identity-portrait order-3 self-end md:order-none md:col-start-2 md:row-start-1 md:row-span-2 md:self-center md:pr-2">
           <img
             src={sebastianPortrait.url}
             alt="Sebastian Bouvier"
             width={1254}
             height={1254}
             fetchPriority="high"
-            className="aspect-[4/5] w-24 rounded-2xl object-cover object-top ring-1 ring-personal-line sm:w-32 md:w-52 lg:w-60"
+            className="aspect-[4/5] w-24 rounded-t-full rounded-b-xl object-cover object-top sm:w-32 md:w-52 lg:w-60"
           />
         </figure>
       </section>

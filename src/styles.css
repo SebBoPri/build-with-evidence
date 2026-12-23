@@ -357,3 +357,56 @@
 .theme-paper a.btn-solid:hover {
   color: var(--primary-foreground);
 }
+
+/* One identity: warm paper, cobalt direction and small coral markers. */
+.personal-site,
+.theme-paper {
+  --accent: var(--personal-cobalt);
+  --brand-blue: var(--personal-cobalt);
+  --brand-purple: var(--personal-cobalt);
+  --brand-gold: var(--personal-pale);
+  --brand-gold-text: var(--personal-cobalt);
+  --brand-ink: var(--personal-ink);
+}
+
+.identity-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.identity-eyebrow::before {
+  content: "";
+  width: 1.25rem;
+  height: 2px;
+  flex-shrink: 0;
+  background: var(--personal-coral);
+}
+
+figure.identity-portrait {
+  padding: 0.6rem;
+  border-radius: 10rem 10rem 1.25rem 1.25rem;
+  background: var(--personal-soft);
+  border: 1px solid var(--personal-line);
+}
+
+.identity-card,
+.identity-action {
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .identity-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px color-mix(in oklab, var(--personal-ink) 8%, transparent);
+  }
+  .identity-action:hover {
+    transform: translateX(3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .identity-card,
+  .identity-action { transition: none; }
+}

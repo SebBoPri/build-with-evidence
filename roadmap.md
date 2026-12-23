@@ -76,3 +76,9 @@
 - [x] All six cases rewritten to four sections (challenge, contribution, outcome, learning), 205 to 250 words each, one compact metadata strip, no chapter bar, one main visual each.
 - [x] "My part" label removed from the project cards. SL case retitled "Finding the right growth opportunity".
 - [ ] The uploaded PRD cut off inside Case 1. Case-specific "Preserve" notes for cases 2 to 6 were never received; revisit the copy if Sebastian supplies them.
+
+## Visual identity refinement (Dec 23 2026)
+- [x] Unify the home, About, Work and cases with warm neutrals, cobalt and purposeful coral details.
+- [x] Refine the wordmark, portrait framing, typography, case headings and directional interactions without changing content.
+- [x] Verify all pages at 375 / 768 / 1280 / 1440, keyboard focus, reduced motion and browser errors.
+- [x] Rank the shared home and Work grid by relevance: SL, Data quality, Spotify, Femea, Sälmagen, TEDxFika.

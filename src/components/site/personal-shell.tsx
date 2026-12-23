@@ -11,14 +11,8 @@ export function PersonalHeader() {
       <Link
         to="/"
         aria-label="Sebastian Bouvier home"
-        className={`flex shrink-0 items-center gap-2.5 text-[0.8125rem] font-bold tracking-[-0.045em] sm:text-base ${focusRing}`}
+        className={`flex shrink-0 items-center gap-2.5 text-[0.8125rem] font-semibold tracking-[-0.025em] sm:text-base ${focusRing}`}
       >
-        <span
-          aria-hidden="true"
-          className="grid size-6 -rotate-6 place-items-center rounded-[7px] bg-personal-cobalt text-xs font-extrabold text-personal-paper"
-        >
-          S
-        </span>
         <span>Sebastian Bouvier<span className="text-personal-coral">.</span></span>
       </Link>
 
@@ -77,7 +71,7 @@ export function PersonalContact() {
           <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-personal-paper/80">
             Have an interesting problem?
           </p>
-          <h2 id="personal-contact-title" className="mt-4 max-w-2xl text-[clamp(2.25rem,4.5vw,3.8rem)] font-semibold leading-[0.96] tracking-[-0.055em]">
+          <h2 id="personal-contact-title" className="mt-4 max-w-2xl text-[clamp(2.25rem,4.5vw,3.8rem)] font-semibold leading-[1.04] tracking-[-0.035em]">
             I&apos;d love to hear about it.
           </h2>
         </div>
@@ -88,7 +82,7 @@ export function PersonalContact() {
           <div className="mt-5 flex flex-wrap gap-2.5">
             <a
               href={`mailto:${PORTFOLIO_EMAIL}`}
-              className={`inline-flex min-h-11 items-center rounded-full bg-personal-paper px-5 py-2.5 text-xs font-medium text-personal-cobalt transition-opacity hover:opacity-90 ${focusRing}`}
+              className="identity-action inline-flex min-h-11 items-center rounded-full bg-personal-paper px-5 py-2.5 text-xs font-medium text-personal-cobalt focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-personal-paper"
             >
               Email me <span aria-hidden="true" className="ml-2">↗</span>
             </a>
@@ -96,7 +90,7 @@ export function PersonalContact() {
               href="https://www.linkedin.com/in/sebastian-bouvier/"
               target="_blank"
               rel="noreferrer"
-              className={`inline-flex min-h-11 items-center rounded-full border border-personal-paper/50 px-5 py-2.5 text-xs font-medium text-personal-paper transition-colors hover:border-personal-paper ${focusRing}`}
+              className="identity-action inline-flex min-h-11 items-center rounded-full border border-personal-paper/50 px-5 py-2.5 text-xs font-medium text-personal-paper hover:border-personal-paper focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-personal-paper"
             >
               LinkedIn
             </a>

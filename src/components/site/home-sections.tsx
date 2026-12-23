@@ -11,8 +11,8 @@ export function AboutPreview() {
     <section id="about" aria-labelledby="about-preview-title" className="mx-3 scroll-mt-6 px-2 py-14 md:mx-8 md:px-0 md:py-20">
       <div className="grid gap-8 md:grid-cols-[0.85fr_1.15fr] md:gap-16">
         <div>
-          <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-personal-muted">Background</p>
-          <h2 id="about-preview-title" className="mt-5 max-w-xl text-[clamp(2.1rem,3.6vw,3.25rem)] font-semibold leading-[1] tracking-[-0.05em]">
+          <p className="identity-eyebrow text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-personal-muted">Background</p>
+          <h2 id="about-preview-title" className="mt-5 max-w-xl text-[clamp(2.1rem,3.6vw,3.25rem)] font-semibold leading-[1.08] tracking-[-0.03em]">
             Five years on the delivery side. Now building the discovery side.
           </h2>
         </div>
@@ -36,7 +36,7 @@ export function AboutPreview() {
       <dl className="mt-12 grid gap-x-8 gap-y-7 border-t border-personal-line pt-7 sm:grid-cols-3">
         {facts.map((fact) => (
           <div key={fact.value}>
-            <dt className="font-display text-2xl italic text-personal-ink">{fact.value}</dt>
+            <dt className="font-display text-2xl italic text-personal-cobalt">{fact.value}</dt>
             <dd className="mt-2 max-w-xs text-sm leading-relaxed text-personal-muted">{fact.label}</dd>
           </div>
         ))}
