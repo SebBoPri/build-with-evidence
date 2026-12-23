@@ -1,6 +1,7 @@
 import { Section } from "@/components/site/sections";
 import { CaseFigure, CaseFooter, CaseHeader, CaseIntro, CaseLearning, CaseSection, NextCase } from "@/components/site/case-layout";
 import { ChannelCost, StrategyTargets } from "@/components/site/sl-app-graphics";
+import slSubway from "@/assets/sl-stockholm-subway.webp.asset.json";
 
 const ACCENT = "text-case-highlight";
 
@@ -11,6 +12,7 @@ export function SlAppStrategyCase() {
       <main>
         <CaseIntro
           title="Finding the right growth opportunity"
+          backgroundImage={{ src: slSubway.url, width: 1125, height: 750 }}
           accentClass={ACCENT}
           outcome="A two-page strategy and three features for the first six months. A recommendation: nothing was built."
           meta={[

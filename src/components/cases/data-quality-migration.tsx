@@ -1,6 +1,7 @@
 import { Section } from "@/components/site/sections";
 import { CaseFooter, CaseHeader, CaseIntro, CaseLearning, CaseSection, NextCase } from "@/components/site/case-layout";
 import { ResolutionFunnel } from "@/components/site/dq-graphics";
+import dataReview from "@/assets/dq-review-meeting.webp.asset.json";
 
 const ACCENT = "text-brand-gold-text";
 
@@ -11,6 +12,7 @@ export function DataQualityCase() {
       <main>
         <CaseIntro
           title="Sizing an unknown risk before a fixed go-live"
+          backgroundImage={{ src: dataReview.url, width: 1672, height: 941, className: "object-[65%_center]" }}
           accentClass={ACCENT}
           keyFigure={{ value: "8,000+", label: "issues identified and resolved before go-live" }}
           meta={[

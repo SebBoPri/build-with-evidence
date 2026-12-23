@@ -1,6 +1,7 @@
 import { Section } from "@/components/site/sections";
 import { CaseFooter, CaseHeader, CaseIntro, CaseLearning, CaseSection, NextCase } from "@/components/site/case-layout";
 import { FeatureFunnel } from "@/components/site/spotify-graphics";
+import spotifyBrainstorm from "@/assets/spotify-brainstorm.webp.asset.json";
 
 const ACCENT = "text-case-highlight";
 
@@ -11,6 +12,7 @@ export function SpotifyCase() {
       <main>
         <CaseIntro
           title="Testing value before building: which Spotify features first?"
+          backgroundImage={{ src: spotifyBrainstorm.url, width: 1536, height: 1024, className: "object-[60%_center]" }}
           accentClass={ACCENT}
           keyFigure={{ value: "7 → 3", label: "features prioritised, ranked on evidence of user value" }}
           meta={[

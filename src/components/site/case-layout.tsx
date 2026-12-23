@@ -79,6 +79,7 @@ export function CaseFigure({
 
 export function CaseIntro({
   title,
+  backgroundImage,
   meta,
   keyFigure,
   outcome,
@@ -86,6 +87,7 @@ export function CaseIntro({
   children,
 }: {
   title: ReactNode;
+  backgroundImage: { src: string; width: number; height: number; className?: string };
   /** One compact strip: Role, Context, Timeframe, Team, Project type. Omit when the case has no summary strip. */
   meta?: { label: string; value: string }[];
   /** Optional opening paragraph shown under the title. */
@@ -97,8 +99,21 @@ export function CaseIntro({
 }) {
   const variant = useSiteVariant();
   return (
-    <section>
-      <div className="mx-auto w-full max-w-[72rem] px-6 pb-10 pt-12 md:px-10 md:pb-12 md:pt-16">
+    <section className="relative overflow-hidden">
+      <img
+        src={backgroundImage.src}
+        alt=""
+        aria-hidden="true"
+        width={backgroundImage.width}
+        height={backgroundImage.height}
+        fetchPriority="high"
+        decoding="async"
+        className={cn(
+          "pointer-events-none absolute inset-0 size-full object-cover opacity-[0.14]",
+          backgroundImage.className,
+        )}
+      />
+      <div className="relative mx-auto w-full max-w-[72rem] px-6 pb-10 pt-12 md:px-10 md:pb-12 md:pt-16">
         <p className="identity-eyebrow label-mono">
           <Link to={indexPath(variant)} className="transition-colors hover:text-personal-cobalt">
             Work

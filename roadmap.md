@@ -87,3 +87,9 @@
 - [x] Case page at /work/linas-matkasse-growth-strategy with the owner's verbatim text; first card on the Work page only.
 - [ ] Roadmap image under "The plan for 2027" (full width, tap to enlarge on phones, supplied alt text). Waits on the image file from Sebastian.
 - [ ] Cover image for the Linas card, currently a plain placeholder panel. Waits on Sebastian.
+
+## Case opening backgrounds (Dec 23 2026)
+- [x] Confirm transparent topic imagery belongs on each individual case opening, not the Home and Work cards.
+- [x] Use Sebastian's supplied Linas Matkasse meal-kit photo and SL subway photo.
+- [x] Add a restrained, readable topic background to all seven case openings, reusing real project imagery where available. Femea uses a generated decorative consultation image, not a project artefact.
+- [x] Verify every case at 375 / 768 / 1440, including text contrast, image loading, overflow and browser errors.

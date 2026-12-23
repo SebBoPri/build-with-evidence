@@ -1,5 +1,6 @@
 import { Section } from "@/components/site/sections";
 import { CaseFooter, CaseHeader, CaseIntro, CaseLearning, CaseSection, NextCase } from "@/components/site/case-layout";
+import femeaConsultation from "@/assets/femea-health-consultation.webp.asset.json";
 
 const ACCENT = "text-case-highlight";
 
@@ -10,6 +11,7 @@ export function FemeaCase() {
       <main>
         <CaseIntro
           title="Guiding women to the right preventive health check"
+          backgroundImage={{ src: femeaConsultation.url, width: 1792, height: 1008, className: "object-[60%_center]" }}
           accentClass={ACCENT}
           outcome="A three-lane navigator prototype, and an early confidence signal from three testers."
           meta={[

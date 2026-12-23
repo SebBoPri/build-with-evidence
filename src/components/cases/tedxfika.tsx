@@ -12,6 +12,7 @@ export function TedxFikaCase() {
       <main>
         <CaseIntro
           title="Keeping a 700-person audience engaged between events"
+          backgroundImage={{ src: tedxTeam.url, width: 657, height: 588, className: "object-[50%_35%]" }}
           accentClass={ACCENT}
           outcome="TEDxFika, a monthly community format pitched to TEDxStockholm. Never run with real guests."
           meta={[

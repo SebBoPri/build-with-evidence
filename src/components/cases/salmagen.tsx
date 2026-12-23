@@ -12,6 +12,7 @@ export function SalmagenCase() {
       <main>
         <CaseIntro
           title={<>When the user can&rsquo;t think straight, remove the wrong choice</>}
+          backgroundImage={{ src: iceRescue.url, width: 1920, height: 906 }}
           accentClass={ACCENT}
           keyFigure={{ value: "2", label: "attachment points, both on the shoulders, both correct" }}
           meta={[

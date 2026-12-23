@@ -1,5 +1,6 @@
 import { Section } from "@/components/site/sections";
 import { CaseFooter, CaseHeader, CaseIntro, CaseSection, NextCase } from "@/components/site/case-layout";
+import linasMealKit from "@/assets/linas-matkasse-meal-kit.webp.asset.json";
 
 const ACCENT = "text-case-highlight";
 const strong = "font-semibold text-foreground";
@@ -10,7 +11,11 @@ export function LinasMatkasseGrowthStrategyCase() {
     <div className="min-h-screen">
       <CaseHeader />
       <main>
-        <CaseIntro title="Growth strategy for Linas Matkasse" accentClass={ACCENT}>
+        <CaseIntro
+          title="Growth strategy for Linas Matkasse"
+          backgroundImage={{ src: linasMealKit.url, width: 640, height: 495, className: "object-[70%_center]" }}
+          accentClass={ACCENT}
+        >
           <p>
             Linas Matkasse delivers weekly meal kits to homes in Sweden. The case brief asked how the company could grow from about SEK 460 million to at least SEK 500 million in turnover in 2027 and stay profitable. Working as a group, we took the role of its growth product team. We analysed the customer data, wrote a two-page growth strategy and planned the first 12 months of work.
           </p>
