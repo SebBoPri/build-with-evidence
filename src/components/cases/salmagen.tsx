@@ -41,7 +41,7 @@ export function SalmagenCase() {
             <CaseSection accentClass={ACCENT} id="challenge" index="01" title="The challenge" lead="The person who must attach the line is the one in the water.">
               <p>Long-distance skaters carry a throw line in case a companion goes through the ice. The person who has to clip it on is cold, frightened and losing the ability to decide. Then the line has to hold: a person in soaked winter gear is very heavy, and a random loop on a backpack was never meant to lift one.</p>
             </CaseSection>
-            <CaseSection accentClass={ACCENT} id="contribution" index="02" title="My contribution" lead="Make the wrong action impossible, not the right action clearer.">
+            <CaseSection accentClass={ACCENT} id="contribution" index="02" title="Designing out the wrong choice" lead="Make the wrong action impossible, not the right action clearer.">
               <p>Working with Linköping&rsquo;s long-distance skating club, I developed Sälmagen, the rescue vest in our NIX safety system. We studied real rescues through interviews, literature and sessions on the ice, and turned the failures into requirements.</p>
               <p>The vest covers the backpack&rsquo;s straps and loops and leaves two attachment points, both on the shoulders and both correct. A low-friction front lets the person slide out over the ice edge.</p>
               <figure>
@@ -54,7 +54,7 @@ export function SalmagenCase() {
                 <figcaption className="mt-4 text-xs leading-relaxed text-muted-foreground">Working sketch of the vest worn over a backpack.</figcaption>
               </figure>
             </CaseSection>
-            <CaseSection accentClass={ACCENT} id="outcome" index="03" title="The outcome" lead="A prototype and a physics model, never tested on real ice.">
+            <CaseSection accentClass={ACCENT} id="outcome" index="03" title="A prototype, not a proven product" lead="A prototype and a physics model, never tested on real ice.">
               <p>Sälmagen reached concept and prototype stage and was presented as part of NIX. With help from our professors, we built a physics model of the rescue, estimating some of the forces involved. It was never tested in a real ice scenario, so the design is an untested hypothesis, not a proven product.</p>
             </CaseSection>
             <CaseLearning

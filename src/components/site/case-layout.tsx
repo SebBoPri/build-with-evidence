@@ -143,7 +143,7 @@ export function CaseLearning({
 }) {
   return (
     <section id="learned" className={cn("scroll-mt-36 rounded-2xl px-7 py-12 md:px-14 md:py-16", surfaceClass)}>
-      <h2 className={cn("label-mono", labelClass)}>04 / What I learned</h2>
+      <h2 className={cn("label-mono", labelClass)}>04 / Looking back</h2>
       <blockquote className="mt-8 max-w-4xl font-display text-3xl leading-tight md:text-5xl">{quote}</blockquote>
       <div className="mt-8 max-w-2xl text-[1.0625rem] leading-[1.7] opacity-90">{children}</div>
     </section>

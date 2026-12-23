@@ -24,7 +24,7 @@ export function FemeaCase() {
             <CaseSection id="challenge" index="01" title="The challenge" accentClass={ACCENT} lead="Feeling fine should not mean having nowhere to start.">
               <p>Sweden offers women some screenings automatically, but most preventive checks depend on the woman asking for them. Primary care is built around symptoms. A woman who feels fine has no obvious place to start, and often doesn’t know what she is entitled to.</p>
             </CaseSection>
-            <CaseSection id="contribution" index="02" title="My contribution" accentClass={ACCENT} lead="They already cared. They needed to know where to go." wide={
+            <CaseSection id="contribution" index="02" title="From awareness to navigation" accentClass={ACCENT} lead="They already cared. They needed to know where to go." wide={
               <figure>
                 <div className="grid gap-px border border-hairline bg-hairline md:grid-cols-3">
                   {[
@@ -45,7 +45,7 @@ export function FemeaCase() {
               <p>We built in Lovable and tested each version with real users before the next. The first prototype, Alba, was a 10-question check that testers found confusing.</p>
               <p>The second round showed we had asked the wrong question. Women already cared, but did not know which checks applied or where to go. That turned an awareness tool into a navigator. I owned the Public route in the three-lane navigator and helped with Request summary.</p>
             </CaseSection>
-            <CaseSection id="outcome" index="03" title="The outcome" accentClass={ACCENT} lead="An early confidence signal, not proof of action.">
+            <CaseSection id="outcome" index="03" title="What the prototype showed" accentClass={ACCENT} lead="An early confidence signal, not proof of action.">
               <p>The result is a prototype where every recommendation sits in one of three lanes. Three testers rated their confidence before and after using it. Two reached 4 out of 5 and one stayed the same. That is a signal from a very small group, not proof that anyone booked a check.</p>
             </CaseSection>
             <CaseLearning

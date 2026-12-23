@@ -26,11 +26,11 @@ export function SpotifyCase() {
             <CaseSection id="challenge" index="01" title="The challenge" accentClass={ACCENT} lead="Seven proposed features, and no basis for choosing between them.">
               <p>Premium makes up 91% of Spotify’s revenue at a flat price, so the main lever is raising prices for everyone. The brief was to choose which of seven proposed features to build first. The question underneath: what adds enough value to justify a higher price, and what can niche users be charged extra for?</p>
             </CaseSection>
-            <CaseSection id="contribution" index="02" title="My contribution" accentClass={ACCENT} lead="Ask what people did, not what they think.">
+            <CaseSection id="contribution" index="02" title="Letting evidence set the ranking" accentClass={ACCENT} lead="Ask what people did, not what they think.">
               <p>I wrote the interview guide, ran about five of the 12 interviews and facilitated the team from research to recommendation.</p>
               <p>The guide anchored every interview in “the last time you…”, and we left out willingness-to-pay questions because stated willingness is a weak signal. With a survey of 29 respondents, that showed about 7 in 10 frustrations were about finding music. We ranked a feature only where user evidence backed it.</p>
             </CaseSection>
-            <CaseSection id="outcome" index="03" title="The outcome" accentClass={ACCENT} lead="Two features to strengthen Premium, one to test." figure={<FeatureFunnel />}>
+            <CaseSection id="outcome" index="03" title="What we recommended" accentClass={ACCENT} lead="Two features to strengthen Premium, one to test." figure={<FeatureFunnel />}>
               <p>We recommended bundling Just ask Spotify and Superfan ticketing into Premium, and testing AI covers and remixes as a paid add-on before building it. The other four were not rejected. Our sample was music-first and we interviewed no authors, so the evidence was missing, not negative. This is a recommendation from small convenience samples, not a measured result.</p>
             </CaseSection>
             <CaseLearning

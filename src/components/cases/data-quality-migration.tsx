@@ -27,11 +27,11 @@ export function DataQualityCase() {
             <CaseSection id="challenge" index="01" title="The challenge" accentClass={ACCENT} lead="A system migration, and a concern nobody could size.">
               <p>The company was moving its HR data from a legacy system to a cloud HR platform. Leadership suspected the data was poor, but nobody knew how many issues existed or where. Payroll depends on this data and the go-live date was fixed, so guessing was not an option.</p>
             </CaseSection>
-            <CaseSection id="contribution" index="02" title="My contribution" accentClass={ACCENT} lead="Measure what had been a gut feeling, then work the list.">
+            <CaseSection id="contribution" index="02" title="Making the risk measurable" accentClass={ACCENT} lead="Measure what had been a gut feeling, then work the list.">
               <p>I owned the Power BI dashboard that monitored HR data quality. It showed leadership the size of the problem and gave the people fixing it a list to work through.</p>
               <p>I agreed priorities with HR business partners and other stakeholders, starting with the issues that had the most impact, then drove the remediation team through the fixes. We also set up a process to stop the same issues returning.</p>
             </CaseSection>
-            <CaseSection id="outcome" index="03" title="The outcome" accentClass={ACCENT} lead="Over 8,000 issues identified and resolved before go-live." wide={<ResolutionFunnel />}>
+            <CaseSection id="outcome" index="03" title="Resolved before go-live" accentClass={ACCENT} lead="Over 8,000 issues identified and resolved before go-live." wide={<ResolutionFunnel />}>
               <p>The analysis surfaced more than 10,000 data quality issues, and more than 8,000 were identified and resolved ahead of go-live. Payroll ran without problems after the migration, and a process was in place to manage data quality beyond the project. These are results from the project, not targets.</p>
             </CaseSection>
             <CaseLearning

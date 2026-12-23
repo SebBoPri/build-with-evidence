@@ -31,11 +31,11 @@ export function SlAppStrategyCase() {
             <CaseSection id="challenge" index="01" title="The challenge" lead="A shop sale costs SL 30 per cent. An app sale costs about 2 per cent." accentClass={ACCENT} figure={<CaseFigure caption="Cost per ticket sale by channel, from the course data."><ChannelCost /></CaseFigure>}>
               <p>SL sells tickets in shops, at the gate and in the app. The brief asked us to act as the app’s product team and write an 18-month strategy that lowers sales costs by moving riders to the app. Yet the app’s share of card revenue had fallen from 6.1 to 3.5 per cent in a year.</p>
             </CaseSection>
-            <CaseSection id="contribution" index="02" title="My contribution" lead="The opportunity was SL card top-ups, not more app use in general." accentClass={ACCENT}>
+            <CaseSection id="contribution" index="02" title="Finding the opportunity" lead="The opportunity was SL card top-ups, not more app use in general." accentClass={ACCENT}>
               <p>I planned the four days and facilitated the team from analysis to problem definition and feature choices.</p>
               <p>We first blamed the June redesign for the drop. The data did not support it: purchases fell in July, when the 30-day ticket price changed, in every channel. The cost sat in SL card top-ups, and shops handle 76 per cent of them. So we built for daily riders on the physical card and scored seven features on impact and urgency.</p>
             </CaseSection>
-            <CaseSection id="outcome" index="03" title="The outcome" lead="A recommendation with a cost target and a metric for each priority." accentClass={ACCENT} figure={<CaseFigure caption="Targets in the strategy. Nothing was built, so none of these are results."><StrategyTargets /></CaseFigure>}>
+            <CaseSection id="outcome" index="03" title="What we delivered" lead="A recommendation with a cost target and a metric for each priority." accentClass={ACCENT} figure={<CaseFigure caption="Targets in the strategy. Nothing was built, so none of these are results."><StrategyTargets /></CaseFigure>}>
               <p>We delivered a two-page strategy and a quarterly work plan to Q1 2028. Two priorities cut cost: move card top-ups into the app and reduce lost-card cases. The third, saved stops, gives riders a reason to open the app each day. Nothing was built, so these are targets, not results.</p>
             </CaseSection>
             <CaseLearning
