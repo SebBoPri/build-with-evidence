@@ -73,14 +73,14 @@ function HomePage() {
           </a>
         </div>
 
-        <figure className="identity-portrait order-3 self-end md:order-none md:col-start-2 md:row-start-1 md:row-span-2 md:self-center md:pr-2">
+        <figure className="identity-portrait order-3 self-end md:order-none md:col-start-2 md:row-start-1 md:row-span-2 md:mr-2 md:self-center">
           <img
             src={sebastianPortrait.url}
             alt="Sebastian Bouvier"
             width={1254}
             height={1254}
             fetchPriority="high"
-            className="aspect-[4/5] w-24 rounded-t-full rounded-b-xl object-cover object-top sm:w-32 md:w-52 lg:w-60"
+            className="aspect-[4/5] w-24 rounded-xl object-cover object-top sm:w-32 md:w-52 lg:w-60"
           />
         </figure>
       </section>

@@ -54,14 +54,16 @@ function AboutPage() {
             I&apos;m Sebastian, a product-minded generalist who enjoys working between business, technology and users, especially when the problem is not obvious yet.
           </p>
         </div>
-        <img
-          src={sebastianPortrait.url}
-          alt="Sebastian Bouvier"
-          width={1254}
-          height={1254}
-          fetchPriority="high"
-          className="identity-portrait aspect-[4/5] w-32 rounded-t-full rounded-b-xl object-cover object-top ring-8 ring-personal-soft md:w-52"
-        />
+        <figure className="identity-portrait w-fit self-start">
+          <img
+            src={sebastianPortrait.url}
+            alt="Sebastian Bouvier"
+            width={1254}
+            height={1254}
+            fetchPriority="high"
+            className="aspect-[4/5] w-32 rounded-xl object-cover object-top md:w-52"
+          />
+        </figure>
       </section>
 
       <section aria-labelledby="path-title" className="px-5 py-4 md:px-8">

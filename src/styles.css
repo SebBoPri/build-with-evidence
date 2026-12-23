@@ -386,8 +386,8 @@
 }
 
 figure.identity-portrait {
-  padding: 0.6rem;
-  border-radius: 10rem 10rem 1.25rem 1.25rem;
+  padding: 0.5rem;
+  border-radius: 1.25rem;
   background: var(--personal-soft);
   border: 1px solid var(--personal-line);
 }
