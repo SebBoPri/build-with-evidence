@@ -67,6 +67,7 @@
   --color-personal-line: var(--personal-line);
   --color-personal-cobalt: var(--personal-cobalt);
   --color-personal-coral: var(--personal-coral);
+  --color-personal-neon: var(--personal-neon);
   --color-personal-sage: var(--personal-sage);
   --color-personal-butter: var(--personal-butter);
   --color-personal-dark: var(--personal-dark);
@@ -125,6 +126,7 @@
   --personal-line: oklch(0.8655 0.0164 82.79);
   --personal-cobalt: oklch(0.4745 0.1982 269.98);
   --personal-coral: oklch(0.7016 0.1546 33.06);
+  --personal-neon: #c6ff4a;
   --personal-sage: oklch(0.9166 0.0188 145.42);
   --personal-butter: oklch(0.887 0.1019 93.74);
   --personal-dark: oklch(0.2754 0.0205 260.6);

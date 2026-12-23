@@ -13,7 +13,7 @@ export function WorkIndex() {
           Seven cases across strategy, discovery, delivery and design. Each one covers the problem, my part, what happened and what I would test first today.
         </p>
       </section>
-      <HomeMasonry heading="The cases" showLinasCase />
+      <HomeMasonry heading="The cases" />
       <PersonalContact />
     </PersonalShell>
   );
