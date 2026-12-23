@@ -83,10 +83,13 @@ export function CaseIntro({
   keyFigure,
   outcome,
   accentClass,
+  children,
 }: {
   title: ReactNode;
-  /** One compact strip: Role, Context, Timeframe, Team, Project type. */
-  meta: { label: string; value: string }[];
+  /** One compact strip: Role, Context, Timeframe, Team, Project type. Omit when the case has no summary strip. */
+  meta?: { label: string; value: string }[];
+  /** Optional opening paragraph shown under the title. */
+  children?: ReactNode;
   keyFigure?: { value: string; label: string };
   /** Short key outcome, shown when the case has no single headline figure. */
   outcome?: string;
@@ -116,14 +119,19 @@ export function CaseIntro({
             </div>
           ) : null}
         </div>
-        <dl className="mt-10 grid gap-x-6 gap-y-5 border-t border-personal-line pt-6 sm:grid-cols-2 lg:grid-cols-6">
-          {meta.map((m) => (
-            <div key={m.label} className={m.label === "Context" ? "lg:col-span-2" : undefined}>
-              <dt className={cn("label-mono", accentClass)}>{m.label}</dt>
-              <dd className="mt-2 text-sm leading-relaxed text-personal-ink/90">{m.value}</dd>
-            </div>
-          ))}
-        </dl>
+        {children ? (
+          <div className="mt-8 max-w-[44rem] space-y-6 text-[1.0625rem] leading-[1.7] text-personal-ink/80 md:text-lg">{children}</div>
+        ) : null}
+        {meta && meta.length > 0 ? (
+          <dl className="mt-10 grid gap-x-6 gap-y-5 border-t border-personal-line pt-6 sm:grid-cols-2 lg:grid-cols-6">
+            {meta.map((m) => (
+              <div key={m.label} className={m.label === "Context" ? "lg:col-span-2" : undefined}>
+                <dt className={cn("label-mono", accentClass)}>{m.label}</dt>
+                <dd className="mt-2 text-sm leading-relaxed text-personal-ink/90">{m.value}</dd>
+              </div>
+            ))}
+          </dl>
+        ) : null}
       </div>
     </section>
   );
@@ -158,6 +166,12 @@ type PortfolioNextCase = {
 };
 
 const portfolioNextCases: Record<PortfolioCaseSlug, PortfolioNextCase> = {
+  "linas-matkasse-growth-strategy": {
+    slug: "sl-app-strategy",
+    title: "Finding the right growth opportunity",
+    context: "Hyper Island course project, December 2026",
+    surfaceClass: "bg-personal-pale text-personal-ink",
+  },
   "sl-app-strategy": {
     slug: "femea",
     title: "Guiding women to the right preventive health check",

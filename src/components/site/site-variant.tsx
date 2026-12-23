@@ -8,7 +8,7 @@ export const SiteVariantContext = createContext<SiteVariant>("portfolio");
 export const useSiteVariant = () => useContext(SiteVariantContext);
 
 export type CaseSlug = "salmagen" | "data-quality-migration" | "spotify-feature-prioritisation" | "tedxfika" | "sl-app-strategy";
-export type PortfolioCaseSlug = CaseSlug | "femea";
+export type PortfolioCaseSlug = CaseSlug | "femea" | "linas-matkasse-growth-strategy";
 
 const paths = {
   studio: {
@@ -20,6 +20,7 @@ const paths = {
   },
   portfolio: {
     femea: "/work/femea",
+    "linas-matkasse-growth-strategy": "/work/linas-matkasse-growth-strategy",
     salmagen: "/work/salmagen",
     "data-quality-migration": "/work/data-quality-migration",
     "spotify-feature-prioritisation": "/work/spotify-feature-prioritisation",
@@ -32,7 +33,7 @@ export function casePath(variant: "portfolio", slug: PortfolioCaseSlug): (typeof
 export function casePath(variant: SiteVariant, slug: CaseSlug): (typeof paths.studio)[CaseSlug] | (typeof paths.portfolio)[CaseSlug];
 export function casePath(variant: SiteVariant, slug: PortfolioCaseSlug) {
   if (variant === "portfolio") return paths.portfolio[slug];
-  if (slug === "femea") throw new Error("Femea uses the personal case path");
+  if (slug === "femea" || slug === "linas-matkasse-growth-strategy") throw new Error("This case uses the personal case path");
   return paths.studio[slug];
 }
 

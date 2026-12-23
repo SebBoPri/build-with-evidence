@@ -25,6 +25,7 @@ import { Route as WorkIndexRouteImport } from './routes/work/index'
 import { Route as WorkDataQualityMigrationRouteImport } from './routes/work/data-quality-migration'
 import { Route as WorkFemeaRouteImport } from './routes/work/femea'
 import { Route as WorkHyperIslandRouteImport } from './routes/work/hyper-island'
+import { Route as WorkLinasMatkasseGrowthStrategyRouteImport } from './routes/work/linas-matkasse-growth-strategy'
 import { Route as WorkSalmagenRouteImport } from './routes/work/salmagen'
 import { Route as WorkSlAppStrategyRouteImport } from './routes/work/sl-app-strategy'
 import { Route as WorkSpotifyFeaturePrioritisationRouteImport } from './routes/work/spotify-feature-prioritisation'
@@ -113,6 +114,12 @@ const WorkHyperIslandRoute = WorkHyperIslandRouteImport.update({
   path: '/hyper-island',
   getParentRoute: () => WorkRouteRoute,
 } as any)
+const WorkLinasMatkasseGrowthStrategyRoute =
+  WorkLinasMatkasseGrowthStrategyRouteImport.update({
+    id: '/linas-matkasse-growth-strategy',
+    path: '/linas-matkasse-growth-strategy',
+    getParentRoute: () => WorkRouteRoute,
+  } as any)
 const WorkSalmagenRoute = WorkSalmagenRouteImport.update({
   id: '/salmagen',
   path: '/salmagen',
@@ -150,6 +157,7 @@ export interface FileRoutesByFullPath {
   '/work/data-quality-migration': typeof WorkDataQualityMigrationRoute
   '/work/femea': typeof WorkFemeaRoute
   '/work/hyper-island': typeof WorkHyperIslandRoute
+  '/work/linas-matkasse-growth-strategy': typeof WorkLinasMatkasseGrowthStrategyRoute
   '/work/salmagen': typeof WorkSalmagenRoute
   '/work/sl-app-strategy': typeof WorkSlAppStrategyRoute
   '/work/spotify-feature-prioritisation': typeof WorkSpotifyFeaturePrioritisationRoute
@@ -170,6 +178,7 @@ export interface FileRoutesByTo {
   '/work/data-quality-migration': typeof WorkDataQualityMigrationRoute
   '/work/femea': typeof WorkFemeaRoute
   '/work/hyper-island': typeof WorkHyperIslandRoute
+  '/work/linas-matkasse-growth-strategy': typeof WorkLinasMatkasseGrowthStrategyRoute
   '/work/salmagen': typeof WorkSalmagenRoute
   '/work/sl-app-strategy': typeof WorkSlAppStrategyRoute
   '/work/spotify-feature-prioritisation': typeof WorkSpotifyFeaturePrioritisationRoute
@@ -193,6 +202,7 @@ export interface FileRoutesById {
   '/work/data-quality-migration': typeof WorkDataQualityMigrationRoute
   '/work/femea': typeof WorkFemeaRoute
   '/work/hyper-island': typeof WorkHyperIslandRoute
+  '/work/linas-matkasse-growth-strategy': typeof WorkLinasMatkasseGrowthStrategyRoute
   '/work/salmagen': typeof WorkSalmagenRoute
   '/work/sl-app-strategy': typeof WorkSlAppStrategyRoute
   '/work/spotify-feature-prioritisation': typeof WorkSpotifyFeaturePrioritisationRoute
@@ -217,6 +227,7 @@ export interface FileRouteTypes {
     | '/work/data-quality-migration'
     | '/work/femea'
     | '/work/hyper-island'
+    | '/work/linas-matkasse-growth-strategy'
     | '/work/salmagen'
     | '/work/sl-app-strategy'
     | '/work/spotify-feature-prioritisation'
@@ -237,6 +248,7 @@ export interface FileRouteTypes {
     | '/work/data-quality-migration'
     | '/work/femea'
     | '/work/hyper-island'
+    | '/work/linas-matkasse-growth-strategy'
     | '/work/salmagen'
     | '/work/sl-app-strategy'
     | '/work/spotify-feature-prioritisation'
@@ -259,6 +271,7 @@ export interface FileRouteTypes {
     | '/work/data-quality-migration'
     | '/work/femea'
     | '/work/hyper-island'
+    | '/work/linas-matkasse-growth-strategy'
     | '/work/salmagen'
     | '/work/sl-app-strategy'
     | '/work/spotify-feature-prioritisation'
@@ -389,6 +402,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkHyperIslandRouteImport
       parentRoute: typeof WorkRouteRoute
     }
+    '/work/linas-matkasse-growth-strategy': {
+      id: '/work/linas-matkasse-growth-strategy'
+      path: '/linas-matkasse-growth-strategy'
+      fullPath: '/work/linas-matkasse-growth-strategy'
+      preLoaderRoute: typeof WorkLinasMatkasseGrowthStrategyRouteImport
+      parentRoute: typeof WorkRouteRoute
+    }
     '/work/salmagen': {
       id: '/work/salmagen'
       path: '/salmagen'
@@ -449,6 +469,7 @@ interface WorkRouteRouteChildren {
   WorkDataQualityMigrationRoute: typeof WorkDataQualityMigrationRoute
   WorkFemeaRoute: typeof WorkFemeaRoute
   WorkHyperIslandRoute: typeof WorkHyperIslandRoute
+  WorkLinasMatkasseGrowthStrategyRoute: typeof WorkLinasMatkasseGrowthStrategyRoute
   WorkSalmagenRoute: typeof WorkSalmagenRoute
   WorkSlAppStrategyRoute: typeof WorkSlAppStrategyRoute
   WorkSpotifyFeaturePrioritisationRoute: typeof WorkSpotifyFeaturePrioritisationRoute
@@ -460,6 +481,7 @@ const WorkRouteRouteChildren: WorkRouteRouteChildren = {
   WorkDataQualityMigrationRoute: WorkDataQualityMigrationRoute,
   WorkFemeaRoute: WorkFemeaRoute,
   WorkHyperIslandRoute: WorkHyperIslandRoute,
+  WorkLinasMatkasseGrowthStrategyRoute: WorkLinasMatkasseGrowthStrategyRoute,
   WorkSalmagenRoute: WorkSalmagenRoute,
   WorkSlAppStrategyRoute: WorkSlAppStrategyRoute,
   WorkSpotifyFeaturePrioritisationRoute: WorkSpotifyFeaturePrioritisationRoute,

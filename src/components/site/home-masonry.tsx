@@ -39,17 +39,63 @@ function Role({ children }: { children: ReactNode }) {
   return <p className="mt-4 max-w-md text-[0.8125rem] leading-relaxed opacity-80">{children}</p>;
 }
 
-export function HomeMasonry({ heading = "Selected work" }: { heading?: string }) {
+const linasTags = ["Product growth", "Strategy and roadmap", "Group project at Hyper Island", "December 2026"];
+
+export function HomeMasonry({
+  heading = "Selected work",
+  showLinasCase = false,
+}: {
+  heading?: string;
+  /** Work page only: adds the Linas Matkasse case as the first card. */
+  showLinasCase?: boolean;
+}) {
   return (
     <section id="work" aria-labelledby="selected-work-title" className="scroll-mt-6 px-3 md:px-6">
       <div className="flex items-baseline justify-between gap-6 px-2 pb-5 md:px-2">
         <h2 id="selected-work-title" className="identity-eyebrow text-2xl font-semibold tracking-[-0.025em] md:text-3xl">
           {heading}
         </h2>
-        <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-personal-muted">Six cases</p>
+        <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-personal-muted">{showLinasCase ? "Seven cases" : "Six cases"}</p>
       </div>
 
       <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-12">
+        {showLinasCase ? (
+          <Link
+            to="/work/linas-matkasse-growth-strategy"
+            className={`${cardBase} border border-personal-line/70 bg-personal-paper text-personal-ink sm:flex-row-reverse md:col-span-2 lg:col-span-12`}
+          >
+            {/* Plain cover placeholder until the owner supplies a cover image. */}
+            <div
+              aria-hidden="true"
+              data-testid="linas-cover-placeholder"
+              className="min-h-32 bg-personal-soft sm:w-[36%] sm:shrink-0"
+            />
+            <div className="flex flex-1 flex-col justify-between gap-8 p-5 md:p-7">
+              <div className="flex items-start justify-between gap-4">
+                <ul className="flex flex-wrap gap-1.5">
+                  {linasTags.map((tag) => (
+                    <li
+                      key={tag}
+                      className="inline-flex w-fit rounded-full border border-current px-2.5 py-1 text-[0.6875rem] font-medium leading-none tracking-[-0.01em]"
+                    >
+                      {tag}
+                    </li>
+                  ))}
+                </ul>
+                <span
+                  aria-hidden="true"
+                  className="text-xl leading-none motion-safe:transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                >
+                  ↗
+                </span>
+              </div>
+              <div>
+                <h3 className={`max-w-2xl ${titleLarge}`}>Growth strategy for Linas Matkasse</h3>
+                <Role>A 2027 growth plan for a Swedish meal kit company, built on getting new customers through their first six weeks.</Role>
+              </div>
+            </div>
+          </Link>
+        ) : null}
         <Link
           to="/work/sl-app-strategy"
           className={`${cardBase} justify-between gap-8 bg-personal-cobalt p-5 text-personal-paper md:col-span-2 md:p-7 lg:col-span-7 lg:min-h-[28rem]`}

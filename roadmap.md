@@ -82,3 +82,8 @@
 - [x] Refine the wordmark, portrait framing, typography, case headings and directional interactions without changing content.
 - [x] Verify all pages at 375 / 768 / 1280 / 1440, keyboard focus, reduced motion and browser errors.
 - [x] Rank the shared home and Work grid by relevance: SL, Data quality, Spotify, Femea, Sälmagen, TEDxFika.
+
+## Linas Matkasse growth strategy case
+- [x] Case page at /work/linas-matkasse-growth-strategy with the owner's verbatim text; first card on the Work page only.
+- [ ] Roadmap image under "The plan for 2027" (full width, tap to enlarge on phones, supplied alt text). Waits on the image file from Sebastian.
+- [ ] Cover image for the Linas card, currently a plain placeholder panel. Waits on Sebastian.

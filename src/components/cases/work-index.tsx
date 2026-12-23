@@ -10,10 +10,10 @@ export function WorkIndex() {
           Work that shows how I think.
         </h1>
         <p className="mt-6 max-w-2xl text-base leading-relaxed text-personal-muted md:text-lg">
-          Six cases across strategy, discovery, delivery and design. Each one covers the problem, my part, what happened and what I would test first today.
+          Seven cases across strategy, discovery, delivery and design. Each one covers the problem, my part, what happened and what I would test first today.
         </p>
       </section>
-      <HomeMasonry heading="The cases" />
+      <HomeMasonry heading="The cases" showLinasCase />
       <PersonalContact />
     </PersonalShell>
   );
