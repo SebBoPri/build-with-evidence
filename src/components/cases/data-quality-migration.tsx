@@ -12,7 +12,14 @@ export function DataQualityCase() {
       <main>
         <CaseIntro
           title="Sizing an unknown risk before a fixed go-live"
-          backgroundImage={{ src: dataReview.url, width: 1672, height: 941, className: "object-[65%_center]" }}
+          backgroundImage={{
+            src: dataReview.url,
+            width: 1672,
+            height: 941,
+            className: "object-[65%_center]",
+            alt: "Illustrative scene of a team reviewing an HR data-quality dashboard",
+            presentation: "framed",
+          }}
           accentClass={ACCENT}
           keyFigure={{ value: "8,000+", label: "issues identified and resolved before go-live" }}
           meta={[

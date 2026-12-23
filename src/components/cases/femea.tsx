@@ -11,7 +11,14 @@ export function FemeaCase() {
       <main>
         <CaseIntro
           title="Guiding women to the right preventive health check"
-          backgroundImage={{ src: femeaConsultation.url, width: 1792, height: 1008, className: "object-[60%_center]" }}
+          backgroundImage={{
+            src: femeaConsultation.url,
+            width: 1792,
+            height: 1008,
+            className: "object-[60%_center]",
+            alt: "Illustrative preventive-health consultation, not a Femea project photograph",
+            presentation: "framed",
+          }}
           accentClass={ACCENT}
           outcome="A three-lane navigator prototype, and an early confidence signal from three testers."
           meta={[

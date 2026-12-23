@@ -93,3 +93,7 @@
 - [x] Use Sebastian's supplied Linas Matkasse meal-kit photo and SL subway photo.
 - [x] Add a restrained, readable topic background to all seven case openings, reusing real project imagery where available. Femea uses a generated decorative consultation image, not a project artefact.
 - [x] Verify every case at 375 / 768 / 1440, including text contrast, image loading, overflow and browser errors.
+
+## Consistent framed case openings (Dec 23 2026)
+- [x] Apply the existing framed-photo opening to Data quality, Spotify, Femea, Sälmagen and TEDxFika, preserving all case content and imagery.
+- [x] Verify all seven openings at 375 / 768 / 842 / 1280 / 1440, image loading and cropping, and unchanged Home and Work cards.

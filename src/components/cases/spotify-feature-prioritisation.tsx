@@ -12,7 +12,14 @@ export function SpotifyCase() {
       <main>
         <CaseIntro
           title="Testing value before building: which Spotify features first?"
-          backgroundImage={{ src: spotifyBrainstorm.url, width: 1536, height: 1024, className: "object-[60%_center]" }}
+          backgroundImage={{
+            src: spotifyBrainstorm.url,
+            width: 1536,
+            height: 1024,
+            className: "object-[60%_center]",
+            alt: "Illustrative scene of a team discussing music features around a sticky-note board",
+            presentation: "framed",
+          }}
           accentClass={ACCENT}
           keyFigure={{ value: "7 → 3", label: "features prioritised, ranked on evidence of user value" }}
           meta={[
