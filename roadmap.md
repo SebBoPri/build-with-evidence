@@ -67,7 +67,7 @@
 ## Visual storytelling brief (Dec 22 2026)
 - [x] One visual per home case card: SL channel line (30%, 5%, about 2%), Femea three lanes, data quality panel, Spotify seven features with three ranked, Sälmagen colour concept, TEDxFika photo with the concept line. SL and Data quality are the largest cards.
 - [x] Hero: tilted portrait with a "Stockholm" annotation; intro and buttons under the headline.
-- [x] "How I like to work" as four beliefs in a dark type-led band. Wording is a draft awaiting Sebastian's edits.
+- [x] Removed the "How I like to work" beliefs band and its navigation link after Sebastian said the section added little.
 - [x] Checked 375 / 768 / 1440, six case links, no overflow or browser errors.
 - [ ] About: still needs Sebastian's own outside-work interests and observations; interest pills kept until then. A second photo would avoid using the same portrait in the hero and About.
 - [ ] Swap drawn card graphics for real artefacts (Femea screens, SL slides, Spotify board) if Sebastian supplies them.

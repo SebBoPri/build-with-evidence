@@ -30,13 +30,6 @@ export function PersonalHeader() {
           Work
         </Link>
         <Link
-          to="/"
-          hash="approach"
-          className={`hidden rounded-full px-3.5 py-2 text-xs transition-colors hover:bg-personal-soft sm:block ${focusRing}`}
-        >
-          Approach
-        </Link>
-        <Link
           to="/about"
           className={`hidden rounded-full px-3.5 py-2 text-xs transition-colors hover:bg-personal-soft sm:block ${focusRing}`}
         >

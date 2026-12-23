@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PersonalContact, PersonalShell } from "@/components/site/personal-shell";
 import { HomeMasonry } from "@/components/site/home-masonry";
-import { AboutPreview, ApproachSection } from "@/components/site/home-sections";
+import { AboutPreview } from "@/components/site/home-sections";
 import sebastianPortrait from "@/assets/sebastian-bouvier.png.asset.json";
 
 const title = "Sebastian Bouvier | Product Portfolio";
@@ -86,7 +86,6 @@ function HomePage() {
       </section>
 
       <HomeMasonry />
-      <ApproachSection />
       <AboutPreview />
       <PersonalContact />
     </PersonalShell>
