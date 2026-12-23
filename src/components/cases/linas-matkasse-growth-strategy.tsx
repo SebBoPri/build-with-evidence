@@ -13,7 +13,14 @@ export function LinasMatkasseGrowthStrategyCase() {
       <main>
         <CaseIntro
           title="Growth strategy for Linas Matkasse"
-          backgroundImage={{ src: linasMealKit.url, width: 640, height: 495, className: "object-[70%_center]" }}
+          backgroundImage={{
+            src: linasMealKit.url,
+            width: 640,
+            height: 495,
+            className: "object-[70%_center]",
+            alt: "A Linas Matkasse meal kit with packaged ingredients",
+            presentation: "framed",
+          }}
           accentClass={ACCENT}
         >
           <p>

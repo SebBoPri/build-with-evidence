@@ -87,7 +87,14 @@ export function CaseIntro({
   children,
 }: {
   title: ReactNode;
-  backgroundImage: { src: string; width: number; height: number; className?: string };
+  backgroundImage: {
+    src: string;
+    width: number;
+    height: number;
+    className?: string;
+    alt?: string;
+    presentation?: "background" | "framed";
+  };
   /** One compact strip: Role, Context, Timeframe, Team, Project type. Omit when the case has no summary strip. */
   meta?: { label: string; value: string }[];
   /** Optional opening paragraph shown under the title. */
@@ -98,21 +105,24 @@ export function CaseIntro({
   accentClass: string;
 }) {
   const variant = useSiteVariant();
+  const framed = backgroundImage.presentation === "framed";
   return (
     <section className="relative overflow-hidden">
-      <img
-        src={backgroundImage.src}
-        alt=""
-        aria-hidden="true"
-        width={backgroundImage.width}
-        height={backgroundImage.height}
-        fetchPriority="high"
-        decoding="async"
-        className={cn(
-          "pointer-events-none absolute inset-0 size-full object-cover opacity-[0.14]",
-          backgroundImage.className,
-        )}
-      />
+      {!framed ? (
+        <img
+          src={backgroundImage.src}
+          alt=""
+          aria-hidden="true"
+          width={backgroundImage.width}
+          height={backgroundImage.height}
+          fetchPriority="high"
+          decoding="async"
+          className={cn(
+            "pointer-events-none absolute inset-0 size-full object-cover opacity-[0.14]",
+            backgroundImage.className,
+          )}
+        />
+      ) : null}
       <div className="relative mx-auto w-full max-w-[72rem] px-6 pb-10 pt-12 md:px-10 md:pb-12 md:pt-16">
         <p className="identity-eyebrow label-mono">
           <Link to={indexPath(variant)} className="transition-colors hover:text-personal-cobalt">
@@ -120,21 +130,45 @@ export function CaseIntro({
           </Link>
           {" / "}Case
         </p>
-        <div className="mt-8 grid gap-8 md:mt-10 lg:grid-cols-12 lg:items-end">
-          <h1 className="max-w-4xl text-[clamp(2.35rem,5vw,4.5rem)] font-semibold leading-[1.05] tracking-[-0.035em] text-personal-ink lg:col-span-8">{title}</h1>
-          {keyFigure ? (
-            <div className="rounded-xl border-l-2 border-personal-coral bg-personal-pale p-5 lg:col-span-4">
-              <p className={cn("font-display text-5xl italic leading-none md:text-6xl", accentClass)}>{keyFigure.value}</p>
-              <p className="mt-3 max-w-xs text-sm leading-snug text-personal-muted">{keyFigure.label}</p>
-            </div>
-          ) : outcome ? (
-            <div className="rounded-xl border-l-2 border-personal-coral bg-personal-pale p-5 lg:col-span-4">
-              <p className={cn("label-mono", accentClass)}>Outcome</p>
-               <p className="mt-3 max-w-sm text-base leading-relaxed text-personal-ink">{outcome}</p>
-            </div>
-          ) : null}
+        <div className={cn("mt-8 grid gap-8 md:mt-10", framed ? "md:grid-cols-12 md:items-center" : "lg:grid-cols-12 lg:items-end")}>
+          {framed ? (
+            <>
+              <div className="md:col-span-8">
+                <h1 className="max-w-4xl text-[clamp(2.35rem,5vw,4.5rem)] font-semibold leading-[1.05] tracking-[-0.035em] text-personal-ink">{title}</h1>
+                {children ? (
+                  <div className="mt-8 max-w-[44rem] space-y-6 text-[1.0625rem] leading-[1.7] text-personal-ink/80 md:text-lg">{children}</div>
+                ) : null}
+              </div>
+              <div className="rounded-xl border border-personal-line bg-personal-pale p-2 md:col-span-4">
+                <img
+                  src={backgroundImage.src}
+                  alt={backgroundImage.alt ?? ""}
+                  width={backgroundImage.width}
+                  height={backgroundImage.height}
+                  fetchPriority="high"
+                  decoding="async"
+                  className={cn("aspect-[4/3] w-full rounded-lg object-cover", backgroundImage.className)}
+                />
+              </div>
+            </>
+          ) : (
+            <>
+              <h1 className="max-w-4xl text-[clamp(2.35rem,5vw,4.5rem)] font-semibold leading-[1.05] tracking-[-0.035em] text-personal-ink lg:col-span-8">{title}</h1>
+              {keyFigure ? (
+                <div className="rounded-xl border-l-2 border-personal-coral bg-personal-pale p-5 lg:col-span-4">
+                  <p className={cn("font-display text-5xl italic leading-none md:text-6xl", accentClass)}>{keyFigure.value}</p>
+                  <p className="mt-3 max-w-xs text-sm leading-snug text-personal-muted">{keyFigure.label}</p>
+                </div>
+              ) : outcome ? (
+                <div className="rounded-xl border-l-2 border-personal-coral bg-personal-pale p-5 lg:col-span-4">
+                  <p className={cn("label-mono", accentClass)}>Outcome</p>
+                  <p className="mt-3 max-w-sm text-base leading-relaxed text-personal-ink">{outcome}</p>
+                </div>
+              ) : null}
+            </>
+          )}
         </div>
-        {children ? (
+        {!framed && children ? (
           <div className="mt-8 max-w-[44rem] space-y-6 text-[1.0625rem] leading-[1.7] text-personal-ink/80 md:text-lg">{children}</div>
         ) : null}
         {meta && meta.length > 0 ? (
