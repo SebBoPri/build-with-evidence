@@ -1,3 +1,5 @@
+import { QuarterRoadmap, type RoadmapLane } from "@/components/site/quarter-roadmap";
+
 /** Figures from the fictional Hyper Island course dataset. Targets, not outcomes. */
 export function ChannelCost() {
   const rows: [string, string, number][] = [
@@ -354,3 +356,45 @@ export function WordCuts() {
   );
 }
 
+
+/** Redrawn from the roadmap in the team's Features and Workplan document. Fictional course data. */
+const roadmapLanes: RoadmapLane[] = [
+  {
+    title: "SL-kort in the app",
+    notes: ["P1 Cut shop costs", "P3 Fewer support cases"],
+    items: [
+      { order: 1, label: "SL-kort top-up", detail: "P1", start: 0.03, end: 1.97, when: "Q4 2026 to Q1 2027, cornerstone", tone: "ink" },
+      { order: 2, label: "SL-kort scan", detail: "P1, P3", start: 0.03, end: 0.97, when: "Q4 2026, supporting", tone: "cobalt" },
+      { order: 7, label: "Digital SL-kort", detail: "P1, P3", start: 3.03, end: 5.97, when: "Q3 2027 to Q1 2028, important but flexible", tone: "coral" },
+    ],
+  },
+  {
+    title: "Reasons to open the app",
+    notes: ["P2 More reasons to open the app, then convert to other features"],
+    items: [
+      { order: 3, label: "My stops", detail: "P2", start: 0.03, end: 1.97, when: "Q4 2026 to Q1 2027, supporting", tone: "cobalt" },
+      { order: 4, label: "Wallet SL-kort", detail: "P2", start: 1.03, end: 2.97, when: "Q1 to Q2 2027, important but flexible", tone: "coral" },
+      { order: 5, label: "Route disruption alerts", detail: "P2", start: 2.03, end: 3.97, when: "Q2 to Q3 2027, non-essential", tone: "muted" },
+      { order: 6, label: "Ticket quick buy", detail: "P2", start: 2.03, end: 3.97, when: "Q2 to Q3 2027, non-essential", tone: "muted" },
+    ],
+  },
+];
+
+export function SlRoadmap() {
+  return (
+    <QuarterRoadmap
+      testId="sl-roadmap"
+      label="SL app roadmap for the next 18 months, by quarter"
+      quarters={["Q4 2026", "Q1 2027", "Q2 2027", "Q3 2027", "Q4 2027", "Q1 2028"]}
+      lanes={roadmapLanes}
+      labelPlacement="above"
+      legend={[
+        { tone: "ink", label: "Cornerstone" },
+        { tone: "cobalt", label: "Supporting" },
+        { tone: "coral", label: "Important but flexible" },
+        { tone: "muted", label: "Non-essential" },
+      ]}
+      orderNote="The team's order"
+    />
+  );
+}
