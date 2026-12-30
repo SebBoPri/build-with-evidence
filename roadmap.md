@@ -104,3 +104,7 @@
 - [x] Add a minimal health cross for Femea and a technical database/check icon for Data quality.
 - [x] Match SL, Spotify, Femea and Data quality to Linas Matkasse's darker edge-to-edge logo panel.
 - [x] Verify Home and Work across phone, tablet and desktop, preserving card content and links.
+
+## Selected work card tidy (Dec 30 2026)
+- [x] One side-panel template for all seven cards, even paired rows, balanced tags and titles, per the approved plan.
+- [x] Verify Home and Work at 375 / 768 / 842 / 1024 / 1280 / 1440 and all seven links.
