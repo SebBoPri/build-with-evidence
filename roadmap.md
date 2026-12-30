@@ -99,3 +99,8 @@
 ## Consistent framed case openings (Dec 23 2026)
 - [x] Apply the existing framed-photo opening to Data quality, Spotify, Femea, Sälmagen and TEDxFika, preserving all case content and imagery.
 - [x] Verify all seven openings at 375 / 768 / 842 / 1280 / 1440, image loading and cropping, and unchanged Home and Work cards.
+
+## Consistent card logo panels (Dec 30 2026)
+- [x] Add a minimal health cross for Femea and a technical database/check icon for Data quality.
+- [x] Match SL, Spotify, Femea and Data quality to Linas Matkasse's darker edge-to-edge logo panel.
+- [x] Verify Home and Work across phone, tablet and desktop, preserving card content and links.

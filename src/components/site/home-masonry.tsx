@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
+import { Cross, Database, Check } from "lucide-react";
 import salmagenConcept from "@/assets/nix-concept-color.png.asset.json";
 import tedxTeam from "@/assets/tedxfika-team.jpg.asset.json";
 import linasLogo from "@/assets/linas-wordmark.png.asset.json";
@@ -14,6 +15,7 @@ const cardBase = `group relative flex flex-col overflow-hidden rounded-2xl ${car
 
 const titleLarge = "text-[clamp(1.75rem,3vw,2.65rem)] font-semibold leading-[1.1] tracking-[-0.03em]";
 const titleSmall = "text-[clamp(1.5rem,2.2vw,2rem)] font-semibold leading-[1.1] tracking-[-0.03em]";
+const logoPanel = "relative flex min-h-28 shrink-0 items-center justify-center bg-personal-ink/5 px-6 py-6 lg:w-[36%]";
 
 /** Navigation tags in the order supplied by each case. */
 function CardTop({ tags }: { tags: string[] }) {
@@ -56,6 +58,15 @@ function CardLogo({ url, name, className, ratio }: { url: string; name: string; 
   );
 }
 
+/** Topic icons describe the cases, rather than representing official project logos. */
+function TopicPanel({ name, children }: { name: string; children: ReactNode }) {
+  return (
+    <div aria-hidden="true" data-testid={`${name}-card-icon`} className={logoPanel}>
+      {children}
+    </div>
+  );
+}
+
 export function HomeMasonry({ heading = "Selected work" }: { heading?: string }) {
   return (
     <section id="work" aria-labelledby="selected-work-title" className="scroll-mt-6 px-3 md:px-6">
@@ -83,10 +94,12 @@ export function HomeMasonry({ heading = "Selected work" }: { heading?: string })
 
         <Link
           to="/work/sl-app-strategy"
-          className={`${cardBase} gap-6 bg-personal-cobalt p-5 text-personal-paper sm:flex-row md:col-span-2 md:p-7 lg:col-span-7 lg:self-start`}
+          className={`${cardBase} bg-personal-cobalt text-personal-paper sm:flex-row md:col-span-2 lg:col-span-7 lg:self-start`}
         >
-          <CardLogo url={slLogo.url} name="sl" ratio="210 / 171" className="w-16 self-start sm:w-20 sm:self-center lg:w-24" />
-          <div className="flex min-w-0 flex-1 flex-col justify-between gap-8">
+          <div className={`${logoPanel} sm:w-[36%]`}>
+            <CardLogo url={slLogo.url} name="sl" ratio="210 / 171" className="w-20 lg:w-24" />
+          </div>
+          <div className="flex min-w-0 flex-1 flex-col justify-between gap-8 p-5 md:p-7">
             <CardTop tags={["Feature strategy", "Adoption", "Retention", "Public transport", "Hyper Island", "2026"]} />
             <div>
               <h3 className={`max-w-2xl ${titleLarge}`}>Feature strategy for the SL app</h3>
@@ -97,21 +110,31 @@ export function HomeMasonry({ heading = "Selected work" }: { heading?: string })
 
         <Link
           to="/work/data-quality-migration"
-          className={`${cardBase} justify-between gap-8 border border-personal-line/70 bg-personal-pale p-5 text-personal-ink md:col-span-2 md:p-7 lg:col-span-5`}
+          className={`${cardBase} border border-personal-line/70 bg-personal-pale text-personal-ink md:col-span-2 lg:col-span-5 lg:flex-row-reverse`}
         >
-          <CardTop tags={["Product delivery", "Professional", "Shipped", "2022–2024"]} />
-          <div>
-            <h3 className={titleSmall}>Sizing an unknown risk before a fixed go-live</h3>
-            <Role>Owned the data quality dashboard and drove the remediation team.</Role>
+          <TopicPanel name="data-quality">
+            <div className="relative">
+              <Database className="size-16 lg:size-20" strokeWidth={1.5} />
+              <Check className="absolute -bottom-1 -right-2 size-6 rounded-full bg-personal-pale" strokeWidth={2} />
+            </div>
+          </TopicPanel>
+          <div className="flex min-w-0 flex-1 flex-col justify-between gap-8 p-5 md:p-7">
+            <CardTop tags={["Product delivery", "Professional", "Shipped", "2022–2024"]} />
+            <div>
+              <h3 className={titleSmall}>Sizing an unknown risk before a fixed go-live</h3>
+              <Role>Owned the data quality dashboard and drove the remediation team.</Role>
+            </div>
           </div>
         </Link>
 
         <Link
           to="/work/spotify-feature-prioritisation"
-          className={`${cardBase} gap-6 border border-personal-line/70 bg-personal-soft p-5 text-personal-ink md:p-7 lg:col-span-7 lg:flex-row`}
+          className={`${cardBase} border border-personal-line/70 bg-personal-soft text-personal-ink lg:col-span-7 lg:flex-row`}
         >
-          <CardLogo url={spotifyLogo.url} name="spotify" ratio="3432 / 940" className="w-32 self-start lg:w-36 lg:self-center" />
-          <div className="flex min-w-0 flex-1 flex-col justify-between gap-8">
+          <div className={logoPanel}>
+            <CardLogo url={spotifyLogo.url} name="spotify" ratio="3432 / 940" className="w-32 lg:w-40" />
+          </div>
+          <div className="flex min-w-0 flex-1 flex-col justify-between gap-8 p-5 md:p-7">
             <CardTop tags={["Feature prioritisation", "Hyper Island", "Recommendation", "2026"]} />
             <div>
               <h3 className={`max-w-2xl ${titleLarge}`}>
@@ -124,12 +147,17 @@ export function HomeMasonry({ heading = "Selected work" }: { heading?: string })
 
         <Link
           to="/work/femea"
-          className={`${cardBase} justify-between gap-8 border border-personal-line/70 bg-personal-soft p-5 text-personal-ink md:p-7 lg:col-span-5`}
+          className={`${cardBase} border border-personal-line/70 bg-personal-soft text-personal-ink lg:col-span-5 lg:flex-row-reverse`}
         >
-          <CardTop tags={["Build and test", "Hyper Island", "Prototype", "2026"]} />
-          <div>
-            <h3 className={titleSmall}>Guiding women to the right preventive health check</h3>
-            <Role>Owned the Public route in the three-lane navigator.</Role>
+          <TopicPanel name="femea">
+            <Cross className="size-16 lg:size-20" strokeWidth={1.5} />
+          </TopicPanel>
+          <div className="flex min-w-0 flex-1 flex-col justify-between gap-8 p-5 md:p-7">
+            <CardTop tags={["Build and test", "Hyper Island", "Prototype", "2026"]} />
+            <div>
+              <h3 className={titleSmall}>Guiding women to the right preventive health check</h3>
+              <Role>Owned the Public route in the three-lane navigator.</Role>
+            </div>
           </div>
         </Link>
 
