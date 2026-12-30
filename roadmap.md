@@ -86,7 +86,9 @@
 ## Linas Matkasse growth strategy case
 - [x] Case page at /work/linas-matkasse-growth-strategy with the owner's verbatim text; first card on the Work page only.
 - [ ] Roadmap image under "The plan for 2027" (full width, tap to enlarge on phones, supplied alt text). Waits on the image file from Sebastian.
-- [ ] Cover image for the Linas card, currently a plain placeholder panel. Waits on Sebastian.
+- [x] Replace the Linas card's plain cover area with Sebastian's supplied logo.
+- [x] Add supplied Linas, SL and Spotify logos to Home and Work, with approved placement and colours.
+- [x] Verify logo layout, preserved card content and all seven links across phone, tablet and desktop.
 
 ## Case opening backgrounds (Dec 23 2026)
 - [x] Confirm transparent topic imagery belongs on each individual case opening, not the Home and Work cards.

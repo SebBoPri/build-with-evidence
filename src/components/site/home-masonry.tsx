@@ -7,6 +7,9 @@ import {
   SpotifyChipsVisual,
 } from "@/components/site/home-card-visuals";
 import tedxTeam from "@/assets/tedxfika-team.jpg.asset.json";
+import linasLogo from "@/assets/linas-wordmark.png.asset.json";
+import slLogo from "@/assets/sl-logo.svg.asset.json";
+import spotifyLogo from "@/assets/spotify-wordmark.png.asset.json";
 
 const cardFocus =
   "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-personal-cobalt";
@@ -46,6 +49,18 @@ function Role({ children }: { children: ReactNode }) {
   return <p className="mt-4 max-w-md text-[0.8125rem] leading-relaxed opacity-80">{children}</p>;
 }
 
+/** Subject logos inherit the card's existing colour, preserving the supplied artwork. */
+function CardLogo({ url, name, className, ratio }: { url: string; name: string; className: string; ratio: string }) {
+  return (
+    <div aria-hidden="true" data-testid={`${name}-card-logo`} className={`flex shrink-0 items-center justify-center ${className}`}>
+      <span
+        className="block w-full bg-current"
+        style={{ aspectRatio: ratio, maskImage: `url("${url}")`, maskSize: "contain", maskRepeat: "no-repeat", maskPosition: "center" }}
+      />
+    </div>
+  );
+}
+
 export function HomeMasonry({ heading = "Selected work" }: { heading?: string }) {
   return (
     <section id="work" aria-labelledby="selected-work-title" className="scroll-mt-6 px-3 md:px-6">
@@ -61,12 +76,7 @@ export function HomeMasonry({ heading = "Selected work" }: { heading?: string })
           to="/work/linas-matkasse-growth-strategy"
           className={`${cardBase} border border-personal-ink/15 bg-personal-neon text-personal-ink sm:flex-row-reverse md:col-span-2 lg:col-span-12`}
         >
-          {/* Plain cover placeholder until the owner supplies a cover image. */}
-          <div
-            aria-hidden="true"
-            data-testid="linas-cover-placeholder"
-            className="min-h-32 bg-personal-ink/5 sm:w-[36%] sm:shrink-0"
-          />
+          <CardLogo url={linasLogo.url} name="linas" ratio="1342 / 456" className="min-h-28 bg-personal-ink/5 px-12 py-6 sm:w-[36%] sm:px-8 md:px-12" />
           <div className="flex flex-1 flex-col justify-between gap-8 p-5 md:p-7">
             <CardTop tags={["Product Growth Strategy", "Retention", "Subscription e-commerce", "Hyper Island", "2026"]} />
             <div>
@@ -78,12 +88,15 @@ export function HomeMasonry({ heading = "Selected work" }: { heading?: string })
 
         <Link
           to="/work/sl-app-strategy"
-          className={`${cardBase} justify-between gap-8 bg-personal-cobalt p-5 text-personal-paper md:col-span-2 md:p-7 lg:col-span-7 lg:self-start`}
+          className={`${cardBase} gap-6 bg-personal-cobalt p-5 text-personal-paper sm:flex-row md:col-span-2 md:p-7 lg:col-span-7 lg:self-start`}
         >
-          <CardTop tags={["Feature strategy", "Adoption", "Retention", "Public transport", "Hyper Island", "2026"]} />
-          <div>
-            <h3 className={`max-w-2xl ${titleLarge}`}>Feature strategy for the SL app</h3>
-            <Role>Planned the work and facilitated the team from data to decision.</Role>
+          <CardLogo url={slLogo.url} name="sl" ratio="210 / 171" className="w-16 self-start sm:w-20 sm:self-center lg:w-24" />
+          <div className="flex min-w-0 flex-1 flex-col justify-between gap-8">
+            <CardTop tags={["Feature strategy", "Adoption", "Retention", "Public transport", "Hyper Island", "2026"]} />
+            <div>
+              <h3 className={`max-w-2xl ${titleLarge}`}>Feature strategy for the SL app</h3>
+              <Role>Planned the work and facilitated the team from data to decision.</Role>
+            </div>
           </div>
         </Link>
 
@@ -101,15 +114,18 @@ export function HomeMasonry({ heading = "Selected work" }: { heading?: string })
 
         <Link
           to="/work/spotify-feature-prioritisation"
-          className={`${cardBase} justify-between gap-8 border border-personal-line/70 bg-personal-soft p-5 text-personal-ink md:p-7 lg:col-span-7`}
+          className={`${cardBase} gap-6 border border-personal-line/70 bg-personal-soft p-5 text-personal-ink md:p-7 lg:col-span-7 lg:flex-row`}
         >
-          <CardTop tags={["Feature prioritisation", "Hyper Island", "Recommendation", "2026"]} />
-          <SpotifyChipsVisual />
-          <div>
-            <h3 className={`max-w-2xl ${titleLarge}`}>
-              Testing value before building: which Spotify features first?
-            </h3>
-            <Role>Wrote the interview guide and ran about five of the 12 interviews.</Role>
+          <CardLogo url={spotifyLogo.url} name="spotify" ratio="3432 / 940" className="w-32 self-start lg:w-36 lg:self-center" />
+          <div className="flex min-w-0 flex-1 flex-col justify-between gap-8">
+            <CardTop tags={["Feature prioritisation", "Hyper Island", "Recommendation", "2026"]} />
+            <SpotifyChipsVisual />
+            <div>
+              <h3 className={`max-w-2xl ${titleLarge}`}>
+                Testing value before building: which Spotify features first?
+              </h3>
+              <Role>Wrote the interview guide and ran about five of the 12 interviews.</Role>
+            </div>
           </div>
         </Link>
 
