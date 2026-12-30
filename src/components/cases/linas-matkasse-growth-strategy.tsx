@@ -1,6 +1,10 @@
 import { Section } from "@/components/site/sections";
 import { CaseFooter, CaseHeader, CaseIntro, CaseSection, NextCase } from "@/components/site/case-layout";
+import { DocumentReader } from "@/components/site/document-reader";
 import linasMealKit from "@/assets/linas-matkasse-meal-kit.webp.asset.json";
+import linasStrategyPage1 from "@/assets/linas-growth-strategy-page-1.webp.asset.json";
+import linasStrategyPage2 from "@/assets/linas-growth-strategy-page-2.webp.asset.json";
+import linasStrategyPage3 from "@/assets/linas-growth-strategy-page-3.webp.asset.json";
 
 const ACCENT = "text-case-highlight";
 const strong = "font-semibold text-foreground";
@@ -58,6 +62,31 @@ export function LinasMatkasseGrowthStrategyCase() {
               <p>We delivered a two-page strategy, a 12-month workplan and a roadmap. We estimated that the four areas of work could add about SEK 58 million over a full year, against the SEK 40 million Linas needed. That is a rough estimate, and some of the effects overlap.</p>
               <p>The data shows which customers stay, but it can&apos;t prove why. So the plan tests the new default menu on a share of new customers first, and changes course if more of them don&apos;t reach three boxes.</p>
             </CaseSection>
+
+            <DocumentReader
+              title="Growth strategy document"
+              description="Read the original course deliverable, including the priorities, measures, targets and sources."
+              pages={[
+                {
+                  src: linasStrategyPage1.url,
+                  width: 1224,
+                  height: 1584,
+                  alt: "Growth strategy 2027, the retention challenge, strategic priorities and roadmap.",
+                },
+                {
+                  src: linasStrategyPage2.url,
+                  width: 1224,
+                  height: 1584,
+                  alt: "The work priorities, measures, targets, risks and assumptions.",
+                },
+                {
+                  src: linasStrategyPage3.url,
+                  width: 1224,
+                  height: 1584,
+                  alt: "Sources and the note that all data is synthetic case data.",
+                },
+              ]}
+            />
 
             <p className="border-t border-hairline pt-6 text-xs leading-relaxed text-muted-foreground">
               This was a course project. The customer data was made up for the case and does not describe Linas Matkasse&apos;s real business.
