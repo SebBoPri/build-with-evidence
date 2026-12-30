@@ -60,13 +60,13 @@ export function HomeMasonry({ heading = "Selected work" }: { heading?: string })
       <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-12">
         <Link
           to="/work/linas-matkasse-growth-strategy"
-          className={`${cardBase} border border-personal-ink/15 bg-personal-neon text-personal-ink sm:flex-row-reverse md:col-span-2 lg:col-span-12`}
+          className={`${cardBase} border border-personal-ink/15 bg-personal-coral text-personal-ink sm:flex-row-reverse md:col-span-2 lg:col-span-12`}
         >
           {/* Plain cover placeholder until the owner supplies a cover image. */}
           <div
             aria-hidden="true"
             data-testid="linas-cover-placeholder"
-            className="min-h-32 bg-personal-ink/5 sm:w-[36%] sm:shrink-0"
+            className="min-h-32 bg-personal-ink/10 sm:w-[36%] sm:shrink-0"
           />
           <div className="flex flex-1 flex-col justify-between gap-8 p-5 md:p-7">
             <CardTop tags={["Growth strategy", "Hyper Island", "Recommendation", "2026"]} />
