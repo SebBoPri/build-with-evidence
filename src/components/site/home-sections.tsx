@@ -38,11 +38,11 @@ export function AboutPreview() {
           </Link>
         </div>
       </div>
-      <dl className="mt-12 grid gap-x-8 gap-y-7 pt-7 sm:grid-cols-3">
+      <dl className="mt-10 grid gap-x-6 gap-y-6 sm:grid-cols-3 lg:grid-cols-[repeat(3,auto)] lg:justify-start lg:gap-x-10">
         {facts.map((fact) => (
           <div key={fact.value}>
             <dt className="font-display text-2xl text-personal-cobalt">{fact.value}</dt>
-            <dd className="mt-2 max-w-xs text-sm leading-relaxed text-personal-muted">{fact.label}</dd>
+            <dd className="mt-1.5 text-sm leading-snug text-personal-muted">{fact.label}</dd>
           </div>
         ))}
       </dl>
