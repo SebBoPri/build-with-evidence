@@ -10,17 +10,14 @@ const cardFocus =
   "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-personal-cobalt";
 const cardMotion =
   "identity-card motion-reduce:transition-none";
-const cardBase = `group relative flex flex-col overflow-hidden rounded-2xl ${cardMotion} ${cardFocus}`;
+/** Every card is one full-width row: panel on top on phones, text left and panel right from tablet width. */
+const cardBase = `group relative flex flex-col overflow-hidden rounded-2xl sm:min-h-56 sm:flex-row-reverse lg:min-h-60 ${cardMotion} ${cardFocus}`;
 
-const titleLarge = "text-[clamp(1.75rem,3vw,2.65rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-balance";
-const titleSmall = "text-[clamp(1.5rem,2.2vw,2rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-balance";
-/** One panel for every card: stacked on top on phones, a full-height darker band on the right from tablet width. */
-const panelBase = "relative flex min-h-28 shrink-0 items-center justify-center px-5 py-6";
+const cardTitle = "max-w-3xl lg:max-w-none text-[clamp(1.5rem,2.6vw,2.25rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-balance";
+/** One panel width for all seven cards, so the darker band forms one straight edge down the page. */
+const panelBase = "relative flex min-h-28 shrink-0 items-center justify-center px-6 py-6 sm:w-[32%] lg:w-[22rem]";
 const panelTint = "bg-personal-ink/5";
-/** Paired cards share one panel width, so every row lines up. */
-const pairedWidth = "lg:w-32 lg:px-3 xl:w-44 xl:px-5";
-const wideAtTablet = `sm:w-[36%] ${pairedWidth}`;
-const cardContent = "flex min-w-0 flex-1 flex-col justify-between gap-8 p-5 md:p-7 lg:p-5 xl:p-7";
+const cardContent = "flex min-w-0 flex-1 flex-col justify-between gap-8 p-5 md:p-7";
 const cardLight = "border border-personal-line/70 text-personal-ink";
 
 /** Navigation tags in the order supplied by each case. They wrap as balanced lines, so no tag is left alone. */
@@ -76,7 +73,7 @@ function Panel({ name, className, children }: { name: string; className: string;
 /** Femea has no supplied logo, so its name is set in the site's own display type. */
 function FemeaMark() {
   return (
-    <span aria-hidden="true" className="font-display text-3xl leading-none tracking-[-0.02em] lg:text-2xl xl:text-[2rem]">
+    <span aria-hidden="true" className="font-display text-3xl leading-none tracking-[-0.02em] lg:text-[2rem]">
       Femea
     </span>
   );
@@ -86,11 +83,11 @@ function FemeaMark() {
 const openRecords = new Set([3, 9, 16, 22]);
 function DataQualityMark() {
   return (
-    <span aria-hidden="true" className="grid grid-cols-5 gap-1.5 xl:gap-2">
+    <span aria-hidden="true" className="grid grid-cols-5 gap-2">
       {Array.from({ length: 25 }, (_, index) => (
         <span
           key={index}
-          className={`size-1.5 rounded-full xl:size-2 ${openRecords.has(index) ? "border border-current opacity-60" : "bg-current"}`}
+          className={`size-2 rounded-full ${openRecords.has(index) ? "border border-current opacity-60" : "bg-current"}`}
         />
       ))}
     </span>
@@ -107,18 +104,18 @@ export function HomeMasonry({ heading = "Selected work" }: { heading?: string })
         <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-personal-muted">Seven cases</p>
       </div>
 
-      <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-3">
         <Link
           to="/work/linas-matkasse-growth-strategy"
-          className={`${cardBase} border border-personal-ink/15 bg-personal-neon text-personal-ink sm:flex-row-reverse md:col-span-2 lg:col-span-12`}
+          className={`${cardBase} border border-personal-ink/15 bg-personal-neon text-personal-ink`}
         >
-          <Panel name="linas" className={`${panelTint} px-12 sm:w-[36%] sm:px-8 md:px-12`}>
-            <CardLogo url={linasLogo.url} name="linas" ratio="1342 / 456" className="w-full" />
+          <Panel name="linas" className={panelTint}>
+            <CardLogo url={linasLogo.url} name="linas" ratio="1342 / 456" className="w-44 lg:w-52" />
           </Panel>
-          <div className="flex min-w-0 flex-1 flex-col justify-between gap-8 p-5 md:p-7">
+          <div className={cardContent}>
             <CardTop tags={["Product Growth Strategy", "Retention", "Subscription e-commerce", "Hyper Island", "2026"]} />
             <div>
-              <h3 className={`max-w-2xl xl:max-w-none ${titleLarge}`}>Growth strategy for Linas Matkasse</h3>
+              <h3 className={cardTitle}>Growth strategy for Linas Matkasse</h3>
               <Role>A 2027 growth plan for a Swedish meal kit company, built on getting new customers through their first six weeks.</Role>
             </div>
           </div>
@@ -126,15 +123,15 @@ export function HomeMasonry({ heading = "Selected work" }: { heading?: string })
 
         <Link
           to="/work/sl-app-strategy"
-          className={`${cardBase} bg-personal-cobalt text-personal-paper sm:flex-row-reverse md:col-span-2 lg:col-span-7`}
+          className={`${cardBase} border border-transparent bg-personal-cobalt text-personal-paper`}
         >
-          <Panel name="sl" className={`bg-personal-ink/25 ${wideAtTablet}`}>
-            <CardLogo url={slLogo.url} name="sl" ratio="210 / 171" className="w-20 lg:w-16 xl:w-20" />
+          <Panel name="sl" className="bg-personal-ink/25">
+            <CardLogo url={slLogo.url} name="sl" ratio="210 / 171" className="w-20" />
           </Panel>
           <div className={cardContent}>
             <CardTop tags={["Feature strategy", "Adoption", "Retention", "Public transport", "Hyper Island", "2026"]} />
             <div>
-              <h3 className={`max-w-2xl ${titleLarge}`}>Feature strategy for the SL app</h3>
+              <h3 className={cardTitle}>Feature strategy for the SL app</h3>
               <Role>Planned the work and facilitated the team from data to decision.</Role>
             </div>
           </div>
@@ -142,15 +139,15 @@ export function HomeMasonry({ heading = "Selected work" }: { heading?: string })
 
         <Link
           to="/work/data-quality-migration"
-          className={`${cardBase} ${cardLight} bg-personal-pale sm:flex-row-reverse md:col-span-2 lg:col-span-5`}
+          className={`${cardBase} ${cardLight} bg-personal-pale`}
         >
-          <Panel name="data-quality" className={`${panelTint} ${wideAtTablet}`}>
+          <Panel name="data-quality" className={panelTint}>
             <DataQualityMark />
           </Panel>
           <div className={cardContent}>
             <CardTop tags={["Product delivery", "Professional", "Shipped", "2022–2024"]} />
             <div>
-              <h3 className={titleSmall}>Sizing an unknown risk before a fixed go-live</h3>
+              <h3 className={cardTitle}>Sizing an unknown risk before a fixed go-live</h3>
               <Role>Owned the data quality dashboard and drove the remediation team.</Role>
             </div>
           </div>
@@ -158,15 +155,15 @@ export function HomeMasonry({ heading = "Selected work" }: { heading?: string })
 
         <Link
           to="/work/spotify-feature-prioritisation"
-          className={`${cardBase} ${cardLight} bg-personal-soft lg:col-span-7 lg:flex-row-reverse`}
+          className={`${cardBase} ${cardLight} bg-personal-soft`}
         >
-          <Panel name="spotify" className={`${panelTint} ${pairedWidth}`}>
-            <CardLogo url={spotifyLogo.url} name="spotify" ratio="3432 / 940" className="w-32 lg:w-full" />
+          <Panel name="spotify" className={panelTint}>
+            <CardLogo url={spotifyLogo.url} name="spotify" ratio="3432 / 940" className="w-32 lg:w-40" />
           </Panel>
           <div className={cardContent}>
             <CardTop tags={["Feature prioritisation", "Hyper Island", "Recommendation", "2026"]} />
             <div>
-              <h3 className={`max-w-2xl ${titleLarge}`}>
+              <h3 className={cardTitle}>
                 Testing value before building: which Spotify features first?
               </h3>
               <Role>Wrote the interview guide and ran about five of the 12 interviews.</Role>
@@ -176,15 +173,15 @@ export function HomeMasonry({ heading = "Selected work" }: { heading?: string })
 
         <Link
           to="/work/femea"
-          className={`${cardBase} ${cardLight} bg-personal-sage lg:col-span-5 lg:flex-row-reverse`}
+          className={`${cardBase} ${cardLight} bg-personal-sage`}
         >
-          <Panel name="femea" className={`${panelTint} ${pairedWidth}`}>
+          <Panel name="femea" className={panelTint}>
             <FemeaMark />
           </Panel>
           <div className={cardContent}>
             <CardTop tags={["Build and test", "Hyper Island", "Prototype", "2026"]} />
             <div>
-              <h3 className={titleSmall}>Guiding women to the right preventive health check</h3>
+              <h3 className={cardTitle}>Guiding women to the right preventive health check</h3>
               <Role>Owned the Public route in the three-lane navigator.</Role>
             </div>
           </div>
@@ -192,22 +189,22 @@ export function HomeMasonry({ heading = "Selected work" }: { heading?: string })
 
         <Link
           to="/work/salmagen"
-          className={`${cardBase} ${cardLight} bg-personal-paper sm:flex-row-reverse md:col-span-2 lg:col-span-5`}
+          className={`${cardBase} ${cardLight} bg-personal-paper`}
         >
-          <Panel name="salmagen" className={`${panelTint} ${wideAtTablet}`}>
+          <Panel name="salmagen" className={panelTint}>
             <img
               src={salmagenConcept.url}
               alt="Concept drawing of the Sälmagen rescue vest with its yellow rescue line and hook"
               width={838}
               height={1188}
               loading="lazy"
-              className="max-h-56 w-auto max-w-full object-contain mix-blend-multiply sm:max-h-40 xl:max-h-48"
+              className="max-h-56 w-auto max-w-full object-contain mix-blend-multiply sm:max-h-40"
             />
           </Panel>
           <div className={cardContent}>
             <CardTop tags={["Product design", "Bachelor thesis", "Prototype", "2018"]} />
             <div>
-              <h3 className={titleSmall}>When the user can&apos;t think straight, remove the wrong choice</h3>
+              <h3 className={cardTitle}>When the user can&apos;t think straight, remove the wrong choice</h3>
               <Role>Developed the Sälmagen rescue vest within the NIX team.</Role>
             </div>
           </div>
@@ -215,9 +212,9 @@ export function HomeMasonry({ heading = "Selected work" }: { heading?: string })
 
         <Link
           to="/work/tedxfika"
-          className={`${cardBase} ${cardLight} bg-personal-soft sm:flex-row-reverse md:col-span-2 lg:col-span-7`}
+          className={`${cardBase} ${cardLight} bg-personal-soft`}
         >
-          <Panel name="tedxfika" className="aspect-[16/10] bg-personal-dark sm:aspect-auto sm:w-[36%] lg:w-64 xl:w-80">
+          <Panel name="tedxfika" className="aspect-[16/10] bg-personal-dark sm:aspect-auto">
             <img
               src={tedxTeam.url}
               alt="The Hyper Island team holding large TEDx letters"
@@ -230,7 +227,7 @@ export function HomeMasonry({ heading = "Selected work" }: { heading?: string })
           <div className={cardContent}>
             <CardTop tags={["Concept sprint", "Hyper Island", "Concept", "2026"]} />
             <div>
-              <h3 className={titleSmall}>Keeping a 700-person audience engaged between events</h3>
+              <h3 className={cardTitle}>Keeping a 700-person audience engaged between events</h3>
               <Role>Planned the sprint and facilitated our concept decisions.</Role>
             </div>
           </div>

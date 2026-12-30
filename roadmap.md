@@ -108,3 +108,6 @@
 ## Selected work card tidy (Dec 30 2026)
 - [x] One side-panel template for all seven cards, even paired rows, balanced tags and titles, per the approved plan.
 - [x] Verify Home and Work at 375 / 768 / 842 / 1024 / 1280 / 1440 and all seven links.
+
+## Selected work single-column layout (Dec 30 2026)
+- [x] Option A: one full-width card per row, one shared right-hand panel width, one title size; verify Home and Work on phone, tablet and desktop and all seven links.
