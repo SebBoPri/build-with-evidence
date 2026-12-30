@@ -69,7 +69,7 @@ export function HomeMasonry({ heading = "Selected work" }: { heading?: string })
             className="min-h-32 bg-personal-ink/5 sm:w-[36%] sm:shrink-0"
           />
           <div className="flex flex-1 flex-col justify-between gap-8 p-5 md:p-7">
-            <CardTop tags={["Growth strategy", "Hyper Island", "Recommendation", "2026"]} />
+            <CardTop tags={["Retention", "Subscription e-commerce", "Hyper Island", "2026"]} />
             <div>
               <h3 className={`max-w-2xl ${titleLarge}`}>Growth strategy for Linas Matkasse</h3>
               <Role>A 2027 growth plan for a Swedish meal kit company, built on getting new customers through their first six weeks.</Role>

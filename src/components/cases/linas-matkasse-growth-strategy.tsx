@@ -29,7 +29,7 @@ export function LinasMatkasseGrowthStrategyCase() {
             presentation: "framed",
           }}
           accentClass={ACCENT}
-          tags={["Customer data analysis", "Growth strategy", "12-month workplan", "Roadmap"]}
+          tags={["Customer data analysis", "Customer segmentation", "Growth loops", "Revenue modelling", "Growth strategy", "12-month workplan"]}
         >
           <p>
             Linas Matkasse delivers weekly meal kits to homes in Sweden. The case brief asked how the company could grow from about SEK 460 million to at least SEK 500 million in turnover in 2027 and stay profitable. Working as a group, we took the role of its growth product team. We analysed the customer data, wrote a two-page growth strategy and planned the first 12 months of work.
