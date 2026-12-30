@@ -63,9 +63,48 @@ export function PersonalShell({ children }: { children: ReactNode }) {
   );
 }
 
-export function PersonalContact() {
+/**
+ * Opens a home page section: a full-width rule, a small section number, the section name and a short note.
+ * Pass titleId when the name is the section's heading; without it the name is a label above the real heading.
+ */
+export function ChapterHeader({
+  number,
+  title,
+  note,
+  titleId,
+  rule = true,
+}: {
+  number: string;
+  title: string;
+  note: string;
+  titleId?: string;
+  rule?: boolean;
+}) {
+  const Title = titleId ? "h2" : "p";
   return (
-    <section id="contact" aria-labelledby="personal-contact-title" className="scroll-mt-24 px-3 pb-3 pt-12 md:px-8 md:pb-8 md:pt-16">
+    <div
+      data-testid="chapter-header"
+      className={`grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-6 pb-6 md:pb-7 ${rule ? "border-t border-personal-ink pt-4" : ""}`}
+    >
+      <Title id={titleId} className="flex min-w-0 items-baseline gap-3.5 text-2xl font-semibold tracking-[-0.025em] md:text-3xl">
+        <span aria-hidden="true" className="text-[0.6875rem] font-semibold tracking-[0.14em] text-personal-coral tabular-nums">
+          {number}
+        </span>
+        {title}
+      </Title>
+      <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-personal-muted">{note}</p>
+    </div>
+  );
+}
+
+export function PersonalContact({ chapter }: { chapter?: { number: string; note: string } }) {
+  return (
+    <section
+      id="contact"
+      aria-labelledby="personal-contact-title"
+      className={`scroll-mt-24 px-3 pb-3 md:px-8 md:pb-8 ${chapter ? "mt-20 md:mt-28" : "pt-12 md:pt-16"}`}
+    >
+      {chapter ? <ChapterHeader number={chapter.number} title="Contact" note={chapter.note} /> : null}
       <div className="flex flex-col justify-between gap-7 rounded-2xl bg-personal-cobalt p-6 text-personal-paper md:flex-row md:items-end md:p-8">
         <div>
           <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-personal-paper/80">

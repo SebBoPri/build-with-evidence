@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
+import { ChapterHeader } from "@/components/site/personal-shell";
 import salmagenConcept from "@/assets/nix-concept-color.png.asset.json";
 import tedxTeam from "@/assets/tedxfika-team.jpg.asset.json";
 import linasLogo from "@/assets/linas-wordmark.png.asset.json";
@@ -94,15 +95,24 @@ function DataQualityMark() {
   );
 }
 
-export function HomeMasonry({ heading = "Selected work" }: { heading?: string }) {
+/** Pass number on the home page, where each section opens with a rule and a section number. */
+export function HomeMasonry({ heading = "Selected work", number }: { heading?: string; number?: string }) {
   return (
-    <section id="work" aria-labelledby="selected-work-title" className="scroll-mt-6 px-3 md:px-6">
-      <div className="flex items-baseline justify-between gap-6 px-2 pb-5 md:px-2">
-        <h2 id="selected-work-title" className="identity-eyebrow text-2xl font-semibold tracking-[-0.025em] md:text-3xl">
-          {heading}
-        </h2>
-        <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-personal-muted">Seven cases</p>
-      </div>
+    <section
+      id="work"
+      aria-labelledby="selected-work-title"
+      className={`scroll-mt-24 px-3 ${number ? "mt-4 md:mt-8 md:px-8" : "md:px-6"}`}
+    >
+      {number ? (
+        <ChapterHeader number={number} title={heading} note="Seven cases" titleId="selected-work-title" />
+      ) : (
+        <div className="flex items-baseline justify-between gap-6 px-2 pb-5 md:px-2">
+          <h2 id="selected-work-title" className="identity-eyebrow text-2xl font-semibold tracking-[-0.025em] md:text-3xl">
+            {heading}
+          </h2>
+          <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-personal-muted">Seven cases</p>
+        </div>
+      )}
 
       <div className="grid grid-cols-1 gap-3">
         <Link

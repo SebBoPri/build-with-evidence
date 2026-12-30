@@ -85,9 +85,9 @@ function HomePage() {
         </figure>
       </section>
 
-      <HomeMasonry />
+      <HomeMasonry number="01" />
       <AboutPreview />
-      <PersonalContact />
+      <PersonalContact chapter={{ number: "03", note: "Get in touch" }} />
     </PersonalShell>
   );
 }
