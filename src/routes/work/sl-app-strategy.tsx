@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { SlAppStrategyCase } from "@/components/cases/sl-app-strategy";
-const title = "Feature strategy for the SL app | Sebastian Bouvier";
-const description = "An 18-month product strategy for the SL app, written in a Hyper Island course on Strategic Product Management. The case and data are fictional.";
+const title = "Feature strategy for the SL app | Sebastian";
+const description = "How a team of four used app, sales and survey data to shape an 18-month product strategy for a regional public transport app. Hyper Island, 2026.";
 export const Route = createFileRoute("/work/sl-app-strategy")({
   head: () => ({
     meta: [

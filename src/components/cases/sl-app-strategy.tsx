@@ -27,7 +27,7 @@ export function SlAppStrategyCase() {
             presentation: "framed",
           }}
           accentClass={ACCENT}
-          tags={["Channel-cost analysis", "Impact and urgency scoring", "Two-page strategy", "Quarterly work plan"]}
+          tags={["Product data analysis", "TARS framework", "Impact-urgency scoring", "Strategy document", "Feature specifications", "Quarterly workplan"]}
           outcome="A two-page strategy and three features for the first six months. A recommendation: nothing was built."
           meta={[
             { label: "Context", value: "The SL app. Hyper Island, Strategic Product Management" },

@@ -81,7 +81,7 @@ export function HomeMasonry({ heading = "Selected work" }: { heading?: string })
           to="/work/sl-app-strategy"
           className={`${cardBase} justify-between gap-8 bg-personal-cobalt p-5 text-personal-paper md:col-span-2 md:p-7 lg:col-span-7 lg:min-h-[28rem]`}
         >
-          <CardTop tags={["Product strategy", "Hyper Island", "Recommendation", "2026"]} />
+          <CardTop tags={["Feature strategy", "Adoption", "Retention", "Public transport", "Hyper Island", "2026"]} />
           <SlLineVisual />
           <div>
             <h3 className={`max-w-2xl ${titleLarge}`}>Feature strategy for the SL app</h3>
