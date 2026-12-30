@@ -109,7 +109,7 @@ function AboutPage() {
           </div>
         </dl>
         <p className="mt-10 max-w-2xl border-l-2 border-personal-coral pl-5 text-base leading-relaxed text-personal-ink">
-          Open to Associate PM, Product Owner and venture studio roles in Stockholm.
+          Open to Product Manager roles in Stockholm, Sweden
         </p>
       </section>
 
