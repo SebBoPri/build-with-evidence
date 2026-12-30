@@ -1,11 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import salmagenConcept from "@/assets/nix-concept-color.png.asset.json";
-import {
-  DataQualityPanel,
-  FemeaLanesVisual,
-  SpotifyChipsVisual,
-} from "@/components/site/home-card-visuals";
 import tedxTeam from "@/assets/tedxfika-team.jpg.asset.json";
 import linasLogo from "@/assets/linas-wordmark.png.asset.json";
 import slLogo from "@/assets/sl-logo.svg.asset.json";
@@ -105,7 +100,6 @@ export function HomeMasonry({ heading = "Selected work" }: { heading?: string })
           className={`${cardBase} justify-between gap-8 border border-personal-line/70 bg-personal-pale p-5 text-personal-ink md:col-span-2 md:p-7 lg:col-span-5`}
         >
           <CardTop tags={["Product delivery", "Professional", "Shipped", "2022–2024"]} />
-          <DataQualityPanel />
           <div>
             <h3 className={titleSmall}>Sizing an unknown risk before a fixed go-live</h3>
             <Role>Owned the data quality dashboard and drove the remediation team.</Role>
@@ -119,7 +113,6 @@ export function HomeMasonry({ heading = "Selected work" }: { heading?: string })
           <CardLogo url={spotifyLogo.url} name="spotify" ratio="3432 / 940" className="w-32 self-start lg:w-36 lg:self-center" />
           <div className="flex min-w-0 flex-1 flex-col justify-between gap-8">
             <CardTop tags={["Feature prioritisation", "Hyper Island", "Recommendation", "2026"]} />
-            <SpotifyChipsVisual />
             <div>
               <h3 className={`max-w-2xl ${titleLarge}`}>
                 Testing value before building: which Spotify features first?
@@ -134,7 +127,6 @@ export function HomeMasonry({ heading = "Selected work" }: { heading?: string })
           className={`${cardBase} justify-between gap-8 border border-personal-line/70 bg-personal-soft p-5 text-personal-ink md:p-7 lg:col-span-5`}
         >
           <CardTop tags={["Build and test", "Hyper Island", "Prototype", "2026"]} />
-          <FemeaLanesVisual />
           <div>
             <h3 className={titleSmall}>Guiding women to the right preventive health check</h3>
             <Role>Owned the Public route in the three-lane navigator.</Role>
