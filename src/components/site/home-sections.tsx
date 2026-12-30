@@ -12,9 +12,9 @@ export function AboutPreview() {
     <section
       id="about"
       aria-labelledby="about-preview-title"
-      className="mt-20 scroll-mt-[4.5rem] bg-personal-pale px-3 pb-14 pt-6 md:mt-28 md:scroll-mt-[5.125rem] md:px-8 md:pb-20 md:pt-7"
+      className="mt-20 scroll-mt-24 px-3 md:mt-28 md:px-8"
     >
-      <ChapterHeader number="02" title="Background" note="About me" rule={false} />
+      <ChapterHeader number="02" title="Background" note="About me" />
       <div className="grid gap-8 pt-2 md:grid-cols-[0.85fr_1.15fr] md:gap-16 md:pt-4">
         <div>
           <h2 id="about-preview-title" className="max-w-xl text-[clamp(2.1rem,3.6vw,3.25rem)] font-semibold leading-[1.08] tracking-[-0.03em]">
@@ -32,13 +32,13 @@ export function AboutPreview() {
           </div>
           <Link
             to="/about"
-            className="mt-7 inline-flex min-h-11 items-center rounded-full border border-personal-ink/20 px-5 py-2.5 text-xs font-medium transition-colors hover:border-personal-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-personal-cobalt"
+            className="mt-7 inline-flex min-h-11 items-center rounded-full border border-personal-line px-5 py-2.5 text-xs font-medium transition-colors hover:border-personal-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-personal-cobalt"
           >
             More about my background <span aria-hidden="true" className="ml-2">↗</span>
           </Link>
         </div>
       </div>
-      <dl className="mt-12 grid gap-x-8 gap-y-7 border-t border-personal-ink/15 pt-7 sm:grid-cols-3">
+      <dl className="mt-12 grid gap-x-8 gap-y-7 border-t border-personal-line pt-7 sm:grid-cols-3">
         {facts.map((fact) => (
           <div key={fact.value}>
             <dt className="font-display text-2xl text-personal-cobalt">{fact.value}</dt>
