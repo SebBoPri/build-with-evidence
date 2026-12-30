@@ -18,8 +18,8 @@ const cardBase = `group relative flex flex-col overflow-hidden rounded-2xl ${car
 const titleLarge = "text-[clamp(1.75rem,3vw,2.65rem)] font-semibold leading-[1.1] tracking-[-0.03em]";
 const titleSmall = "text-[clamp(1.5rem,2.2vw,2rem)] font-semibold leading-[1.1] tracking-[-0.03em]";
 
-/** Four navigation tags in one fixed order: PM focus, setting, stage, year. */
-function CardTop({ tags }: { tags: [string, string, string, string] }) {
+/** Navigation tags in the order supplied by each case. */
+function CardTop({ tags }: { tags: string[] }) {
   return (
     <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4">
       <ul className="flex min-w-0 flex-wrap gap-1.5">
@@ -69,7 +69,7 @@ export function HomeMasonry({ heading = "Selected work" }: { heading?: string })
             className="min-h-32 bg-personal-ink/5 sm:w-[36%] sm:shrink-0"
           />
           <div className="flex flex-1 flex-col justify-between gap-8 p-5 md:p-7">
-            <CardTop tags={["Retention", "Subscription e-commerce", "Hyper Island", "2026"]} />
+            <CardTop tags={["Product Growth Strategy", "Retention", "Subscription e-commerce", "Hyper Island", "2026"]} />
             <div>
               <h3 className={`max-w-2xl ${titleLarge}`}>Growth strategy for Linas Matkasse</h3>
               <Role>A 2027 growth plan for a Swedish meal kit company, built on getting new customers through their first six weeks.</Role>
