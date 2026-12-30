@@ -81,6 +81,7 @@ export function CaseIntro({
   title,
   backgroundImage,
   meta,
+  tags,
   keyFigure,
   outcome,
   accentClass,
@@ -97,6 +98,8 @@ export function CaseIntro({
   };
   /** One compact strip: Role, Context, Timeframe, Team, Project type. Omit when the case has no summary strip. */
   meta?: { label: string; value: string }[];
+  /** Methods and deliverables named in the case text, shown as a quiet row of pills. */
+  tags?: string[];
   /** Optional opening paragraph shown under the title. */
   children?: ReactNode;
   keyFigure?: { value: string; label: string };
@@ -191,6 +194,27 @@ export function CaseIntro({
               </div>
             ))}
           </dl>
+        ) : null}
+        {tags && tags.length > 0 ? (
+          <div
+            data-testid="case-tags"
+            className={cn(
+              "grid gap-3 sm:grid-cols-[auto_minmax(0,1fr)] sm:items-baseline sm:gap-6",
+              meta && meta.length > 0 ? "mt-6" : "mt-10 border-t border-personal-line pt-6",
+            )}
+          >
+            <p id="case-tags-label" className={cn("label-mono", accentClass)}>Methods and deliverables</p>
+            <ul aria-labelledby="case-tags-label" className="flex min-w-0 flex-wrap gap-1.5">
+              {tags.map((tag) => (
+                <li
+                  key={tag}
+                  className="inline-flex rounded-full border border-personal-line px-2.5 py-1 text-xs leading-none text-personal-muted"
+                >
+                  {tag}
+                </li>
+              ))}
+            </ul>
+          </div>
         ) : null}
       </div>
     </section>

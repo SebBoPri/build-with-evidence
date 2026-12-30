@@ -18,12 +18,20 @@ const cardBase = `group relative flex flex-col overflow-hidden rounded-2xl ${car
 const titleLarge = "text-[clamp(1.75rem,3vw,2.65rem)] font-semibold leading-[1.1] tracking-[-0.03em]";
 const titleSmall = "text-[clamp(1.5rem,2.2vw,2rem)] font-semibold leading-[1.1] tracking-[-0.03em]";
 
-function CardTop({ tag }: { tag: string }) {
+/** Four navigation tags in one fixed order: PM focus, setting, stage, year. */
+function CardTop({ tags }: { tags: [string, string, string, string] }) {
   return (
-    <div className="flex items-start justify-between gap-4">
-      <span className="inline-flex w-fit rounded-full border border-current px-2.5 py-1 text-[0.6875rem] font-medium leading-none tracking-[-0.01em]">
-        {tag}
-      </span>
+    <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4">
+      <ul className="flex min-w-0 flex-wrap gap-1.5">
+        {tags.map((tag) => (
+          <li
+            key={tag}
+            className="inline-flex w-fit rounded-full border border-current px-2.5 py-1 text-[0.6875rem] font-medium leading-none tracking-[-0.01em]"
+          >
+            {tag}
+          </li>
+        ))}
+      </ul>
       <span
         aria-hidden="true"
         className="text-xl leading-none motion-safe:transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
@@ -38,8 +46,6 @@ function CardTop({ tag }: { tag: string }) {
 function Role({ children }: { children: ReactNode }) {
   return <p className="mt-4 max-w-md text-[0.8125rem] leading-relaxed opacity-80">{children}</p>;
 }
-
-const linasTags = ["Product growth", "Strategy and roadmap", "Group project at Hyper Island", "December 2026"];
 
 export function HomeMasonry({ heading = "Selected work" }: { heading?: string }) {
   return (
@@ -63,24 +69,7 @@ export function HomeMasonry({ heading = "Selected work" }: { heading?: string })
             className="min-h-32 bg-personal-ink/5 sm:w-[36%] sm:shrink-0"
           />
           <div className="flex flex-1 flex-col justify-between gap-8 p-5 md:p-7">
-            <div className="flex items-start justify-between gap-4">
-              <ul className="flex flex-wrap gap-1.5">
-                {linasTags.map((tag) => (
-                  <li
-                    key={tag}
-                    className="inline-flex w-fit rounded-full border border-current px-2.5 py-1 text-[0.6875rem] font-medium leading-none tracking-[-0.01em]"
-                  >
-                    {tag}
-                  </li>
-                ))}
-              </ul>
-              <span
-                aria-hidden="true"
-                className="text-xl leading-none motion-safe:transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              >
-                ↗
-              </span>
-            </div>
+            <CardTop tags={["Growth strategy", "Hyper Island", "Recommendation", "2026"]} />
             <div>
               <h3 className={`max-w-2xl ${titleLarge}`}>Growth strategy for Linas Matkasse</h3>
               <Role>A 2027 growth plan for a Swedish meal kit company, built on getting new customers through their first six weeks.</Role>
@@ -92,7 +81,7 @@ export function HomeMasonry({ heading = "Selected work" }: { heading?: string })
           to="/work/sl-app-strategy"
           className={`${cardBase} justify-between gap-8 bg-personal-cobalt p-5 text-personal-paper md:col-span-2 md:p-7 lg:col-span-7 lg:min-h-[28rem]`}
         >
-          <CardTop tag="Strategy · Hyper Island" />
+          <CardTop tags={["Product strategy", "Hyper Island", "Recommendation", "2026"]} />
           <SlLineVisual />
           <div>
             <h3 className={`max-w-2xl ${titleLarge}`}>Finding the right growth opportunity</h3>
@@ -104,7 +93,7 @@ export function HomeMasonry({ heading = "Selected work" }: { heading?: string })
           to="/work/data-quality-migration"
           className={`${cardBase} justify-between gap-8 border border-personal-line/70 bg-personal-pale p-5 text-personal-ink md:col-span-2 md:p-7 lg:col-span-5`}
         >
-          <CardTop tag="Delivery · Data quality" />
+          <CardTop tags={["Product delivery", "Professional", "Shipped", "2022–2024"]} />
           <DataQualityPanel />
           <div>
             <h3 className={titleSmall}>Sizing an unknown risk before a fixed go-live</h3>
@@ -116,7 +105,7 @@ export function HomeMasonry({ heading = "Selected work" }: { heading?: string })
           to="/work/spotify-feature-prioritisation"
           className={`${cardBase} justify-between gap-8 border border-personal-line/70 bg-personal-soft p-5 text-personal-ink md:p-7 lg:col-span-7`}
         >
-          <CardTop tag="Discovery · Spotify" />
+          <CardTop tags={["Feature prioritisation", "Hyper Island", "Recommendation", "2026"]} />
           <SpotifyChipsVisual />
           <div>
             <h3 className={`max-w-2xl ${titleLarge}`}>
@@ -130,7 +119,7 @@ export function HomeMasonry({ heading = "Selected work" }: { heading?: string })
           to="/work/femea"
           className={`${cardBase} justify-between gap-8 border border-personal-line/70 bg-personal-soft p-5 text-personal-ink md:p-7 lg:col-span-5`}
         >
-          <CardTop tag="Build and test · Femea" />
+          <CardTop tags={["Build and test", "Hyper Island", "Prototype", "2026"]} />
           <FemeaLanesVisual />
           <div>
             <h3 className={titleSmall}>Guiding women to the right preventive health check</h3>
@@ -153,7 +142,7 @@ export function HomeMasonry({ heading = "Selected work" }: { heading?: string })
             />
           </div>
           <div className="flex flex-1 flex-col justify-between gap-8 p-5 md:p-7">
-            <CardTop tag="Discovery and design · Sälmagen" />
+            <CardTop tags={["Product design", "Bachelor thesis", "Prototype", "2018"]} />
             <div>
               <h3 className={titleSmall}>When the user can&apos;t think straight, remove the wrong choice</h3>
               <Role>Developed the Sälmagen rescue vest within the NIX team.</Role>
@@ -176,7 +165,7 @@ export function HomeMasonry({ heading = "Selected work" }: { heading?: string })
             />
           </div>
           <div className="flex flex-1 flex-col justify-between gap-7 p-5 md:p-7">
-            <CardTop tag="Concept · TEDxFika" />
+            <CardTop tags={["Concept sprint", "Hyper Island", "Concept", "2026"]} />
             <div>
               <h3 className={titleSmall}>Keeping a 700-person audience engaged between events</h3>
               <Role>Planned the sprint and facilitated our concept decisions.</Role>

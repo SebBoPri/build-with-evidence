@@ -21,6 +21,7 @@ export function DataQualityCase() {
             presentation: "framed",
           }}
           accentClass={ACCENT}
+          tags={["Power BI", "Data quality dashboard", "Stakeholder prioritisation", "Issue remediation"]}
           keyFigure={{ value: "8,000+", label: "issues identified and resolved before go-live" }}
           meta={[
             { label: "Context", value: "Data migration to a cloud HR platform at a large Nordic transport and logistics company" },

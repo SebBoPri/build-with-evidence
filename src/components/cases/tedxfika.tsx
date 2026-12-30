@@ -21,6 +21,7 @@ export function TedxFikaCase() {
             presentation: "framed",
           }}
           accentClass={ACCENT}
+          tags={["Facilitated sprint", "Assumption mapping", "Organiser interviews", "Lean canvas", "Facilitation template"]}
           outcome="TEDxFika, a monthly community format pitched to TEDxStockholm. Never run with real guests."
           meta={[
             { label: "Context", value: "A Hyper Island sprint to develop a community concept for TEDxStockholm" },

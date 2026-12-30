@@ -20,6 +20,7 @@ export function SalmagenCase() {
             presentation: "framed",
           }}
           accentClass={ACCENT}
+          tags={["User interviews", "Literature review", "Sessions on the ice", "Physics model", "Prototyping"]}
           keyFigure={{ value: "2", label: "attachment points, both on the shoulders, both correct" }}
           meta={[
             { label: "Context", value: "Safety product for a long-distance skating club. Bachelor thesis" },

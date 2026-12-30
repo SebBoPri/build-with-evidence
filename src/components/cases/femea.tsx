@@ -20,6 +20,7 @@ export function FemeaCase() {
             presentation: "framed",
           }}
           accentClass={ACCENT}
+          tags={["Iterative prototyping", "User testing", "Lovable", "Guideline sourcing"]}
           outcome="A three-lane navigator prototype, and an early confidence signal from three testers."
           meta={[
             { label: "Context", value: "Femea. Hyper Island team project, built in Lovable" },

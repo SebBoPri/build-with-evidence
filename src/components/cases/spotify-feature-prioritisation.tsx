@@ -21,6 +21,7 @@ export function SpotifyCase() {
             presentation: "framed",
           }}
           accentClass={ACCENT}
+          tags={["User interviews (12)", "Survey (29)", "Interview guide", "Feature ranking"]}
           keyFigure={{ value: "7 → 3", label: "features prioritised, ranked on evidence of user value" }}
           meta={[
             { label: "Context", value: "Hyper Island, Value-Driven Design. Fictive brief based on Spotify, not affiliated with or endorsed by Spotify" },
