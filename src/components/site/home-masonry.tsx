@@ -4,7 +4,6 @@ import salmagenConcept from "@/assets/nix-concept-color.png.asset.json";
 import {
   DataQualityPanel,
   FemeaLanesVisual,
-  SlLineVisual,
   SpotifyChipsVisual,
 } from "@/components/site/home-card-visuals";
 import tedxTeam from "@/assets/tedxfika-team.jpg.asset.json";
@@ -79,10 +78,9 @@ export function HomeMasonry({ heading = "Selected work" }: { heading?: string })
 
         <Link
           to="/work/sl-app-strategy"
-          className={`${cardBase} justify-between gap-8 bg-personal-cobalt p-5 text-personal-paper md:col-span-2 md:p-7 lg:col-span-7 lg:min-h-[28rem]`}
+          className={`${cardBase} justify-between gap-8 bg-personal-cobalt p-5 text-personal-paper md:col-span-2 md:p-7 lg:col-span-7 lg:self-start`}
         >
           <CardTop tags={["Feature strategy", "Adoption", "Retention", "Public transport", "Hyper Island", "2026"]} />
-          <SlLineVisual />
           <div>
             <h3 className={`max-w-2xl ${titleLarge}`}>Feature strategy for the SL app</h3>
             <Role>Planned the work and facilitated the team from data to decision.</Role>

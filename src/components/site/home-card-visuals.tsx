@@ -5,36 +5,6 @@
 
 const label = "text-[0.6875rem] font-semibold uppercase tracking-[0.11em]";
 
-const slStops = [
-  { name: "Shop", cost: "30%", last: false },
-  { name: "Gate", cost: "5%", last: false },
-  { name: "App", cost: "about 2%", last: true },
-];
-
-/** SL: sales channels as stops on a transit line, with the cost of a sale at each. */
-export function SlLineVisual() {
-  return (
-    <div>
-      <p className={`${label} opacity-80`}>Cost of a ticket sale, by channel</p>
-      <ol className="relative mt-6 grid grid-cols-3">
-        <span aria-hidden="true" className="absolute left-2 right-[16%] top-[7px] h-[3px] rounded-full bg-personal-paper/35" />
-        {slStops.map((stop) => (
-          <li key={stop.name} className="relative pr-3">
-            <span
-              aria-hidden="true"
-              className={`block size-[17px] rounded-full border-[3px] ${stop.last ? "border-personal-coral bg-personal-coral" : "border-personal-paper bg-personal-cobalt"}`}
-            />
-            <p className="mt-4 text-[clamp(1.5rem,3.2vw,2.75rem)] font-semibold leading-none tracking-[-0.06em] tabular-nums">
-              {stop.cost}
-            </p>
-            <p className="mt-2 text-xs opacity-80">{stop.name}</p>
-          </li>
-        ))}
-      </ol>
-    </div>
-  );
-}
-
 const lanes = ["Comes to you", "Ask your vårdcentral", "Do it yourself"];
 
 /** Femea: one starting point, three lanes. */
