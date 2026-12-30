@@ -9,6 +9,14 @@ export type DocumentReaderPage = {
   alt: string;
 };
 
+export type DocumentReaderDocument = {
+  /** Short name shown on the switcher. */
+  label: string;
+  /** Full name shown in the larger view. */
+  title: string;
+  pages: readonly DocumentReaderPage[];
+};
+
 const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-personal-cobalt";
 
@@ -83,21 +91,33 @@ function ReaderControls({
 export function DocumentReader({
   title,
   description,
-  pages,
+  documents,
 }: {
   title: string;
   description: string;
-  pages: readonly DocumentReaderPage[];
+  documents: readonly DocumentReaderDocument[];
 }) {
+  const [documentIndex, setDocumentIndex] = useState(0);
   const [pageIndex, setPageIndex] = useState(0);
   const [largeViewOpen, setLargeViewOpen] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const dialogTitleId = useId();
   const dialogId = useId();
+  const tabsId = useId();
+  const panelId = useId();
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const activeDocument = documents[documentIndex] ?? documents[0];
+  const pages = activeDocument?.pages ?? [];
   const currentPage = pages[pageIndex] ?? pages[0];
 
-  if (!currentPage) return null;
+  if (!activeDocument || !currentPage) return null;
+
+  const hasTabs = documents.length > 1;
+  const showDocument = (index: number) => {
+    setDocumentIndex(index);
+    setPageIndex(0);
+  };
 
   const showPreviousPage = () => {
     setPageIndex((current) => Math.max(0, current - 1));
@@ -137,6 +157,52 @@ export function DocumentReader({
 
         <div className="min-w-0 md:col-span-8">
           <div className="overflow-hidden rounded-2xl border border-personal-line bg-personal-soft">
+            {hasTabs ? (
+              <div
+                role="tablist"
+                aria-label="Choose a document"
+                className="flex flex-wrap gap-2 border-b border-personal-line bg-personal-paper px-4 py-3"
+              >
+                {documents.map((document, index) => {
+                  const selected = index === documentIndex;
+                  return (
+                    <button
+                      key={document.label}
+                      ref={(node) => {
+                        tabRefs.current[index] = node;
+                      }}
+                      type="button"
+                      role="tab"
+                      id={`${tabsId}-${index}`}
+                      aria-selected={selected}
+                      aria-controls={panelId}
+                      tabIndex={selected ? 0 : -1}
+                      onClick={() => showDocument(index)}
+                      onKeyDown={(event) => {
+                        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+                        event.preventDefault();
+                        const step = event.key === "ArrowRight" ? 1 : -1;
+                        const next = (index + step + documents.length) % documents.length;
+                        showDocument(next);
+                        tabRefs.current[next]?.focus();
+                      }}
+                      className={cn(
+                        "inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-xs font-medium transition-colors",
+                        focusRing,
+                        selected
+                          ? "border-personal-ink bg-personal-ink text-personal-paper"
+                          : "border-personal-line bg-personal-paper text-personal-ink hover:border-personal-cobalt hover:text-personal-cobalt",
+                      )}
+                    >
+                      {document.label}
+                      <span className="font-mono text-[0.6875rem] opacity-70">
+                        {document.pages.length} pages
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            ) : null}
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-personal-line bg-personal-paper px-4 py-3">
               <p
                 aria-live="polite"
@@ -157,7 +223,11 @@ export function DocumentReader({
               </button>
             </div>
 
-            <div className="p-3 sm:p-5 md:p-6">
+            <div
+              id={panelId}
+              {...(hasTabs ? { role: "tabpanel", "aria-labelledby": `${tabsId}-${documentIndex}` } : {})}
+              className="p-3 sm:p-5 md:p-6"
+            >
               <div className="overflow-hidden bg-personal-paper shadow-sm">
                 <PageImage
                   key={currentPage.src}
@@ -178,7 +248,7 @@ export function DocumentReader({
             />
           </div>
           <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-            Read the full document here, with no download needed.
+            Read the full documents here, with no download needed.
           </p>
         </div>
       </div>
@@ -205,7 +275,7 @@ export function DocumentReader({
               <div className="min-w-0">
                 <p className="label-mono">Continued reading</p>
                 <h2 id={dialogTitleId} className="mt-1 truncate text-base font-semibold">
-                  {title}
+                  {activeDocument.title}
                 </h2>
                 <p
                   aria-live="polite"

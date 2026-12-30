@@ -1,10 +1,13 @@
 import { Section } from "@/components/site/sections";
-import { CaseFooter, CaseHeader, CaseIntro, CaseSection, NextCase } from "@/components/site/case-layout";
+import { CaseFigure, CaseFooter, CaseHeader, CaseIntro, CaseSection, NextCase } from "@/components/site/case-layout";
 import { DocumentReader } from "@/components/site/document-reader";
+import { GrowthRoadmap } from "@/components/site/linas-graphics";
 import linasMealKit from "@/assets/linas-matkasse-meal-kit.webp.asset.json";
 import linasStrategyPage1 from "@/assets/linas-growth-strategy-page-1.webp.asset.json";
 import linasStrategyPage2 from "@/assets/linas-growth-strategy-page-2.webp.asset.json";
 import linasStrategyPage3 from "@/assets/linas-growth-strategy-page-3.webp.asset.json";
+import linasWorkplanPage1 from "@/assets/linas-growth-workplan-page-1.webp.asset.json";
+import linasWorkplanPage2 from "@/assets/linas-growth-workplan-page-2.webp.asset.json";
 
 const ACCENT = "text-case-highlight";
 const strong = "font-semibold text-foreground";
@@ -49,8 +52,17 @@ export function LinasMatkasseGrowthStrategyCase() {
               <p>We chose to keep more of the customers Linas already gets before paying for new ones. The whole plan is measured against one early goal: a new customer receives three boxes in their first six weeks. 61% of customers who got that far were still ordering three to four months later, compared with 8% of those who didn&apos;t.</p>
             </CaseSection>
 
-            {/* The roadmap image goes full width under this section once the owner supplies it. */}
-            <CaseSection id="plan" index="03" title="The plan for 2027" accentClass={ACCENT}>
+            <CaseSection
+              id="plan"
+              index="03"
+              title="The plan for 2027"
+              accentClass={ACCENT}
+              figure={
+                <CaseFigure caption="Roadmap from the group's growth workplan, redrawn for this page. The numbers show the order the work starts.">
+                  <GrowthRoadmap />
+                </CaseFigure>
+              }
+            >
               <ol className="list-decimal space-y-4 pl-5 marker:font-mono marker:text-sm marker:text-personal-cobalt">
                 <li><strong className={strong}>Fix payments and the first box (Q1).</strong> Remind customers before each charge, make it easy to update a card, and build the default menu from the best-rated recipes.</li>
                 <li><strong className={strong}>Offer a smaller box (Q2).</strong> When someone is about to skip a week or cancel, suggest a smaller box or a lighter plan first.</li>
@@ -64,26 +76,50 @@ export function LinasMatkasseGrowthStrategyCase() {
             </CaseSection>
 
             <DocumentReader
-              title="Growth strategy document"
-              description="Read the original course deliverable, including the priorities, measures, targets and sources."
-              pages={[
+              title="Growth strategy and workplan"
+              description="Read the two original course deliverables: the growth strategy, and the 2027 workplan with its roadmap, sequencing and sources."
+              documents={[
                 {
-                  src: linasStrategyPage1.url,
-                  width: 1224,
-                  height: 1584,
-                  alt: "Growth strategy 2027, the retention challenge, strategic priorities and roadmap.",
+                  label: "Growth strategy",
+                  title: "Growth strategy document",
+                  pages: [
+                    {
+                      src: linasStrategyPage1.url,
+                      width: 1224,
+                      height: 1584,
+                      alt: "Growth strategy 2027, the retention challenge, strategic priorities and roadmap.",
+                    },
+                    {
+                      src: linasStrategyPage2.url,
+                      width: 1224,
+                      height: 1584,
+                      alt: "The work priorities, measures, targets, risks and assumptions.",
+                    },
+                    {
+                      src: linasStrategyPage3.url,
+                      width: 1224,
+                      height: 1584,
+                      alt: "Sources and the note that all data is synthetic case data.",
+                    },
+                  ],
                 },
                 {
-                  src: linasStrategyPage2.url,
-                  width: 1224,
-                  height: 1584,
-                  alt: "The work priorities, measures, targets, risks and assumptions.",
-                },
-                {
-                  src: linasStrategyPage3.url,
-                  width: 1224,
-                  height: 1584,
-                  alt: "Sources and the note that all data is synthetic case data.",
+                  label: "Growth workplan",
+                  title: "Growth workplan 2027",
+                  pages: [
+                    {
+                      src: linasWorkplanPage1.url,
+                      width: 1224,
+                      height: 1584,
+                      alt: "Growth workplan 2027, the quarterly roadmap, and how the work for Q1 was prioritised and sequenced.",
+                    },
+                    {
+                      src: linasWorkplanPage2.url,
+                      width: 1224,
+                      height: 1584,
+                      alt: "The work for Q2 to Q4, dependencies and open questions, sources and the note that all data is synthetic case data.",
+                    },
+                  ],
                 },
               ]}
             />
