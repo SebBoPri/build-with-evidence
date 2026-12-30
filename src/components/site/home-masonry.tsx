@@ -84,7 +84,7 @@ export function HomeMasonry({ heading = "Selected work" }: { heading?: string })
           <CardTop tags={["Product strategy", "Hyper Island", "Recommendation", "2026"]} />
           <SlLineVisual />
           <div>
-            <h3 className={`max-w-2xl ${titleLarge}`}>Finding the right growth opportunity</h3>
+            <h3 className={`max-w-2xl ${titleLarge}`}>Feature strategy for the SL app</h3>
             <Role>Planned the work and facilitated the team from data to decision.</Role>
           </div>
         </Link>

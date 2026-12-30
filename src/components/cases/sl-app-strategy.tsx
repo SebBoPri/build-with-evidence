@@ -18,7 +18,7 @@ export function SlAppStrategyCase() {
       <CaseHeader />
       <main>
         <CaseIntro
-          title="Finding the right growth opportunity"
+          title="Feature strategy for the SL app"
           backgroundImage={{
             src: slSubway.url,
             width: 1125,

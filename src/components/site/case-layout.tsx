@@ -252,7 +252,7 @@ type PortfolioNextCase = {
 const portfolioNextCases: Record<PortfolioCaseSlug, PortfolioNextCase> = {
   "linas-matkasse-growth-strategy": {
     slug: "sl-app-strategy",
-    title: "Finding the right growth opportunity",
+    title: "Feature strategy for the SL app",
     context: "Hyper Island course project, December 2026",
     surfaceClass: "bg-personal-pale text-personal-ink",
   },
@@ -288,7 +288,7 @@ const portfolioNextCases: Record<PortfolioCaseSlug, PortfolioNextCase> = {
   },
   tedxfika: {
     slug: "sl-app-strategy",
-    title: "Finding the right growth opportunity",
+    title: "Feature strategy for the SL app",
     context: "Hyper Island course project, December 2026",
     surfaceClass: "bg-personal-pale text-personal-ink",
   },

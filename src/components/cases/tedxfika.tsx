@@ -73,7 +73,7 @@ export function TedxFikaCase() {
             </CaseLearning>
           </div>
         </Section>
-        <NextCase to="/work/sl-app-strategy" context="Hyper Island course project, December 2026" title="Finding the right growth opportunity" surfaceClass="bg-case-highlight text-case-highlight-foreground" />
+        <NextCase to="/work/sl-app-strategy" context="Hyper Island course project, December 2026" title="Feature strategy for the SL app" surfaceClass="bg-case-highlight text-case-highlight-foreground" />
       </main>
       <CaseFooter />
     </div>
