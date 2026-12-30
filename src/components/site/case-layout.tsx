@@ -40,7 +40,7 @@ export function CaseSection({
         </div>
         <div className="md:col-span-8">
           {lead ? (
-            <p className="max-w-[38rem] font-display text-xl italic leading-snug text-foreground md:text-2xl">{lead}</p>
+            <p className="max-w-[38rem] font-display text-xl leading-snug text-foreground md:text-2xl">{lead}</p>
           ) : null}
           <div className="mt-6 max-w-[38rem] space-y-6 text-[1.0625rem] leading-[1.7] text-foreground/80">
             {children}
@@ -140,7 +140,7 @@ export function CaseIntro({
                 ) : null}
                 {keyFigure ? (
                   <div className="mt-8 rounded-xl border-l-2 border-personal-coral bg-personal-pale p-5">
-                    <p className={cn("font-display text-5xl italic leading-none md:text-6xl", accentClass)}>{keyFigure.value}</p>
+                    <p className={cn("font-display text-5xl leading-none md:text-6xl", accentClass)}>{keyFigure.value}</p>
                     <p className="mt-3 max-w-xs text-sm leading-snug text-personal-muted">{keyFigure.label}</p>
                   </div>
                 ) : outcome ? (
@@ -167,7 +167,7 @@ export function CaseIntro({
               <h1 className="max-w-4xl text-[clamp(2.35rem,5vw,4.5rem)] font-semibold leading-[1.05] tracking-[-0.035em] text-personal-ink lg:col-span-8">{title}</h1>
               {keyFigure ? (
                 <div className="rounded-xl border-l-2 border-personal-coral bg-personal-pale p-5 lg:col-span-4">
-                  <p className={cn("font-display text-5xl italic leading-none md:text-6xl", accentClass)}>{keyFigure.value}</p>
+                  <p className={cn("font-display text-5xl leading-none md:text-6xl", accentClass)}>{keyFigure.value}</p>
                   <p className="mt-3 max-w-xs text-sm leading-snug text-personal-muted">{keyFigure.label}</p>
                 </div>
               ) : outcome ? (
@@ -212,7 +212,7 @@ export function CaseLearning({
   return (
     <section id="learned" className={cn("scroll-mt-36 rounded-2xl px-7 py-12 md:px-14 md:py-16", surfaceClass)}>
       <h2 className={cn("label-mono", labelClass)}>04 / Looking back</h2>
-      <blockquote className="mt-8 max-w-4xl border-l-2 border-personal-coral pl-6 font-display text-3xl italic leading-tight md:text-5xl">{quote}</blockquote>
+      <blockquote className="mt-8 max-w-4xl border-l-2 border-personal-coral pl-6 font-display text-3xl leading-tight md:text-5xl">{quote}</blockquote>
       <div className="mt-8 max-w-2xl text-[1.0625rem] leading-[1.7] opacity-90">{children}</div>
     </section>
   );

@@ -72,7 +72,7 @@ export function DataQualityPanel() {
     <dl className="text-personal-ink">
       <div>
         <dt className={`${label} text-personal-ink/65`}>Issues surfaced</dt>
-        <dd className="mt-2 font-display text-[clamp(3rem,6vw,4.75rem)] italic leading-[1] tracking-[-0.045em] text-personal-cobalt tabular-nums">
+        <dd className="mt-2 font-display text-[clamp(3rem,6vw,4.75rem)] leading-[1] tracking-[-0.045em] text-personal-cobalt tabular-nums">
           10,000+
         </dd>
       </div>

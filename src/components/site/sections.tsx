@@ -87,11 +87,11 @@ export function WorkLabel({ children, className = "" }: { children: ReactNode; c
   );
 }
 
-/** Work page sub-heading: italic serif, hairline underline, three colored dots. */
+/** Work page sub-heading: upright serif, hairline underline, three colored dots. */
 export function WorkSubheading({ children, as: Tag = "h3" }: { children: ReactNode; as?: "h2" | "h3" }) {
   return (
     <div className="flex items-center justify-between border-b border-hairline pb-4">
-      <Tag className="font-display text-sm italic text-foreground">{children}</Tag>
+      <Tag className="font-display text-sm text-foreground">{children}</Tag>
       <div className="flex gap-1" aria-hidden="true">
         <span className="h-1 w-1 bg-brand-blue" />
         <span className="h-1 w-1 bg-brand-purple" />

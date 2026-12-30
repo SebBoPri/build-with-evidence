@@ -48,7 +48,7 @@ function AboutPage() {
         <div>
           <p className="identity-eyebrow text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-personal-muted">About · Stockholm</p>
           <h1 className="mt-5 max-w-4xl text-[clamp(2.75rem,6vw,5.25rem)] font-semibold leading-[1.05] tracking-[-0.035em]">
-            Five years on the delivery side. <span className="ml-1 font-display font-normal italic text-personal-cobalt">Now building the discovery side.</span>
+            Five years on the delivery side. <span className="ml-1 font-display font-normal text-personal-cobalt">Now building the discovery side.</span>
           </h1>
           <p className="mt-7 max-w-2xl text-base leading-relaxed text-personal-muted md:text-lg">
             I&apos;m Sebastian, a product-minded generalist who enjoys working between business, technology and users, especially when the problem is not obvious yet.
@@ -96,15 +96,15 @@ function AboutPage() {
         </h2>
         <dl className="mt-9 grid gap-6 border-t border-personal-line pt-7 md:grid-cols-3">
           <div>
-            <dt className="font-display text-2xl italic">Product ownership</dt>
+            <dt className="font-display text-2xl">Product ownership</dt>
             <dd className="mt-3 text-sm leading-relaxed text-personal-muted">Prioritising work, aligning stakeholders and keeping delivery moving.</dd>
           </div>
           <div>
-            <dt className="font-display text-2xl italic">Discovery and strategy</dt>
+            <dt className="font-display text-2xl">Discovery and strategy</dt>
             <dd className="mt-3 text-sm leading-relaxed text-personal-muted">Understanding the problem, comparing evidence and making the choices explicit.</dd>
           </div>
           <div>
-            <dt className="font-display text-2xl italic">Building and testing</dt>
+            <dt className="font-display text-2xl">Building and testing</dt>
             <dd className="mt-3 text-sm leading-relaxed text-personal-muted">Using prototypes and user testing to learn what deserves another iteration.</dd>
           </div>
         </dl>
