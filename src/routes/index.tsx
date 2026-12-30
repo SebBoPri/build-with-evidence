@@ -55,7 +55,7 @@ function HomePage() {
           </p>
           <h1 className="mt-5 max-w-4xl text-[clamp(2.75rem,6.2vw,5.5rem)] font-semibold leading-[1.02] tracking-[-0.045em]">
             I like figuring out how things work.
-            <span className="mt-2 block font-display font-normal tracking-[-0.035em] text-personal-cobalt">
+            <span className="mt-2 block text-personal-cobalt">
               And making them better.
             </span>
           </h1>

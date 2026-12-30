@@ -85,12 +85,12 @@ export function ChapterHeader({
       className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-6 border-t border-personal-ink pb-6 pt-4 md:pb-7"
     >
       <Title id={titleId} className="flex min-w-0 items-baseline gap-3.5 text-2xl font-normal tracking-[-0.025em] md:text-3xl">
-        <span aria-hidden="true" className="text-[0.6875rem] font-semibold tracking-[0.14em] text-personal-coral tabular-nums">
+        <span aria-hidden="true" className="text-[0.6875rem] font-medium tracking-[0.14em] text-personal-coral tabular-nums">
           {number}
         </span>
         {title}
       </Title>
-      <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-personal-muted">{note}</p>
+      <p className="text-[0.6875rem] font-medium uppercase tracking-[0.14em] text-personal-muted">{note}</p>
     </div>
   );
 }

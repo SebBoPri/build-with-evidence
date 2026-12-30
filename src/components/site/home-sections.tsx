@@ -41,7 +41,7 @@ export function AboutPreview() {
       <dl className="mt-10 grid max-w-3xl gap-x-8 gap-y-6 sm:grid-cols-3">
         {facts.map((fact) => (
           <div key={fact.value}>
-            <dt className="font-display text-2xl text-personal-cobalt">{fact.value}</dt>
+            <dt className="text-2xl font-medium text-personal-cobalt">{fact.value}</dt>
             <dd className="mt-1.5 text-sm leading-snug text-personal-muted">{fact.label}</dd>
           </div>
         ))}
