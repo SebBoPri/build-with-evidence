@@ -7,7 +7,7 @@ const focusRing =
 
 export function PersonalHeader() {
   return (
-    <header className="sticky top-0 z-50 flex h-[4.5rem] items-center justify-between border-b border-personal-ink/10 bg-personal-paper/95 px-4 backdrop-blur-md sm:px-6 md:h-[5.125rem] md:px-8">
+    <header className="sticky top-0 z-50 flex h-[4.5rem] items-center justify-between border-b border-personal-ink/10 bg-personal-paper/95 px-4 backdrop-blur-md sm:px-6 md:h-[5.125rem] md:px-8 lg:h-16">
       <Link
         to="/"
         aria-label="Sebastian Bouvier home"
@@ -54,7 +54,7 @@ export function PersonalFooter() {
 export function PersonalShell({ children }: { children: ReactNode }) {
   return (
     <div className="personal-site min-h-screen bg-personal-canvas text-personal-ink">
-      <div className="mx-auto min-h-screen max-w-[94.375rem] overflow-clip bg-personal-paper md:my-7 md:rounded-[18px]">
+      <div className="mx-auto min-h-screen max-w-[74rem] overflow-clip bg-personal-paper md:my-7 md:rounded-[18px]">
         <PersonalHeader />
         <main id="top">{children}</main>
         <PersonalFooter />

@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PersonalContact, PersonalShell } from "@/components/site/personal-shell";
-import { HomeMasonry } from "@/components/site/home-masonry";
+import { FeaturedWork, MoreWork } from "@/components/site/home-masonry";
 import { AboutPreview } from "@/components/site/home-sections";
 import sebastianPortrait from "@/assets/sebastian-bouvier.png.asset.json";
 
@@ -48,12 +48,12 @@ export const Route = createFileRoute("/")({
 function HomePage() {
   return (
     <PersonalShell>
-      <section className="flex flex-col gap-y-7 px-5 pb-10 pt-9 *:min-w-0 md:grid md:grid-cols-[minmax(0,1fr)_auto] md:gap-x-12 md:gap-y-7 md:px-8 md:pb-12 md:pt-12">
+      <section className="flex flex-col gap-y-7 px-5 pb-10 pt-9 *:min-w-0 md:grid md:grid-cols-[minmax(0,1fr)_auto] md:gap-x-12 md:gap-y-7 md:px-8 md:pb-12 md:pt-12 lg:pb-8 lg:pt-10">
         <div className="order-1 md:order-none md:col-start-1 md:row-start-1">
           <p className="identity-eyebrow text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-personal-muted">
             Product · Stockholm
           </p>
-          <h1 className="mt-5 max-w-4xl text-[clamp(2.75rem,6.2vw,5.5rem)] font-semibold leading-[1.02] tracking-[-0.045em]">
+          <h1 className="mt-5 max-w-4xl text-[clamp(2.75rem,6.2vw,3.75rem)] font-semibold leading-[1.02] tracking-[-0.045em]">
             I like figuring out how things work.
             <span className="mt-2 block text-personal-cobalt">
               And making them better.
@@ -62,7 +62,7 @@ function HomePage() {
         </div>
 
         <div className="order-2 max-w-xl md:order-none md:col-start-1 md:row-start-2 md:pt-2">
-          <p className="text-base leading-relaxed tracking-[-0.015em] text-personal-ink/75 md:text-lg">
+          <p className="text-base leading-relaxed tracking-[-0.015em] text-personal-ink/75 md:text-lg lg:text-base">
             I&apos;m Sebastian, a product-minded generalist with a background in data, technology and business. I enjoy getting close to problems, connecting the dots and helping turn good questions into better products.
           </p>
           <a
@@ -80,14 +80,15 @@ function HomePage() {
             width={1254}
             height={1254}
             fetchPriority="high"
-            className="aspect-[4/5] w-24 rounded-xl object-cover object-top sm:w-32 md:w-52 lg:w-60"
+            className="aspect-[4/5] w-24 rounded-xl object-cover object-top sm:w-32 md:w-52 lg:w-48"
           />
         </figure>
       </section>
 
-      <HomeMasonry number="01" />
+      <FeaturedWork />
+      <MoreWork />
       <AboutPreview />
-      <PersonalContact chapter={{ number: "03", note: "Get in touch" }} />
+      <PersonalContact chapter={{ number: "04", note: "Get in touch" }} />
     </PersonalShell>
   );
 }

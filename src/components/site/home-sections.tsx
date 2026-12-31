@@ -14,7 +14,7 @@ export function AboutPreview() {
       aria-labelledby="about-preview-title"
       className="mt-20 scroll-mt-24 px-3 md:mt-28 md:px-8"
     >
-      <ChapterHeader number="02" title="Background" note="About me" />
+      <ChapterHeader number="03" title="Background" note="About me" />
       <div className="grid gap-8 pt-2 md:grid-cols-[0.85fr_1.15fr] md:gap-16 md:pt-4">
         <div>
           <h2 id="about-preview-title" className="max-w-xl text-[clamp(2.1rem,3.6vw,3.25rem)] font-semibold leading-[1.08] tracking-[-0.03em]">

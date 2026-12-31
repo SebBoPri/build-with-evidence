@@ -11,18 +11,27 @@ const cardFocus =
   "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-personal-cobalt";
 const cardMotion =
   "identity-card motion-reduce:transition-none";
-/** Every card is one full-width row: panel on top on phones, text left and panel right from tablet width. */
+/** Work page rows: panel on top on phones, text left and panel right from tablet width. */
 const cardBase = `group relative flex flex-col overflow-hidden rounded-2xl sm:min-h-56 sm:flex-row-reverse lg:min-h-60 ${cardMotion} ${cardFocus}`;
+/** Home page cards: panel on top, text below, at every width. */
+const stackedBase = `group relative flex flex-col overflow-hidden rounded-2xl ${cardMotion} ${cardFocus}`;
 
 const cardTitle = "max-w-3xl lg:max-w-none text-[clamp(1.5rem,2.6vw,2.25rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-balance";
-/** One panel width for all seven cards, so the darker band forms one straight edge down the page. */
-const panelBase = "relative flex min-h-28 shrink-0 items-center justify-center px-6 py-6 sm:w-[32%] lg:w-[22rem]";
+/** One panel width for all seven rows, so the darker band forms one straight edge down the Work page. */
+const sidePanel = "min-h-28 px-6 py-6 sm:w-[32%] lg:w-[22rem]";
 const panelTint = "bg-personal-ink/5";
 const cardContent = "flex min-w-0 flex-1 flex-col justify-between gap-8 p-5 md:p-7";
-const cardLight = "border border-personal-line/70 bg-personal-card-gray text-personal-ink";
+
+const tones = {
+  neon: "border border-personal-ink/15 bg-personal-neon text-personal-ink",
+  cobalt: "border border-transparent bg-personal-cobalt text-personal-paper",
+  gray: "border border-personal-line/70 bg-personal-card-gray text-personal-ink",
+};
+
+type PanelLayout = "side" | "featured" | "more";
 
 /** Navigation tags in the order supplied by each case. They wrap as balanced lines, so no tag is left alone. */
-function CardTop({ tags }: { tags: string[] }) {
+function CardTop({ tags }: { tags: readonly string[] }) {
   return (
     <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4">
       <ul className="-mb-1.5 min-w-0 text-balance leading-none">
@@ -35,13 +44,19 @@ function CardTop({ tags }: { tags: string[] }) {
           </li>
         ))}
       </ul>
-      <span
-        aria-hidden="true"
-        className="text-xl leading-none motion-safe:transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-      >
-        ↗
-      </span>
+      <Arrow />
     </div>
+  );
+}
+
+function Arrow() {
+  return (
+    <span
+      aria-hidden="true"
+      className="text-xl leading-none motion-safe:transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+    >
+      ↗
+    </span>
   );
 }
 
@@ -53,7 +68,7 @@ function Role({ children }: { children: ReactNode }) {
 /** Subject logos inherit the card's existing colour, preserving the supplied artwork. */
 function CardLogo({ url, name, className, ratio }: { url: string; name: string; className: string; ratio: string }) {
   return (
-    <div aria-hidden="true" data-testid={`${name}-card-logo`} className={`flex shrink-0 items-center justify-center ${className}`}>
+    <div aria-hidden="true" data-testid={`${name}-card-logo`} className={`flex max-w-full shrink-0 items-center justify-center ${className}`}>
       <span
         className="block w-full bg-current"
         style={{ aspectRatio: ratio, maskImage: `url("${url}")`, maskSize: "contain", maskRepeat: "no-repeat", maskPosition: "center" }}
@@ -62,10 +77,19 @@ function CardLogo({ url, name, className, ratio }: { url: string; name: string; 
   );
 }
 
+const panelLayouts: Record<PanelLayout, string> = {
+  side: sidePanel,
+  featured: "h-32 px-6 py-5 md:h-36",
+  more: "h-44 px-5 py-4 lg:h-48",
+};
+
 /** The darker band that holds a logo, mark, drawing or photo. */
-function Panel({ name, className, children }: { name: string; className: string; children: ReactNode }) {
+function Panel({ name, layout, className, children }: { name: string; layout: PanelLayout; className: string; children: ReactNode }) {
   return (
-    <div data-testid={`${name}-card-panel`} className={`${panelBase} ${className}`}>
+    <div
+      data-testid={`${name}-card-panel`}
+      className={`relative flex shrink-0 items-center justify-center overflow-hidden ${panelLayouts[layout]} ${className}`}
+    >
       {children}
     </div>
   );
@@ -95,153 +119,190 @@ function DataQualityMark() {
   );
 }
 
-/** Pass number on the home page, where each section opens with a rule and a section number. */
-export function HomeMasonry({ heading = "Selected work", number }: { heading?: string; number?: string }) {
+/**
+ * The seven cases in their confirmed order. The first tag is the single label shown on home page cards;
+ * the Work page shows every tag. Titles and contribution lines are shared by both layouts.
+ */
+const cases = [
+  {
+    name: "linas",
+    to: "/work/linas-matkasse-growth-strategy",
+    tone: tones.neon,
+    panel: panelTint,
+    tags: ["Product Growth Strategy", "Retention", "Subscription e-commerce", "Hyper Island", "2026"],
+    title: "Growth strategy for Linas Matkasse",
+    role: "A 2027 growth plan for a Swedish meal kit company, built on getting new customers through their first six weeks.",
+    visual: () => <CardLogo url={linasLogo.url} name="linas" ratio="1342 / 456" className="w-44 lg:w-52" />,
+  },
+  {
+    name: "sl",
+    to: "/work/sl-app-strategy",
+    tone: tones.cobalt,
+    panel: "bg-personal-ink/25",
+    tags: ["Feature strategy", "Adoption", "Retention", "Public transport", "Hyper Island", "2026"],
+    title: "Feature strategy for the SL app",
+    role: "Planned the work and facilitated the team from data to decision.",
+    visual: () => <CardLogo url={slLogo.url} name="sl" ratio="210 / 171" className="w-20" />,
+  },
+  {
+    name: "data-quality",
+    to: "/work/data-quality-migration",
+    tone: tones.gray,
+    panel: panelTint,
+    tags: ["Product delivery", "Professional", "Shipped", "2022–2024"],
+    title: "Sizing an unknown risk before a fixed go-live",
+    role: "Owned the data quality dashboard and drove the remediation team.",
+    visual: () => <DataQualityMark />,
+  },
+  {
+    name: "spotify",
+    to: "/work/spotify-feature-prioritisation",
+    tone: tones.gray,
+    panel: panelTint,
+    tags: ["Feature prioritisation", "Hyper Island", "Recommendation", "2026"],
+    title: "Testing value before building: which Spotify features first?",
+    role: "Wrote the interview guide and ran about five of the 12 interviews.",
+    visual: () => <CardLogo url={spotifyLogo.url} name="spotify" ratio="3432 / 940" className="w-32 lg:w-40" />,
+  },
+  {
+    name: "femea",
+    to: "/work/femea",
+    tone: tones.gray,
+    panel: panelTint,
+    tags: ["Build and test", "Hyper Island", "Prototype", "2026"],
+    title: "Guiding women to the right preventive health check",
+    role: "Owned the Public route in the three-lane navigator.",
+    visual: () => <FemeaMark />,
+  },
+  {
+    name: "salmagen",
+    to: "/work/salmagen",
+    tone: tones.gray,
+    panel: panelTint,
+    tags: ["Product design", "Bachelor thesis", "Prototype", "2018"],
+    title: "When the user can't think straight, remove the wrong choice",
+    role: "Developed the Sälmagen rescue vest within the NIX team.",
+    visual: (layout: PanelLayout) => (
+      <img
+        src={salmagenConcept.url}
+        alt="Concept drawing of the Sälmagen rescue vest with its yellow rescue line and hook"
+        width={838}
+        height={1188}
+        loading="lazy"
+        className={`w-auto max-w-full object-contain mix-blend-multiply ${layout === "side" ? "max-h-56 sm:max-h-40" : "max-h-full"}`}
+      />
+    ),
+  },
+  {
+    name: "tedxfika",
+    to: "/work/tedxfika",
+    tone: tones.gray,
+    panel: "bg-personal-dark",
+    sidePanel: "aspect-[16/10] sm:aspect-auto",
+    tags: ["Concept sprint", "Hyper Island", "Concept", "2026"],
+    title: "Keeping a 700-person audience engaged between events",
+    role: "Planned the sprint and facilitated our concept decisions.",
+    visual: () => (
+      <img
+        src={tedxTeam.url}
+        alt="The Hyper Island team holding large TEDx letters"
+        width={657}
+        height={588}
+        loading="lazy"
+        className="absolute inset-0 size-full object-cover object-[50%_35%]"
+      />
+    ),
+  },
+] as const;
+
+const featuredCases = cases.slice(0, 4);
+const moreCases = cases.slice(4);
+
+const homeSection = "scroll-mt-24 px-3 md:px-8";
+
+/** Home page, section 01: the four lead cases, two per row from tablet width. */
+export function FeaturedWork() {
   return (
-    <section
-      id="work"
-      aria-labelledby="selected-work-title"
-      className={`scroll-mt-24 px-3 ${number ? "mt-4 md:mt-8 md:px-8" : "md:px-6"}`}
-    >
-      {number ? (
-        <ChapterHeader number={number} title={heading} note="Seven cases" titleId="selected-work-title" />
-      ) : (
-        <div className="flex items-baseline justify-between gap-6 px-2 pb-5 md:px-2">
-          <h2 id="selected-work-title" className="identity-eyebrow text-2xl font-semibold tracking-[-0.025em] md:text-3xl">
-            {heading}
-          </h2>
-          <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-personal-muted">Seven cases</p>
-        </div>
-      )}
+    <section id="work" aria-labelledby="featured-work-title" className={`${homeSection} mt-4 md:mt-8`}>
+      <ChapterHeader number="01" title="Featured work" note="Four cases" titleId="featured-work-title" />
+      <div data-testid="featured-grid" className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:gap-3.5">
+        {featuredCases.map((item) => (
+          <Link key={item.name} to={item.to} className={`${stackedBase} ${item.tone}`}>
+            <Panel name={item.name} layout="featured" className={item.panel}>
+              {item.visual("featured")}
+            </Panel>
+            <div className="flex min-w-0 flex-1 flex-col justify-between gap-7 p-5 md:p-6">
+              <CardTop tags={item.tags.slice(0, 1)} />
+              <div>
+                <h3 className="text-[1.375rem] font-semibold leading-[1.15] tracking-[-0.025em] text-balance lg:text-2xl">
+                  {item.title}
+                </h3>
+                <p className="mt-2.5 max-w-md text-[0.8125rem] leading-relaxed opacity-80">{item.role}</p>
+              </div>
+            </div>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/** Home page, section 02: three lighter cards where the drawing and photo get a taller picture area. */
+export function MoreWork() {
+  return (
+    <section aria-labelledby="more-work-title" className={`${homeSection} mt-16 md:mt-24`}>
+      <ChapterHeader number="02" title="More work and prototypes" note="Three cases" titleId="more-work-title" />
+      <div data-testid="more-grid" className="grid grid-cols-1 gap-3 lg:grid-cols-3 lg:gap-3.5">
+        {moreCases.map((item) => (
+          <Link key={item.name} to={item.to} className={`${stackedBase} ${item.tone}`}>
+            <Panel name={item.name} layout="more" className={item.panel}>
+              {item.visual("more")}
+            </Panel>
+            <div className="flex min-w-0 flex-1 flex-col gap-2.5 p-5">
+              <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 text-personal-muted">
+                <p className="text-[0.6875rem] font-medium uppercase tracking-[0.1em]">{item.tags[0]}</p>
+                <Arrow />
+              </div>
+              <h3 className="text-lg font-semibold leading-tight tracking-[-0.02em] text-balance">{item.title}</h3>
+              <p className="text-[0.8125rem] leading-relaxed text-personal-muted">{item.role}</p>
+            </div>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/** Work page: all seven cases, one full-width row each. */
+export function HomeMasonry({ heading = "Selected work" }: { heading?: string }) {
+  return (
+    <section id="work" aria-labelledby="selected-work-title" className="scroll-mt-24 px-3 md:px-6">
+      <div className="flex items-baseline justify-between gap-6 px-2 pb-5 md:px-2">
+        <h2 id="selected-work-title" className="identity-eyebrow text-2xl font-semibold tracking-[-0.025em] md:text-3xl">
+          {heading}
+        </h2>
+        <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-personal-muted">Seven cases</p>
+      </div>
 
       <div className="grid grid-cols-1 gap-3">
-        <Link
-          to="/work/linas-matkasse-growth-strategy"
-          className={`${cardBase} border border-personal-ink/15 bg-personal-neon text-personal-ink`}
-        >
-          <Panel name="linas" className={panelTint}>
-            <CardLogo url={linasLogo.url} name="linas" ratio="1342 / 456" className="w-44 lg:w-52" />
-          </Panel>
-          <div className={cardContent}>
-            <CardTop tags={["Product Growth Strategy", "Retention", "Subscription e-commerce", "Hyper Island", "2026"]} />
-            <div>
-              <h3 className={cardTitle}>Growth strategy for Linas Matkasse</h3>
-              <Role>A 2027 growth plan for a Swedish meal kit company, built on getting new customers through their first six weeks.</Role>
+        {cases.map((item) => (
+          <Link key={item.name} to={item.to} className={`${cardBase} ${item.tone}`}>
+            <Panel
+              name={item.name}
+              layout="side"
+              className={"sidePanel" in item ? `${item.sidePanel} ${item.panel}` : item.panel}
+            >
+              {item.visual("side")}
+            </Panel>
+            <div className={cardContent}>
+              <CardTop tags={item.tags} />
+              <div>
+                <h3 className={cardTitle}>{item.title}</h3>
+                <Role>{item.role}</Role>
+              </div>
             </div>
-          </div>
-        </Link>
-
-        <Link
-          to="/work/sl-app-strategy"
-          className={`${cardBase} border border-transparent bg-personal-cobalt text-personal-paper`}
-        >
-          <Panel name="sl" className="bg-personal-ink/25">
-            <CardLogo url={slLogo.url} name="sl" ratio="210 / 171" className="w-20" />
-          </Panel>
-          <div className={cardContent}>
-            <CardTop tags={["Feature strategy", "Adoption", "Retention", "Public transport", "Hyper Island", "2026"]} />
-            <div>
-              <h3 className={cardTitle}>Feature strategy for the SL app</h3>
-              <Role>Planned the work and facilitated the team from data to decision.</Role>
-            </div>
-          </div>
-        </Link>
-
-        <Link
-          to="/work/data-quality-migration"
-          className={`${cardBase} ${cardLight}`}
-        >
-          <Panel name="data-quality" className={panelTint}>
-            <DataQualityMark />
-          </Panel>
-          <div className={cardContent}>
-            <CardTop tags={["Product delivery", "Professional", "Shipped", "2022–2024"]} />
-            <div>
-              <h3 className={cardTitle}>Sizing an unknown risk before a fixed go-live</h3>
-              <Role>Owned the data quality dashboard and drove the remediation team.</Role>
-            </div>
-          </div>
-        </Link>
-
-        <Link
-          to="/work/spotify-feature-prioritisation"
-          className={`${cardBase} ${cardLight}`}
-        >
-          <Panel name="spotify" className={panelTint}>
-            <CardLogo url={spotifyLogo.url} name="spotify" ratio="3432 / 940" className="w-32 lg:w-40" />
-          </Panel>
-          <div className={cardContent}>
-            <CardTop tags={["Feature prioritisation", "Hyper Island", "Recommendation", "2026"]} />
-            <div>
-              <h3 className={cardTitle}>
-                Testing value before building: which Spotify features first?
-              </h3>
-              <Role>Wrote the interview guide and ran about five of the 12 interviews.</Role>
-            </div>
-          </div>
-        </Link>
-
-        <Link
-          to="/work/femea"
-          className={`${cardBase} ${cardLight}`}
-        >
-          <Panel name="femea" className={panelTint}>
-            <FemeaMark />
-          </Panel>
-          <div className={cardContent}>
-            <CardTop tags={["Build and test", "Hyper Island", "Prototype", "2026"]} />
-            <div>
-              <h3 className={cardTitle}>Guiding women to the right preventive health check</h3>
-              <Role>Owned the Public route in the three-lane navigator.</Role>
-            </div>
-          </div>
-        </Link>
-
-        <Link
-          to="/work/salmagen"
-          className={`${cardBase} ${cardLight}`}
-        >
-          <Panel name="salmagen" className={panelTint}>
-            <img
-              src={salmagenConcept.url}
-              alt="Concept drawing of the Sälmagen rescue vest with its yellow rescue line and hook"
-              width={838}
-              height={1188}
-              loading="lazy"
-              className="max-h-56 w-auto max-w-full object-contain mix-blend-multiply sm:max-h-40"
-            />
-          </Panel>
-          <div className={cardContent}>
-            <CardTop tags={["Product design", "Bachelor thesis", "Prototype", "2018"]} />
-            <div>
-              <h3 className={cardTitle}>When the user can&apos;t think straight, remove the wrong choice</h3>
-              <Role>Developed the Sälmagen rescue vest within the NIX team.</Role>
-            </div>
-          </div>
-        </Link>
-
-        <Link
-          to="/work/tedxfika"
-          className={`${cardBase} ${cardLight}`}
-        >
-          <Panel name="tedxfika" className="aspect-[16/10] bg-personal-dark sm:aspect-auto">
-            <img
-              src={tedxTeam.url}
-              alt="The Hyper Island team holding large TEDx letters"
-              width={657}
-              height={588}
-              loading="lazy"
-              className="absolute inset-0 size-full object-cover object-[50%_35%]"
-            />
-          </Panel>
-          <div className={cardContent}>
-            <CardTop tags={["Concept sprint", "Hyper Island", "Concept", "2026"]} />
-            <div>
-              <h3 className={cardTitle}>Keeping a 700-person audience engaged between events</h3>
-              <Role>Planned the sprint and facilitated our concept decisions.</Role>
-            </div>
-          </div>
-        </Link>
+          </Link>
+        ))}
       </div>
     </section>
   );
