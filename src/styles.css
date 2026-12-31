@@ -73,6 +73,7 @@
   --color-personal-dark: var(--personal-dark);
   --color-personal-soft: var(--personal-soft);
   --color-personal-pale: var(--personal-pale);
+  --color-personal-card-gray: var(--personal-card-gray);
 }
 
 :root {
@@ -132,6 +133,7 @@
   --personal-dark: oklch(0.2754 0.0205 260.6);
   --personal-soft: oklch(0.9268 0.0094 99.99);
   --personal-pale: oklch(0.9312 0.0155 269.98);
+  --personal-card-gray: oklch(0.927 0 0);
 }
 
 .dark {

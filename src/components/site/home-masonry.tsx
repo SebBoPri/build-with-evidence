@@ -19,7 +19,7 @@ const cardTitle = "max-w-3xl lg:max-w-none text-[clamp(1.5rem,2.6vw,2.25rem)] fo
 const panelBase = "relative flex min-h-28 shrink-0 items-center justify-center px-6 py-6 sm:w-[32%] lg:w-[22rem]";
 const panelTint = "bg-personal-ink/5";
 const cardContent = "flex min-w-0 flex-1 flex-col justify-between gap-8 p-5 md:p-7";
-const cardLight = "border border-personal-line/70 text-personal-ink";
+const cardLight = "border border-personal-line/70 bg-personal-card-gray text-personal-ink";
 
 /** Navigation tags in the order supplied by each case. They wrap as balanced lines, so no tag is left alone. */
 function CardTop({ tags }: { tags: string[] }) {
@@ -149,7 +149,7 @@ export function HomeMasonry({ heading = "Selected work", number }: { heading?: s
 
         <Link
           to="/work/data-quality-migration"
-          className={`${cardBase} ${cardLight} bg-personal-pale`}
+          className={`${cardBase} ${cardLight}`}
         >
           <Panel name="data-quality" className={panelTint}>
             <DataQualityMark />
@@ -165,7 +165,7 @@ export function HomeMasonry({ heading = "Selected work", number }: { heading?: s
 
         <Link
           to="/work/spotify-feature-prioritisation"
-          className={`${cardBase} ${cardLight} bg-personal-soft`}
+          className={`${cardBase} ${cardLight}`}
         >
           <Panel name="spotify" className={panelTint}>
             <CardLogo url={spotifyLogo.url} name="spotify" ratio="3432 / 940" className="w-32 lg:w-40" />
@@ -183,7 +183,7 @@ export function HomeMasonry({ heading = "Selected work", number }: { heading?: s
 
         <Link
           to="/work/femea"
-          className={`${cardBase} ${cardLight} bg-personal-sage`}
+          className={`${cardBase} ${cardLight}`}
         >
           <Panel name="femea" className={panelTint}>
             <FemeaMark />
@@ -199,7 +199,7 @@ export function HomeMasonry({ heading = "Selected work", number }: { heading?: s
 
         <Link
           to="/work/salmagen"
-          className={`${cardBase} ${cardLight} bg-personal-paper`}
+          className={`${cardBase} ${cardLight}`}
         >
           <Panel name="salmagen" className={panelTint}>
             <img
@@ -222,7 +222,7 @@ export function HomeMasonry({ heading = "Selected work", number }: { heading?: s
 
         <Link
           to="/work/tedxfika"
-          className={`${cardBase} ${cardLight} bg-personal-soft`}
+          className={`${cardBase} ${cardLight}`}
         >
           <Panel name="tedxfika" className="aspect-[16/10] bg-personal-dark sm:aspect-auto">
             <img
