@@ -1,6 +1,6 @@
 import { Section } from "@/components/site/sections";
 import { CaseFooter, CaseHeader, CaseIntro, CaseLearning, CaseSection, NextCase } from "@/components/site/case-layout";
-import bankOffice from "@/assets/bank-office-summer.webp.asset.json";
+import bankOffice from "@/assets/bank-office-summer-colleagues.webp.asset.json";
 
 const ACCENT = "text-personal-cobalt";
 
@@ -15,7 +15,7 @@ export function BankDataPlatformCase() {
             src: bankOffice.url,
             width: 1448,
             height: 1086,
-            alt: "Illustrative Scandinavian office courtyard in summer with green trees and blue sky, AI-generated, not the client’s premises",
+            alt: "Illustrative colleagues chatting over coffee in a sunny Scandinavian office courtyard, AI-generated, not the client’s premises or employees",
             presentation: "framed",
             className: "natural",
           }}
