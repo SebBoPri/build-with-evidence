@@ -231,7 +231,7 @@ export function FeaturedWork() {
             <Panel name={item.name} layout="featured" className={item.panel}>
               {item.visual("featured")}
             </Panel>
-            <div className="flex min-w-0 flex-1 flex-col justify-between gap-7 p-5 md:p-6">
+            <div className="flex min-w-0 flex-1 flex-col gap-3 p-5 md:p-6">
               <CardTop tags={item.tags.slice(0, 1)} />
               <div>
                 <h3 className="text-[1.375rem] font-semibold leading-[1.15] tracking-[-0.025em] text-balance lg:text-2xl">
