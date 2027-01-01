@@ -65,12 +65,18 @@ function HomePage() {
           <p className="text-base leading-relaxed tracking-[-0.015em] text-personal-ink/75 md:text-lg lg:text-base">
             I&apos;m Sebastian, a product-minded generalist with a background in data, technology and business. I enjoy getting close to problems, connecting the dots and helping turn good questions into better products.
           </p>
-          <a
-            href="#work"
-            className="identity-action mt-6 inline-flex min-h-11 items-center rounded-full bg-personal-cobalt px-5 py-2.5 text-xs font-medium text-personal-paper focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-personal-cobalt"
-          >
-            Explore selected work <span aria-hidden="true" className="ml-2">↘</span>
-          </a>
+          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <a
+              href="#work"
+              className="identity-action inline-flex min-h-11 items-center rounded-full bg-personal-cobalt px-5 py-2.5 text-xs font-medium text-personal-paper focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-personal-cobalt"
+            >
+              Explore selected work <span aria-hidden="true" className="ml-2">↘</span>
+            </a>
+            <p data-testid="availability" className="flex items-center gap-2 text-[0.8125rem] text-personal-muted">
+              <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-personal-coral" />
+              Open to Product Manager roles in Stockholm
+            </p>
+          </div>
         </div>
 
         <figure className="identity-portrait order-3 self-end md:order-none md:col-start-2 md:row-start-1 md:row-span-2 md:mr-2 md:self-center">

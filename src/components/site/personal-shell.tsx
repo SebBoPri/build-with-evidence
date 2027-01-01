@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { PORTFOLIO_EMAIL } from "@/components/site/site-variant";
 
@@ -44,7 +44,7 @@ export function PersonalHeader() {
 export function PersonalFooter() {
   return (
     <footer className="flex flex-wrap justify-between gap-3 border-t border-personal-ink/10 px-5 pb-7 pt-6 text-[0.6875rem] text-personal-muted md:px-8">
-      <span>© 2026 Sebastian Bouvier</span>
+      <span>© 2027 Sebastian Bouvier</span>
       <span>Product · Discovery · Curiosity</span>
       <span>Stockholm, Sweden</span>
     </footer>
@@ -95,6 +95,46 @@ export function ChapterHeader({
   );
 }
 
+type CopyState = "idle" | "copied" | "failed";
+
+/** Copies the public email address. When the browser refuses, it shows the address so it can be selected by hand. */
+function CopyEmailButton() {
+  const [state, setState] = useState<CopyState>("idle");
+
+  useEffect(() => {
+    if (state !== "copied") return;
+    const timer = window.setTimeout(() => setState("idle"), 2000);
+    return () => window.clearTimeout(timer);
+  }, [state]);
+
+  if (state === "failed") {
+    return (
+      <p role="status" className="basis-full select-all break-all text-xs font-medium text-personal-paper">
+        {PORTFOLIO_EMAIL}
+      </p>
+    );
+  }
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(PORTFOLIO_EMAIL);
+      setState("copied");
+    } catch {
+      setState("failed");
+    }
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={copy}
+      className="identity-action inline-flex min-h-11 items-center rounded-full border border-personal-paper/50 px-5 py-2.5 text-xs font-medium text-personal-paper hover:border-personal-paper focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-personal-paper"
+    >
+      <span aria-live="polite">{state === "copied" ? "Copied" : "Copy email"}</span>
+    </button>
+  );
+}
+
 export function PersonalContact({ chapter }: { chapter?: { number: string; note: string } }) {
   return (
     <section
@@ -131,6 +171,7 @@ export function PersonalContact({ chapter }: { chapter?: { number: string; note:
             >
               LinkedIn
             </a>
+            <CopyEmailButton />
           </div>
         </div>
       </div>
