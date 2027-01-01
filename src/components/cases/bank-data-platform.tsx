@@ -1,6 +1,6 @@
 import { Section } from "@/components/site/sections";
 import { CaseFooter, CaseHeader, CaseIntro, CaseLearning, CaseSection, NextCase } from "@/components/site/case-layout";
-import { BankPlatformVisual } from "@/components/site/bank-platform-visual";
+import bankOffice from "@/assets/bank-office-editorial.webp.asset.json";
 
 const ACCENT = "text-personal-cobalt";
 
@@ -11,7 +11,14 @@ export function BankDataPlatformCase() {
       <main>
         <CaseIntro
           title="Turning a set roadmap into clear delivery"
-          visual={<div className="flex aspect-[4/3] items-center justify-center"><BankPlatformVisual /></div>}
+          backgroundImage={{
+            src: bankOffice.url,
+            width: 1472,
+            height: 1104,
+            alt: "Illustrative Scandinavian office courtyard with glass and concrete facades, AI-generated, not the client’s premises",
+            presentation: "framed",
+            className: "natural",
+          }}
           accentClass={ACCENT}
           tags={["Refinement sessions", "Check-ins", "Requirements definition", "Alignment meetings", "Value-based prioritisation", "Agile"]}
           outcome="Clarity for developers, structure and visible progress for stakeholders."
