@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { ChapterHeader } from "@/components/site/personal-shell";
+import { BankPlatformVisual } from "@/components/site/bank-platform-visual";
 import salmagenConcept from "@/assets/nix-concept-color.png.asset.json";
 import tedxTeam from "@/assets/tedxfika-team.jpg.asset.json";
 import linasLogo from "@/assets/linas-wordmark.png.asset.json";
@@ -17,7 +18,7 @@ const cardBase = `group relative flex flex-col overflow-hidden rounded-2xl sm:mi
 const stackedBase = `group relative flex flex-col overflow-hidden rounded-2xl ${cardMotion} ${cardFocus}`;
 
 const cardTitle = "max-w-3xl lg:max-w-none text-[clamp(1.5rem,2.6vw,2.25rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-balance";
-/** One panel width for all seven rows, so the darker band forms one straight edge down the Work page. */
+/** One panel width for every row, so the darker band forms one straight edge down the Work page. */
 const sidePanel = "min-h-28 px-6 py-6 sm:w-[32%] lg:w-[22rem]";
 const panelTint = "bg-personal-ink/5";
 const cardContent = "flex min-w-0 flex-1 flex-col justify-between gap-8 p-5 md:p-7";
@@ -120,7 +121,7 @@ function DataQualityMark() {
 }
 
 /**
- * The seven cases in their confirmed order. The first tag is the single label shown on home page cards;
+ * The cases in their confirmed order. The first tag is the single label shown on home page cards;
  * the Work page shows every tag. Titles and contribution lines are shared by both layouts.
  */
 const cases = [
@@ -213,6 +214,16 @@ const cases = [
       />
     ),
   },
+  {
+    name: "bank",
+    to: "/work/bank-data-platform",
+    tone: tones.gray,
+    panel: panelTint,
+    tags: ["Product delivery", "Professional", "Delivered", "2025–2026"],
+    title: "Turning a set roadmap into clear delivery",
+    role: "Gathered needs from analytics and AI teams, wrote requirements and framed priorities by business value.",
+    visual: () => <BankPlatformVisual />,
+  },
 ] as const;
 
 const featuredCases = cases.slice(0, 4);
@@ -247,12 +258,12 @@ export function FeaturedWork() {
   );
 }
 
-/** Home page, section 02: three lighter cards where the drawing and photo get a taller picture area. */
+/** Home page, section 02: four lighter cards with a taller picture area. */
 export function MoreWork() {
   return (
     <section aria-labelledby="more-work-title" className={`${homeSection} mt-16 md:mt-24`}>
-      <ChapterHeader number="02" title="More work and prototypes" note="Three cases" titleId="more-work-title" />
-      <div data-testid="more-grid" className="grid grid-cols-1 gap-3 lg:grid-cols-3 lg:gap-3.5">
+      <ChapterHeader number="02" title="More work and prototypes" note="Four cases" titleId="more-work-title" />
+      <div data-testid="more-grid" className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:gap-3.5">
         {moreCases.map((item) => (
           <Link key={item.name} to={item.to} className={`${stackedBase} ${item.tone}`}>
             <Panel name={item.name} layout="more" className={item.panel}>
@@ -273,7 +284,7 @@ export function MoreWork() {
   );
 }
 
-/** Work page: all seven cases, one full-width row each. */
+/** Work page: all eight cases, one full-width row each. */
 export function HomeMasonry({ heading = "Selected work" }: { heading?: string }) {
   return (
     <section id="work" aria-labelledby="selected-work-title" className="scroll-mt-24 px-3 md:px-6">
@@ -281,7 +292,7 @@ export function HomeMasonry({ heading = "Selected work" }: { heading?: string })
         <h2 id="selected-work-title" className="identity-eyebrow text-2xl font-semibold tracking-[-0.025em] md:text-3xl">
           {heading}
         </h2>
-        <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-personal-muted">Seven cases</p>
+        <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-personal-muted">Eight cases</p>
       </div>
 
       <div className="grid grid-cols-1 gap-3">

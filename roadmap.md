@@ -111,3 +111,8 @@
 
 ## Selected work single-column layout (Dec 30 2026)
 - [x] Option A: one full-width card per row, one shared right-hand panel width, one title size; verify Home and Work on phone, tablet and desktop and all seven links.
+
+## Bank data platform case (Jan 1 2027)
+- [x] Add the approved anonymous case with Agile, More work card and Work archive entry.
+- [x] Update case navigation, page metadata and sitemap.
+- [x] Check the new case, card layouts and full next-case cycle at phone, tablet and desktop widths.

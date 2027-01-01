@@ -22,6 +22,7 @@ import { Route as PortfolioSlAppStrategyRouteImport } from './routes/portfolio/s
 import { Route as PortfolioSpotifyFeaturePrioritisationRouteImport } from './routes/portfolio/spotify-feature-prioritisation'
 import { Route as PortfolioTedxfikaRouteImport } from './routes/portfolio/tedxfika'
 import { Route as WorkIndexRouteImport } from './routes/work/index'
+import { Route as WorkBankDataPlatformRouteImport } from './routes/work/bank-data-platform'
 import { Route as WorkDataQualityMigrationRouteImport } from './routes/work/data-quality-migration'
 import { Route as WorkFemeaRouteImport } from './routes/work/femea'
 import { Route as WorkHyperIslandRouteImport } from './routes/work/hyper-island'
@@ -98,6 +99,11 @@ const WorkIndexRoute = WorkIndexRouteImport.update({
   path: '/',
   getParentRoute: () => WorkRouteRoute,
 } as any)
+const WorkBankDataPlatformRoute = WorkBankDataPlatformRouteImport.update({
+  id: '/bank-data-platform',
+  path: '/bank-data-platform',
+  getParentRoute: () => WorkRouteRoute,
+} as any)
 const WorkDataQualityMigrationRoute =
   WorkDataQualityMigrationRouteImport.update({
     id: '/data-quality-migration',
@@ -154,6 +160,7 @@ export interface FileRoutesByFullPath {
   '/portfolio/sl-app-strategy': typeof PortfolioSlAppStrategyRoute
   '/portfolio/spotify-feature-prioritisation': typeof PortfolioSpotifyFeaturePrioritisationRoute
   '/portfolio/tedxfika': typeof PortfolioTedxfikaRoute
+  '/work/bank-data-platform': typeof WorkBankDataPlatformRoute
   '/work/data-quality-migration': typeof WorkDataQualityMigrationRoute
   '/work/femea': typeof WorkFemeaRoute
   '/work/hyper-island': typeof WorkHyperIslandRoute
@@ -175,6 +182,7 @@ export interface FileRoutesByTo {
   '/portfolio/sl-app-strategy': typeof PortfolioSlAppStrategyRoute
   '/portfolio/spotify-feature-prioritisation': typeof PortfolioSpotifyFeaturePrioritisationRoute
   '/portfolio/tedxfika': typeof PortfolioTedxfikaRoute
+  '/work/bank-data-platform': typeof WorkBankDataPlatformRoute
   '/work/data-quality-migration': typeof WorkDataQualityMigrationRoute
   '/work/femea': typeof WorkFemeaRoute
   '/work/hyper-island': typeof WorkHyperIslandRoute
@@ -199,6 +207,7 @@ export interface FileRoutesById {
   '/portfolio/sl-app-strategy': typeof PortfolioSlAppStrategyRoute
   '/portfolio/spotify-feature-prioritisation': typeof PortfolioSpotifyFeaturePrioritisationRoute
   '/portfolio/tedxfika': typeof PortfolioTedxfikaRoute
+  '/work/bank-data-platform': typeof WorkBankDataPlatformRoute
   '/work/data-quality-migration': typeof WorkDataQualityMigrationRoute
   '/work/femea': typeof WorkFemeaRoute
   '/work/hyper-island': typeof WorkHyperIslandRoute
@@ -224,6 +233,7 @@ export interface FileRouteTypes {
     | '/portfolio/sl-app-strategy'
     | '/portfolio/spotify-feature-prioritisation'
     | '/portfolio/tedxfika'
+    | '/work/bank-data-platform'
     | '/work/data-quality-migration'
     | '/work/femea'
     | '/work/hyper-island'
@@ -245,6 +255,7 @@ export interface FileRouteTypes {
     | '/portfolio/sl-app-strategy'
     | '/portfolio/spotify-feature-prioritisation'
     | '/portfolio/tedxfika'
+    | '/work/bank-data-platform'
     | '/work/data-quality-migration'
     | '/work/femea'
     | '/work/hyper-island'
@@ -268,6 +279,7 @@ export interface FileRouteTypes {
     | '/portfolio/sl-app-strategy'
     | '/portfolio/spotify-feature-prioritisation'
     | '/portfolio/tedxfika'
+    | '/work/bank-data-platform'
     | '/work/data-quality-migration'
     | '/work/femea'
     | '/work/hyper-island'
@@ -381,6 +393,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkIndexRouteImport
       parentRoute: typeof WorkRouteRoute
     }
+    '/work/bank-data-platform': {
+      id: '/work/bank-data-platform'
+      path: '/bank-data-platform'
+      fullPath: '/work/bank-data-platform'
+      preLoaderRoute: typeof WorkBankDataPlatformRouteImport
+      parentRoute: typeof WorkRouteRoute
+    }
     '/work/data-quality-migration': {
       id: '/work/data-quality-migration'
       path: '/data-quality-migration'
@@ -466,6 +485,7 @@ const PortfolioRouteRouteWithChildren = PortfolioRouteRoute._addFileChildren(
 )
 
 interface WorkRouteRouteChildren {
+  WorkBankDataPlatformRoute: typeof WorkBankDataPlatformRoute
   WorkDataQualityMigrationRoute: typeof WorkDataQualityMigrationRoute
   WorkFemeaRoute: typeof WorkFemeaRoute
   WorkHyperIslandRoute: typeof WorkHyperIslandRoute
@@ -478,6 +498,7 @@ interface WorkRouteRouteChildren {
 }
 
 const WorkRouteRouteChildren: WorkRouteRouteChildren = {
+  WorkBankDataPlatformRoute: WorkBankDataPlatformRoute,
   WorkDataQualityMigrationRoute: WorkDataQualityMigrationRoute,
   WorkFemeaRoute: WorkFemeaRoute,
   WorkHyperIslandRoute: WorkHyperIslandRoute,

@@ -80,6 +80,7 @@ export function CaseFigure({
 export function CaseIntro({
   title,
   backgroundImage,
+  visual,
   meta,
   tags,
   keyFigure,
@@ -88,7 +89,7 @@ export function CaseIntro({
   children,
 }: {
   title: ReactNode;
-  backgroundImage: {
+  backgroundImage?: {
     src: string;
     width: number;
     height: number;
@@ -96,6 +97,8 @@ export function CaseIntro({
     alt?: string;
     presentation?: "background" | "framed";
   };
+  /** A coded illustration when no real project image has been supplied. */
+  visual?: ReactNode;
   /** One compact strip: Role, Context, Timeframe, Team, Project type. Omit when the case has no summary strip. */
   meta?: { label: string; value: string }[];
   /** Methods and deliverables named in the case text, shown as a quiet row of pills. */
@@ -108,10 +111,10 @@ export function CaseIntro({
   accentClass: string;
 }) {
   const variant = useSiteVariant();
-  const framed = backgroundImage.presentation === "framed";
+  const framed = Boolean(visual) || backgroundImage?.presentation === "framed";
   return (
     <section className="relative overflow-hidden">
-      {!framed ? (
+      {!framed && backgroundImage ? (
         <img
           src={backgroundImage.src}
           alt=""
@@ -154,7 +157,7 @@ export function CaseIntro({
                 ) : null}
               </div>
               <div className="rounded-xl border border-personal-line bg-personal-pale p-2 md:col-span-4">
-                <img
+                {visual ?? (backgroundImage ? <img
                   src={backgroundImage.src}
                   alt={backgroundImage.alt ?? ""}
                   width={backgroundImage.width}
@@ -162,7 +165,7 @@ export function CaseIntro({
                   fetchPriority="high"
                   decoding="async"
                   className={cn("aspect-[4/3] w-full rounded-lg object-cover", backgroundImage.className)}
-                />
+                /> : null)}
               </div>
             </>
           ) : (
@@ -287,9 +290,15 @@ const portfolioNextCases: Record<PortfolioCaseSlug, PortfolioNextCase> = {
     surfaceClass: "bg-personal-soft text-personal-ink",
   },
   tedxfika: {
-    slug: "sl-app-strategy",
-    title: "Feature strategy for the SL app",
-    context: "Hyper Island course project, December 2026",
+    slug: "bank-data-platform",
+    title: "Turning a set roadmap into clear delivery",
+    context: "Professional, Oct 2025 to Aug 2026",
+    surfaceClass: "bg-personal-pale text-personal-ink",
+  },
+  "bank-data-platform": {
+    slug: "linas-matkasse-growth-strategy",
+    title: "Growth strategy for Linas Matkasse",
+    context: "Hyper Island course project, 2026",
     surfaceClass: "bg-personal-pale text-personal-ink",
   },
 };
@@ -300,7 +309,7 @@ export function NextCase({
   context,
   surfaceClass,
 }: {
-  to: `/work/${CaseSlug}`;
+  to: `/work/${PortfolioCaseSlug}`;
   title: string;
   context: string;
   surfaceClass: string;
