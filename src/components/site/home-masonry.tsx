@@ -7,6 +7,7 @@ import tedxTeam from "@/assets/tedxfika-team.jpg.asset.json";
 import linasLogo from "@/assets/linas-wordmark.png.asset.json";
 import slLogo from "@/assets/sl-logo.svg.asset.json";
 import spotifyLogo from "@/assets/spotify-wordmark.png.asset.json";
+import bankOffice from "@/assets/bank-office-summer-colleagues.webp.asset.json";
 
 const cardFocus =
   "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-personal-cobalt";
@@ -222,7 +223,16 @@ const cases = [
     tags: ["Product delivery", "Professional", "Delivered", "2025–2026"],
     title: "Turning a set roadmap into clear delivery",
     role: "Gathered needs from analytics and AI teams, wrote requirements and framed priorities by business value.",
-    visual: () => <BankPlatformVisual />,
+    visual: (layout: PanelLayout) => layout === "more" ? (
+      <img
+        src={bankOffice.url}
+        alt="Illustrative colleagues chatting over coffee in a sunny Scandinavian office courtyard, AI-generated, not the client’s premises or employees"
+        width={1448}
+        height={1086}
+        loading="lazy"
+        className="absolute inset-0 size-full object-cover object-[50%_75%]"
+      />
+    ) : <BankPlatformVisual />,
   },
 ] as const;
 
