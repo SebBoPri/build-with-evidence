@@ -7,11 +7,11 @@ const focusRing =
 
 export function PersonalHeader() {
   return (
-    <header className="sticky top-0 z-50 flex h-[4.5rem] items-center justify-between border-b border-personal-ink/10 bg-personal-paper/95 px-4 backdrop-blur-md sm:px-6 md:h-[5.125rem] md:px-8 lg:h-16">
+    <header className="sticky top-0 z-50 flex h-16 items-center justify-between border-b border-personal-ink/10 bg-personal-paper/95 px-4 backdrop-blur-md sm:h-[4.25rem] sm:px-6 md:px-8 lg:h-[4.5rem]">
       <Link
         to="/"
         aria-label="Sebastian Bouvier home"
-        className={`flex shrink-0 items-center gap-2.5 text-[0.8125rem] font-semibold tracking-[-0.025em] sm:text-base ${focusRing}`}
+        className={`flex shrink-0 items-center gap-2.5 text-[0.9375rem] font-semibold tracking-[-0.025em] sm:text-[1.0625rem] ${focusRing}`}
       >
         <span>Sebastian Bouvier<span className="text-personal-coral">.</span></span>
       </Link>
@@ -19,20 +19,20 @@ export function PersonalHeader() {
       <nav aria-label="Primary" className="flex items-center gap-0.5 sm:gap-1.5">
         <Link
           to="/work"
-          className={`rounded-full px-2.5 py-2 text-[0.6875rem] transition-colors hover:bg-personal-soft sm:px-3.5 sm:text-xs ${focusRing}`}
+          className={`rounded-full px-3 py-2 text-[0.8125rem] transition-colors hover:bg-personal-soft sm:px-4 sm:text-sm ${focusRing}`}
         >
           Work
         </Link>
         <Link
           to="/about"
-          className={`hidden rounded-full px-3.5 py-2 text-xs transition-colors hover:bg-personal-soft sm:block ${focusRing}`}
+          className={`hidden rounded-full px-4 py-2 text-sm transition-colors hover:bg-personal-soft sm:block ${focusRing}`}
         >
           About
         </Link>
         <Link
           to="/"
           hash="contact"
-          className={`ml-1 rounded-full bg-personal-cobalt px-3 py-2 text-[0.6875rem] font-medium text-personal-paper transition-opacity hover:opacity-90 sm:px-4 sm:text-xs ${focusRing}`}
+          className={`ml-1.5 rounded-full bg-personal-cobalt px-4 py-2.5 text-[0.8125rem] font-medium text-personal-paper transition-opacity hover:opacity-90 sm:px-5 sm:text-sm ${focusRing}`}
         >
           Let&apos;s talk <span aria-hidden="true">↗</span>
         </Link>
